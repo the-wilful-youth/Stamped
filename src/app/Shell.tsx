@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import CommandPalette from './CommandPalette'
 import { useTitle } from './legal'
 import { Logo } from './Logo'
 
@@ -117,11 +119,38 @@ const titleFor = (path: string) =>
 
 export default function Shell() {
   useTitle(titleFor(useLocation().pathname))
+  const [paletteOpen, setPaletteOpen] = useState(false)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
   return (
     <div className="flex h-full flex-col-reverse md:flex-row">
       <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:w-56 md:border-r md:py-6">
-        <div className="hidden px-5 pb-8 md:block">
+        <div className="hidden px-5 pb-6 md:block">
           <Logo />
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="mt-5 flex w-full items-center justify-between gap-2 rounded-lg bg-elevated px-3 py-2 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors"
+          >
+            <span className="flex items-center gap-2">
+              <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current stroke-[1.5]">
+                <circle cx="7" cy="7" r="4.75" />
+                <path d="m10.5 10.5 3 3" strokeLinecap="round" />
+              </svg>
+              Quick jump
+            </span>
+            <kbd className="rounded bg-surface px-1.5 py-0.5 font-sans text-[11px] text-muted shadow-[inset_0_0_0_1px_var(--color-line)]">⌘K</kbd>
+          </button>
         </div>
         <ul className="flex overflow-x-auto md:flex-col md:gap-0.5 md:px-3">
           {links.map((l) => (
@@ -138,6 +167,7 @@ export default function Shell() {
       <main className="relative min-h-0 flex-1 overflow-auto">
         <Outlet />
       </main>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   )
 }

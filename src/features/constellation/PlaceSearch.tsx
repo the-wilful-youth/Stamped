@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { geocode, type PlaceSuggestion } from '../../lib/geocode'
 import { CAMERA } from '../../lib/geo'
@@ -10,9 +10,10 @@ interface Props {
   onPick: (p: PlaceSuggestion) => void
   near?: [number, number] // [lon, lat] to rank results around; defaults to India
   onDropPin?: () => void // shows "Can't find it? Drop a pin" under the results
+  inputRef?: RefObject<HTMLInputElement | null>
 }
 
-export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin }: Props) {
+export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, inputRef }: Props) {
   const [text, setText] = useState('')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -79,6 +80,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         <path d="m10.5 10.5 3 3" strokeLinecap="round" />
       </svg>
       <input
+        ref={inputRef}
         type="search"
         role="combobox"
         aria-label="Search for a place to add"
