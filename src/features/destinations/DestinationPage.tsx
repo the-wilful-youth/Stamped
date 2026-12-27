@@ -6,9 +6,11 @@ import { useArchiveDestination, useDeleteVisit, useDestinations, useRenameDestin
 import PlacePhotos from '../memories/PlacePhotos'
 import WishForm from '../wishlist/WishForm'
 import { useWishEntries } from '../wishlist/queries'
-import { useAddDatedVisit, useFullVisits, usePlace, useSaveVisitNote, type FullVisit, type Place } from './queries'
+import { useAddDatedVisit, useFullVisits, usePlace, useSaveVisitDetails, type FullVisit, type Place } from './queries'
 import { btn, card, field, primaryBtn, secondaryBtn, sectionTitle, textLink } from './ui'
 import { toStartDate } from './visitDate'
+import TagInput from './TagInput'
+import { useVisitMeta } from '../constellation/visitMeta'
 
 const backLink = `${textLink} text-sm`
 
@@ -175,15 +177,25 @@ function Visits({ destinationId, visited }: { destinationId: string; visited: bo
 
 function VisitRow({ visit: v, destinationId, only }: { visit: FullVisit; destinationId: string; only: boolean }) {
   const del = useDeleteVisit(destinationId)
-  const saveNote = useSaveVisitNote()
+  const save = useSaveVisitDetails()
+  const known = useVisitMeta().data?.tags.map(([t]) => t) ?? []
   const [editing, setEditing] = useState(false)
   const [note, setNote] = useState(v.note ?? '')
+  const [tags, setTags] = useState(v.tags)
+  const [companions, setCompanions] = useState(v.companions ?? '')
   const label = formatVisitDate(v.startDate, v.precision)
-  const failed = del.error ?? saveNote.error
+  const failed = del.error ?? save.error
+  const hasDetails = Boolean(v.note || v.tags.length || v.companions)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    saveNote.mutate({ visitId: v.id, note }, { onSuccess: () => setEditing(false) })
+    save.mutate({ visitId: v.id, note, tags, companions }, { onSuccess: () => setEditing(false) })
+  }
+  const cancel = () => {
+    setNote(v.note ?? '')
+    setTags(v.tags)
+    setCompanions(v.companions ?? '')
+    setEditing(false)
   }
 
   return (
@@ -191,7 +203,11 @@ function VisitRow({ visit: v, destinationId, only }: { visit: FullVisit; destina
       <div className="flex items-center justify-between gap-2">
         <span className="tabular-nums">{label}</span>
         <div className="flex items-center gap-3 text-xs">
-          {!editing && <button type="button" onClick={() => setEditing(true)} className={textLink}>{v.note ? 'Edit note' : 'Add note'}</button>}
+          {!editing && (
+            <button type="button" onClick={() => setEditing(true)} className={textLink}>
+              {hasDetails ? 'Edit details' : 'Add note or tags'}<span className="sr-only">: {label}</span>
+            </button>
+          )}
           <button
             type="button"
             disabled={del.isPending || only}
@@ -204,16 +220,31 @@ function VisitRow({ visit: v, destinationId, only }: { visit: FullVisit; destina
         </div>
       </div>
       {editing ? (
-        <form onSubmit={submit} className="mt-3 flex flex-col gap-2">
-          <label className="sr-only" htmlFor={`note-${v.id}`}>Note for {label}</label>
-          <textarea id={`note-${v.id}`} autoFocus rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} className={`${field} w-full`} />
+        <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
+          <div>
+            <label className="block text-xs text-muted" htmlFor={`note-${v.id}`}>Note</label>
+            <textarea id={`note-${v.id}`} autoFocus rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} className={`${field} mt-1.5 w-full`} />
+          </div>
+          <TagInput value={tags} onChange={setTags} known={known} />
+          <div>
+            <label className="block text-xs text-muted" htmlFor={`with-${v.id}`}>Who you went with</label>
+            <input id={`with-${v.id}`} maxLength={200} value={companions} onChange={(e) => setCompanions(e.target.value)} placeholder="e.g. Asha and Dev" className={`${field} mt-1.5 w-full`} />
+          </div>
           <div className="flex gap-2">
-            <button type="submit" disabled={saveNote.isPending} className={primaryBtn}>Save note</button>
-            <button type="button" onClick={() => { setNote(v.note ?? ''); setEditing(false) }} className={secondaryBtn}>Cancel</button>
+            <button type="submit" disabled={save.isPending} className={primaryBtn}>Save</button>
+            <button type="button" onClick={cancel} className={secondaryBtn}>Cancel</button>
           </div>
         </form>
       ) : (
-        v.note && <p className="mt-2 whitespace-pre-wrap text-muted">{v.note}</p>
+        <>
+          {v.note && <p className="mt-2 whitespace-pre-wrap text-muted">{v.note}</p>}
+          {v.companions && <p className="mt-2 text-muted">With {v.companions}</p>}
+          {v.tags.length > 0 && (
+            <ul aria-label="Tags" className="mt-2 flex flex-wrap gap-1.5">
+              {v.tags.map((t) => <li key={t} className="rounded-full bg-surface px-2.5 py-0.5 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-line)]">{t}</li>)}
+            </ul>
+          )}
+        </>
       )}
       {failed && <p role="alert" className="mt-2 text-sm text-wishlist">Couldn't save: {failed.message}</p>}
     </li>

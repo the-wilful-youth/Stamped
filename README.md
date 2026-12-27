@@ -18,15 +18,15 @@
 
 ## Features
 
-- **Constellation map**: a dark MapLibre globe on OpenFreeMap tiles, with Natural Earth India-POV borders, clustering, status filters and an accessible list view. Marker shape carries meaning, not just colour: filled for visited, hollow for wishlist, a pulsing ring for planned, and a diamond (in the status colour) for sacred sites, with a legend.
+- **Constellation map**: a dark MapLibre globe on OpenFreeMap tiles, with Natural Earth India-POV borders, clustering, status filters and an accessible list view. Marker shape carries meaning, not just colour: filled for visited, hollow for wishlist, a pulsing ring for planned, and a diamond (in the status colour) for sacred sites, with a legend. Filter by visit tag, scrub through the years you travelled, and toggle your geotagged photos as a map layer.
 - **Adding places**: search via Photon (OpenStreetMap), ranked toward the region you're viewing. For places OpenStreetMap doesn't know, **drop a pin** on the map (or pin the map centre from the keyboard); Photon's reverse lookup suggests a name, region and country, you can edit the name, and a link opens the OpenStreetMap editor at that spot so the place can be added for everyone.
-- **Visits**: multiple visits per place with date precision (`day`, `month`, `year`, `unknown`), notes, rename and archive.
+- **Visits**: multiple visits per place with date precision (`day`, `month`, `year`, `unknown`), notes, tags (solo, family, trek…) and who you went with; rename and archive.
 - **To Visit**: a wishlist with priority and a reason per place.
-- **Journeys**: ordered trips with drag or button reordering, route previews on each card, visits linked to trips, a timeline that handles imprecise dates, and replay on the map with the route drawn and its straight-line distance. "On the way" suggests Hot List sites and wishlist places near the route, and photos taken during the trip's dates are offered for linking (never linked without a click).
-- **Memories and photos**: multi-file upload with EXIF read in the browser, WebP previews, duplicate warnings, a GPS-based place suggestion (never linked without confirmation), a gallery and lightbox, private signed URLs, and an "On this day" card for past visits on today's date.
-- **Hot Lists**: 8 curated pilgrimage lists covering 57 sites (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, Sapta Puri, Ashtavinayak), each site with its source and a verified/contested/unverified label. Follow lists like tags and track progress. For contested sites (e.g. Vaidyanath, Nageshwar, Bhimashankar), choose which location counts for you.
-- **Statistics and export**: unique places vs visits, states, countries, visits by year and list progress, each with its definition; a downloadable "passport card" image drawn in the browser; and a full ZIP export (JSON, CSVs, original photos).
-- **Account and privacy**: Google OAuth (PKCE) or email/password with scanner-safe `/auth/confirm` links, public `/privacy` and `/terms` pages, a photo storage meter, and self-service account deletion.
+- **Journeys**: ordered trips with drag or button reordering, route previews on each card, visits linked to trips, a timeline that handles imprecise dates, and replay on the map with the route drawn and its straight-line distance. "On the way" suggests Hot List sites and wishlist places near the route, and photos taken during the trip's dates are offered for linking (never linked without a click). Share one journey through a revocable, read-only link (off by default; only the trip's name, dates and stops are visible).
+- **Memories and photos**: multi-file upload with EXIF read in the browser, WebP previews, iPhone HEIC support (converted in the browser for previews; the original is kept), a side-by-side duplicate prompt, a GPS-based place suggestion (never linked without confirmation), a gallery and lightbox, private signed URLs, and an "On this day" card for past visits on today's date.
+- **Hot Lists**: 8 curated pilgrimage lists covering 57 sites (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, Sapta Puri, Ashtavinayak), each site with its source and a verified/contested/unverified label. Follow lists like tags and track progress. For contested sites (e.g. Vaidyanath, Nageshwar, Bhimashankar), choose which location counts for you. Build your own lists of saved places with the same progress view.
+- **Statistics and export**: unique places vs visits, states, countries, visits by year and list progress, each with its definition; travel extremes (northern-, southern-, eastern-, westernmost places), straight-line journey km and your longest travel streak; top tags; a downloadable "passport card" image drawn in the browser; print-friendly trip and stats pages; a full ZIP export (JSON, CSVs, original photos) with a reminder after 6 months; and CSV import with a preview before anything is saved.
+- **Account and privacy**: Google OAuth (PKCE) or email/password with scanner-safe `/auth/confirm` links, public `/privacy` and `/terms` pages, a photo storage meter, self-service account deletion, and an offline copy of your place list (per user, cleared on sign-out) so the list still opens without a connection.
 
 ---
 
@@ -163,6 +163,8 @@ mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 !== "ATA"' -simplify
   -o format=topojson quantization=1e5 public/geo/world.topo.json
 ```
 
+- iPhone HEIC conversion: [`heic-to`](https://github.com/hoppergee/heic-to) (LGPL-3.0, bundling libheif). It's loaded only when a HEIC photo is uploaded, as a separate file; keep its licence notice when distributing the app.
+
 ---
 
 ## Deployment (Vercel)
@@ -173,3 +175,4 @@ mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 !== "ATA"' -simplify
 4. `robots.txt` and `sitemap.xml` are generated at build time.
 5. Update your Supabase Site URL and Redirect URLs, and the Google OAuth Authorized JavaScript origins, to match the production domain.
 6. Set `CONTACT_EMAIL` in `src/app/legal.ts`; the Contact sections of `/privacy` and `/terms` stay hidden while it's empty.
+7. Optional keep-alive: `.github/workflows/keep-alive.yml` pings the public catalogue weekly so a free-tier Supabase project isn't paused for inactivity. Add repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY` (GitHub → Settings → Secrets and variables → Actions). Check Supabase's current pause policy to confirm an API request counts as activity.

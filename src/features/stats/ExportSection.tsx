@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { supabase } from '../../lib/supabase'
 import { useSession } from '../../app/session'
 import { buildExportZip, LARGE_EXPORT_BYTES, loadExportData, type ExportData } from './export'
 
@@ -22,6 +24,7 @@ function save(blob: Blob) {
 
 export default function ExportSection() {
   const userId = useSession().user.id
+  const qc = useQueryClient()
   const [state, setState] = useState<State>({ kind: 'idle' })
   const abort = useRef<AbortController | null>(null)
 
@@ -37,6 +40,10 @@ export default function ExportSection() {
       }
       const blob = await buildExportZip(userId, data, ctrl.signal, progress)
       save(blob)
+      // Feeds the backup reminder. Best effort: the download has already started, so a failure here (or a
+      // database without migration 0016) must not turn into an export error.
+      void supabase.from('profiles').upsert({ last_export_at: new Date().toISOString() }, { onConflict: 'user_id' })
+        .then(() => qc.invalidateQueries({ queryKey: ['last-export'] }))
       setState({ kind: 'idle', note: `Download started (${mb(blob.size)}). The ZIP's manifest.json lists any photos that couldn't be included.` })
     } catch (e) {
       if (ctrl.signal.aborted) setState({ kind: 'idle', note: 'Export cancelled.' })

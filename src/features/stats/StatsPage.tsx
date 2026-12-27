@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useStats, type StatsData } from './queries'
 import { drawPassportCard } from './passportCard'
+import TravelStats from './TravelStats'
+import TagStats from './TagStats'
+import PrintButton from '../../app/PrintButton'
 
 const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
 const heading = 'text-sm font-medium text-muted'
@@ -75,6 +78,8 @@ function Body({ s }: { s: StatsData }) {
           </ul>
         )}
       </section>
+      <TravelStats />
+      <TagStats />
     </>
   )
 }
@@ -112,7 +117,10 @@ export default function StatsPage() {
     <div className="mx-auto max-w-4xl p-6 md:p-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="font-display text-4xl">Statistics</h1>
-        {data && data.uniqueVisited > 0 && <PassportButton s={data} />}
+        <div className="flex flex-wrap items-start gap-2">
+          <PrintButton label="Print statistics" />
+          {data && data.uniqueVisited > 0 && <PassportButton s={data} />}
+        </div>
       </div>
       {isPending && <p className="mt-8 text-sm text-muted">Loading…</p>}
       {isError && <p role="alert" className="mt-8 text-sm text-wishlist">Couldn't load your statistics. Try reloading.</p>}

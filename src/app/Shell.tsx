@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import CommandPalette from './CommandPalette'
+import OfflineBanner from './OfflineBanner'
+import BackupReminder from './BackupReminder'
 import { useTitle } from './legal'
 import { Logo } from './Logo'
 
@@ -166,6 +168,8 @@ export default function Shell() {
       </nav>
       <main className="relative min-h-0 flex-1 overflow-auto">
         <Outlet />
+        <OfflineBanner />
+        <BackupReminder />
       </main>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { listProgress } from '../../domain/progress'
 import Progress from './Progress'
+import MyListsSection from '../mylists/MyListsSection'
 import { useFollows, useHotLists, useLinkedDestinations, useToggleFollow, type HotList } from './queries'
 
 export default function HotListsPage() {
@@ -38,6 +39,8 @@ export default function HotListsPage() {
           ))}
         </ul>
       )}
+
+      <MyListsSection />
 
       {toggle.isError && (
         <p role="alert" className="mt-4 rounded-lg bg-wishlist/10 px-3 py-2 text-sm text-wishlist">

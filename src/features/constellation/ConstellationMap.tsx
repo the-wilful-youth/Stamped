@@ -23,6 +23,8 @@ const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark'
 const FOCUS_ZOOM = 15 // street level: nearby temples and landmarks are labelled from z14
 const HIT_PX = 8 // touch-friendly slop around markers
 const MARKER_LAYERS = ['clusters', 'places', 'places-sacred']
+const PHOTO_LAYERS = ['photo-clusters', 'photo-points']
+const PHOTO_CLUSTER_MAX = 16 // past this, photos taken at one spot stay merged; clicking opens the first
 
 // Vite pre-bundles MapLibre away from its worker file, so MapLibre can't find it on its own.
 setWorkerUrl(workerUrl)
@@ -48,11 +50,23 @@ function diamondImage(hollow: boolean) {
   return ctx.getImageData(0, 0, size, size)
 }
 
+/** A rounded square SDF for photo markers: a different shape from every place marker. */
+function squareImage() {
+  const size = 24
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  ctx.beginPath()
+  ctx.roundRect(4, 4, size - 8, size - 8, 3)
+  ctx.fill()
+  return ctx.getImageData(0, 0, size, size)
+}
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint, route }: ConstellationMapProps) {
+export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint, route, photos, onOpenPhoto }: ConstellationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -62,9 +76,11 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
   const [bordersFailed, setBordersFailed] = useState(false)
 
   const onPickRef = useRef(onPickPoint)
+  const onPhotoRef = useRef(onOpenPhoto)
   useEffect(() => {
     onSelectRef.current = onSelect
     onPickRef.current = onPickPoint
+    onPhotoRef.current = onOpenPhoto
   })
 
   // Create the map once; props flow in through the effects below.
@@ -190,6 +206,33 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': c.visited, 'line-opacity': 0.45, 'line-width': 1.5, 'line-dasharray': [2, 2] },
       })
+      // Geotagged photos (main map, when toggled): grey squares with a light edge, under the places.
+      map.addSource('photos', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 30, clusterMaxZoom: PHOTO_CLUSTER_MAX })
+      map.addImage('photo-square', squareImage(), { sdf: true, pixelRatio: 2 })
+      map.addLayer({
+        id: 'photo-clusters',
+        type: 'symbol',
+        source: 'photos',
+        filter: ['has', 'point_count'],
+        layout: {
+          'icon-image': 'photo-square',
+          'icon-size': ['interpolate', ['linear'], ['get', 'point_count'], 2, 1.6, 50, 2.4],
+          'icon-allow-overlap': true,
+          'text-field': ['get', 'point_count_abbreviated'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 10,
+          'text-allow-overlap': true,
+        },
+        paint: { 'icon-color': c.muted, 'icon-halo-color': c.text, 'icon-halo-width': 1, 'text-color': c.bg },
+      })
+      map.addLayer({
+        id: 'photo-points',
+        type: 'symbol',
+        source: 'photos',
+        filter: notCluster,
+        layout: { 'icon-image': 'photo-square', 'icon-allow-overlap': true },
+        paint: { 'icon-color': c.muted, 'icon-halo-color': c.text, 'icon-halo-width': 1 },
+      })
       map.addLayer({
         id: 'place-glow',
         type: 'circle',
@@ -270,11 +313,13 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       setReady(true)
     })
 
+    // Places win over photos when both are under the pointer.
     const hitAt = (p: ScreenPoint): MapGeoJSONFeature | undefined => {
       if (!map.getLayer('places')) return undefined
       const box: [PointLike, PointLike] = [[p.x - HIT_PX, p.y - HIT_PX], [p.x + HIT_PX, p.y + HIT_PX]]
-      return map.queryRenderedFeatures(box, { layers: MARKER_LAYERS })[0]
+      return map.queryRenderedFeatures(box, { layers: MARKER_LAYERS })[0] ?? map.queryRenderedFeatures(box, { layers: PHOTO_LAYERS })[0]
     }
+    const isPhoto = (f: MapGeoJSONFeature) => f.source === 'photos'
 
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 12, className: 'stamped-tip' })
     map.on('mousemove', (e) => {
@@ -284,7 +329,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       const n = f.properties.point_count as number | undefined
       tip
         .setLngLat((f.geometry as Point).coordinates as [number, number])
-        .setText(n ? `${n} places · click to zoom in` : (f.properties.name as string))
+        .setText(isPhoto(f) ? (n ? `${n} photos · click to see them` : 'Photo · click to open') : n ? `${n} places · click to zoom in` : (f.properties.name as string))
         .addTo(map)
     })
     map.on('mouseout', () => tip.remove())
@@ -295,6 +340,20 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       tip.remove()
       if (!f) return onSelectRef.current(null)
       const center = (f.geometry as Point).coordinates as [number, number]
+      if (isPhoto(f)) {
+        const src = map.getSource('photos') as GeoJSONSource
+        if (!f.properties.point_count) return onPhotoRef.current?.(f.properties.id as string)
+        const id = f.properties.cluster_id as number
+        void src.getClusterExpansionZoom(id).then((zoom) => {
+          if (zoom <= PHOTO_CLUSTER_MAX && zoom > map.getZoom()) {
+            map.easeTo({ center, zoom: zoom + 0.5 })
+            return
+          }
+          // Can't split further (same spot): open the first; the viewer's arrows move through the rest.
+          return src.getClusterLeaves(id, 1, 0).then(([leaf]) => leaf && onPhotoRef.current?.(leaf.properties!.id as string))
+        })
+        return
+      }
       if (f.properties.point_count) {
         // A bright dot is several places: zoom until it splits.
         void (map.getSource('places') as GeoJSONSource)
@@ -324,6 +383,14 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     }
     ;(mapRef.current!.getSource('places') as GeoJSONSource).setData(data)
   }, [destinations, ready])
+
+  useEffect(() => {
+    if (!ready) return
+    ;(mapRef.current!.getSource('photos') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: (photos ?? []).map((p) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id } })),
+    })
+  }, [photos, ready])
 
   const routeKey = JSON.stringify(route ?? [])
   useEffect(() => {

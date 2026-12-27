@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { useSession } from './session'
 import ExportSection from '../features/stats/ExportSection'
 import DeleteAccount from './DeleteAccount'
 import StorageUsage from './StorageUsage'
+import ImportSection from '../features/import/ImportSection'
+import RemovedPlaces from '../features/restore/RemovedPlaces'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
 
 const viewOptions: { value: MapViewPref; label: string; hint: string }[] = [
@@ -13,6 +16,11 @@ const viewOptions: { value: MapViewPref; label: string; hint: string }[] = [
 ]
 
 export default function SettingsPage() {
+  // /settings#export (from the backup reminder) scrolls to that section; the router doesn't do hash scrolling itself.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+  }, [hash])
   const session = useSession()
   const [error, setError] = useState<string | null>(null)
   const email = session.user.email ?? 'Signed in'
@@ -75,6 +83,10 @@ export default function SettingsPage() {
       </section>
 
       <StorageUsage />
+
+      <ImportSection />
+
+      <RemovedPlaces />
 
       <div className="mt-6">
         <ExportSection />

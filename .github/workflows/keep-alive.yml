@@ -1,0 +1,25 @@
+name: Keep Supabase awake
+
+# Free-tier Supabase projects pause after a stretch of inactivity. One cheap read a week keeps this one in use.
+# Whether a REST request counts as "activity" for the pause policy is Supabase's call: check their current docs.
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No checkout needed (and actions/checkout can't fetch this repo's SHA-256 objects anyway).
+      # Add repository secrets SUPABASE_URL and SUPABASE_ANON_KEY. The anon key is public by design (it ships in
+      # the web app); it lives in secrets only so the project URL isn't hard-coded in a public repo.
+      # The catalogue (collections) is readable by anon since migration 0009.
+      - name: Ping the REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: curl --fail --silent --show-error --max-time 30 -o /dev/null -H "apikey: $SUPABASE_ANON_KEY" "$SUPABASE_URL/rest/v1/collections?select=id&limit=1"

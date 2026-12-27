@@ -16,6 +16,10 @@ import { useDestinations } from './queries'
 import { reverseGeocode, type PlaceSuggestion } from '../../lib/geocode'
 import { CAMERA } from '../../lib/geo'
 import { useMapViewPref } from '../settings/queries'
+import { usePhotos } from '../memories/queries'
+import Lightbox from '../memories/Lightbox'
+import { useVisitMeta } from './visitMeta'
+import YearScrubber from './YearScrubber'
 
 export default function ConstellationPage() {
   const { data: all = [], isPending, isError } = useDestinations()
@@ -44,7 +48,19 @@ export default function ConstellationPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [])
 
-  const visible = useMemo(() => applyFilters(all, filters), [all, filters])
+  const visitMeta = useVisitMeta().data
+  const visible = useMemo(() => applyFilters(all, filters, visitMeta?.meta), [all, filters, visitMeta])
+  const tagNames = useMemo(() => visitMeta?.tags.map(([t]) => t) ?? [], [visitMeta])
+  const setYear = useCallback((year: number | null) => setFilters((f) => ({ ...f, year })), [])
+
+  // shortcut: photo rows (not images) load with the map even when the layer is off; gate the query if photo counts get large.
+  const photoQuery = usePhotos()
+  const [showPhotos, setShowPhotos] = useState(false)
+  const [openPhoto, setOpenPhoto] = useState<string | null>(null)
+  const geoPhotos = useMemo(
+    () => (photoQuery.data ?? []).flatMap((p) => (p.lat !== null && p.lon !== null ? [{ id: p.id, lat: p.lat, lon: p.lon }] : [])),
+    [photoQuery.data],
+  )
   const selected = all.find((d) => d.id === selectedId)
   const close = useCallback(() => setSelectedId(null), [])
   const cancelAdd = useCallback(() => setPending(null), [])
@@ -96,8 +112,17 @@ export default function ConstellationPage() {
         </div>
       ) : (
         <div className="absolute inset-0">
-          <ConstellationMap destinations={visible} view={view} selectedId={selectedId} onSelect={setSelectedId} pending={pending} onPickPoint={pinning ? pinAt : undefined} />
-          <MapLegend />
+          <ConstellationMap
+            destinations={visible}
+            view={view}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            pending={pending}
+            onPickPoint={pinning ? pinAt : undefined}
+            photos={showPhotos ? geoPhotos : undefined}
+            onOpenPhoto={setOpenPhoto}
+          />
+          <MapLegend photos={showPhotos} />
         </div>
       )}
 
@@ -118,8 +143,28 @@ export default function ConstellationPage() {
           <PlaceSearch inputRef={searchRef} onPick={pick} near={CAMERA[view].center} onDropPin={startPin} />
         </div>
         <div className="pointer-events-auto">
-          <FilterChips filters={filters} onChange={setFilters} />
+          <FilterChips filters={filters} onChange={setFilters} tags={tagNames} />
         </div>
+        <div className="pointer-events-auto flex flex-wrap items-start gap-2">
+          {!showList && (
+            <button
+              type="button"
+              aria-pressed={showPhotos}
+              onClick={() => setShowPhotos(!showPhotos)}
+              className={`chrome flex items-center gap-1.5 rounded-full px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors ${showPhotos ? 'font-medium text-text !shadow-[inset_0_0_0_1px_var(--color-text)]' : 'text-muted hover:text-text'}`}
+            >
+              <span aria-hidden className="size-2 rounded-[2px] bg-muted shadow-[0_0_0_1px_var(--color-text)]" />
+              Photos
+            </button>
+          )}
+          {visitMeta?.minYear != null && <YearScrubber min={visitMeta.minYear} value={filters.year ?? null} onChange={setYear} />}
+        </div>
+        {showPhotos && !showList && photoQuery.isError && (
+          <p role="alert" className="chrome pointer-events-auto w-80 max-w-full rounded-lg px-3 py-2 text-sm text-wishlist">Couldn't load your photos. Try reloading.</p>
+        )}
+        {showPhotos && !showList && photoQuery.isSuccess && geoPhotos.length === 0 && (
+          <p role="status" className="chrome pointer-events-auto w-80 max-w-full rounded-lg px-3 py-2 text-sm text-muted">None of your photos have a location. Photos with GPS data show here as squares.</p>
+        )}
         {pinning && (
           <p role="status" className="chrome pointer-events-auto flex w-80 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2 text-sm text-text">
             Click the map where the place is, or move the map and use Pin the centre.
@@ -137,6 +182,8 @@ export default function ConstellationPage() {
         )}
         <p className="sr-only" aria-live="polite">{visible.length} of {all.length} destinations shown</p>
       </div>
+
+      {openPhoto && <Lightbox ids={geoPhotos.map((p) => p.id)} startId={openPhoto} onClose={() => setOpenPhoto(null)} />}
 
       {pending ? (
         <AddPlacePanel key={`${pending.osmRef ?? ""}@${pending.lat},${pending.lon}`} place={pending} onClose={cancelAdd} onSaved={saved} />

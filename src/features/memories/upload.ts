@@ -1,4 +1,5 @@
 import { readExif } from '../../lib/exif'
+import { decodeHeic, previewPlan } from '../../lib/heic'
 import { makeThumbs } from '../../lib/thumbs'
 import { supabase } from '../../lib/supabase'
 import { bucket, photoPath, type Photo } from './queries'
@@ -8,10 +9,11 @@ export async function sha256Hex(buf: ArrayBuffer): Promise<string> {
   return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-export async function hasDuplicate(sha256: string): Promise<boolean> {
+/** Id of an earlier upload of the same bytes, or null. */
+export async function findDuplicate(sha256: string): Promise<string | null> {
   const { data, error } = await supabase.from('photos').select('id').eq('sha256', sha256).limit(1)
   if (error) throw error
-  return data.length > 0
+  return data[0]?.id ?? null
 }
 
 export function extOf(file: File): string {
@@ -26,15 +28,24 @@ export interface Saved {
   lat: number | null
   lon: number | null
   hasPreview: boolean
+  conversionFailed: boolean
 }
 
 /**
  * Reads EXIF, makes thumbnails, inserts the row (for its id), then uploads. On any upload failure the row and any uploaded
  * files are removed, so a retry starts clean. onStep reports which step is running: supabase-js can't report byte progress.
  */
-export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, onStep: (step: 'reading' | 'saving' | 'uploading') => void): Promise<Saved> {
+export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, onStep: (step: 'reading' | 'converting' | 'saving' | 'uploading') => void): Promise<Saved> {
   onStep('reading')
-  const [exif, thumbs] = await Promise.all([readExif(buf), makeThumbs(file)])
+  const [exif, native] = await Promise.all([readExif(buf), makeThumbs(file)])
+  let thumbs = native
+  let conversionFailed = false
+  if (previewPlan(file, native !== null) === 'convert') {
+    // Previews only: the original HEIC is still uploaded unchanged below.
+    onStep('converting')
+    thumbs = await decodeHeic(file).then(makeThumbs, () => null)
+    conversionFailed = thumbs === null
+  }
 
   onStep('saving')
   const { data, error } = await supabase
@@ -69,5 +80,5 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
     await supabase.from('photos').delete().eq('id', p.id)
     throw e
   }
-  return { id: p.id, lat: exif.lat, lon: exif.lon, hasPreview: thumbs !== null }
+  return { id: p.id, lat: exif.lat, lon: exif.lon, hasPreview: thumbs !== null, conversionFailed }
 }
