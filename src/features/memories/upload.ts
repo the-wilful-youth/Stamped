@@ -1,4 +1,5 @@
 import { readExif } from '../../lib/exif'
+import { deleteFromDrive, findOrCreateDriveFolder, getDriveToken, isDriveEnabled, uploadToDrive } from '../../lib/gdrive'
 import { decodeHeic, previewPlan } from '../../lib/heic'
 import { makeThumbs, shouldResizeOriginals } from '../../lib/thumbs'
 import { supabase } from '../../lib/supabase'
@@ -48,9 +49,25 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
     conversionFailed = thumbs === null
   }
 
-  const originalBlob: Blob = thumbs?.resizedOriginal && thumbs.resizedOriginal.size < file.size ? thumbs.resizedOriginal : file
+  const driveToken = isDriveEnabled() ? getDriveToken() : null
+  const useDrive = driveToken !== null
+  // When using Google Drive, keep the untouched full camera file in the user's own Drive.
+  const originalBlob: Blob =
+    !useDrive && thumbs?.resizedOriginal && thumbs.resizedOriginal.size < file.size ? thumbs.resizedOriginal : file
   const originalExt = originalBlob === file ? extOf(file) : originalBlob.type === 'image/webp' ? 'webp' : 'jpg'
   const originalMime = originalBlob === file ? file.type.slice(0, 100) || null : originalBlob.type
+
+  let driveFileId: string | null = null
+  if (useDrive && driveToken) {
+    onStep('uploading')
+    const folderId = await findOrCreateDriveFolder(driveToken)
+    const uploaded = await uploadToDrive(driveToken, originalBlob, {
+      name: file.name.slice(0, 200) || `photo.${originalExt}`,
+      mimeType: originalMime || 'application/octet-stream',
+      folderId,
+    })
+    driveFileId = uploaded.id
+  }
 
   onStep('saving')
   const { data, error } = await supabase
@@ -66,14 +83,20 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
       lat: exif.lat,
       lon: exif.lon,
       sha256,
+      storage_provider: driveFileId ? 'gdrive' : 'supabase',
+      drive_file_id: driveFileId,
     })
     .select('id, user_id, original_ext')
     .single()
-  if (error) throw error
+  if (error) {
+    if (driveFileId && driveToken) await deleteFromDrive(driveToken, driveFileId)
+    throw error
+  }
   const p: Pick<Photo, 'id' | 'userId' | 'originalExt'> = { id: data.id, userId: data.user_id, originalExt: data.original_ext }
 
   onStep('uploading')
-  const files: [string, Blob][] = [[photoPath(p, 'original'), originalBlob]]
+  const files: [string, Blob][] = []
+  if (!driveFileId) files.push([photoPath(p, 'original'), originalBlob])
   if (thumbs) files.push([photoPath(p, '400'), thumbs.t400], [photoPath(p, '1600'), thumbs.t1600])
   try {
     for (const [path, blob] of files) {
@@ -81,7 +104,8 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
       if (res.error) throw res.error
     }
   } catch (e) {
-    await bucket().remove(files.map(([path]) => path))
+    if (driveFileId && driveToken) await deleteFromDrive(driveToken, driveFileId)
+    if (files.length > 0) await bucket().remove(files.map(([path]) => path))
     await supabase.from('photos').delete().eq('id', p.id)
     throw e
   }
