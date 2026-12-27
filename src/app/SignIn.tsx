@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { Logo } from './Logo'
+import { useTitle } from './legal'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
@@ -22,6 +23,7 @@ const FRIENDLY: Record<string, string> = {
 const describe = (e: AuthError | Error) => ('code' in e && e.code && FRIENDLY[e.code]) || e.message
 
 export default function SignIn({ initialError }: { initialError: string | null }) {
+  useTitle(null)
   const [mode, setMode] = useState<Mode>('signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -183,7 +185,8 @@ export default function SignIn({ initialError }: { initialError: string | null }
         </div>
         <p className="mt-6 text-center text-xs text-muted">
           Only you can see your places. Nothing is shared.{' '}
-          <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>
+          <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>{' · '}
+          <a href="/terms" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Terms</a>
         </p>
       </div>
     </main>

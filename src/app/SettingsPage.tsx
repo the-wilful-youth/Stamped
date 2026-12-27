@@ -80,7 +80,8 @@ export default function SettingsPage() {
       <DeleteAccount userId={session.user.id} />
 
       <p className="mt-8 text-center text-xs text-muted">
-        <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>
+        <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>{' · '}
+        <a href="/terms" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Terms</a>
       </p>
     </div>
   )

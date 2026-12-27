@@ -1,8 +1,5 @@
 import { Logo } from './Logo'
-
-// Set this before publishing: Google's OAuth consent screen and visitors need a way to reach you.
-const CONTACT_EMAIL = ''
-const UPDATED = '27 December 2026'
+import { CONTACT_EMAIL, LEGAL_UPDATED as UPDATED, useTitle } from './legal'
 
 const h2 = 'mt-10 font-display text-2xl'
 const p = 'mt-3 leading-relaxed text-muted'
@@ -10,6 +7,7 @@ const li = 'leading-relaxed text-muted'
 
 /** Public: reachable signed in or out (AuthGate lets /privacy through). Plain description of what the app does. */
 export default function PrivacyPage() {
+  useTitle('Privacy')
   return (
     <main className="h-full overflow-auto">
       <article className="mx-auto max-w-2xl px-6 py-12 md:py-16">
@@ -67,6 +65,9 @@ export default function PrivacyPage() {
             </p>
           </>
         )}
+        <p className="mt-12 text-sm text-muted">
+          See also the <a href="/terms" className="text-text underline underline-offset-2">Terms of use</a>.
+        </p>
       </article>
     </main>
   )

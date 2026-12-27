@@ -9,7 +9,20 @@ const siteUrl = process.env.VITE_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCT
 
 export default defineConfig({
   plugins: [
-    { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl.replace(/\/$/, '')) },
+    {
+      name: 'site-url',
+      transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl.replace(/\/$/, '')),
+      // robots.txt always; sitemap.xml only when the site URL is known, since sitemap entries must be absolute.
+      generateBundle() {
+        const base = siteUrl.replace(/\/$/, '')
+        const pages = ['/', '/privacy', '/terms'] // the only pages visible without signing in
+        if (base) {
+          const urls = pages.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n')
+          this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` })
+        }
+        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\n# Same signal as thewilfulyouth.dev: allow search and AI answers, not AI training.\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}` })
+      },
+    },
     react(),
     tailwindcss(),
     // App shell only; user data is never cached offline in v1.
@@ -34,5 +47,6 @@ export default defineConfig({
   // Always the same origin: the saved sign-in lives per origin, and only :5173 is allowed by Google/Supabase redirects.
   // If 5173 is busy, fail loudly instead of moving to 5174 (where you'd look signed out).
   server: { port: 5173, strictPort: true },
-  test: { environment: 'node' },
+  // DB tests boot Postgres (PGlite/WASM) and run every migration per file; in parallel that can pass the 10 s default.
+  test: { environment: 'node', hookTimeout: 30_000 },
 })

@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
+import { useTitle } from './legal'
 import { Logo } from './Logo'
 
 interface NavItem {
@@ -110,7 +111,12 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-muted hover:bg-white/[0.03] hover:text-text',
   ].join(' ')
 
+// Detail pages are titled by their section; a page can't know a place's name before it loads, and that's fine for a tab.
+const titleFor = (path: string) =>
+  path.startsWith('/places/') ? 'Place' : path === '/' ? 'My Constellation' : links.find((l) => l.to !== '/' && path.startsWith(l.to))?.label ?? 'Page not found'
+
 export default function Shell() {
+  useTitle(titleFor(useLocation().pathname))
   return (
     <div className="flex h-full flex-col-reverse md:flex-row">
       <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:w-56 md:border-r md:py-6">

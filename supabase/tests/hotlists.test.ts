@@ -38,9 +38,18 @@ describe('seed', () => {
     expect(await as(A, `select slug from places where btrim(source_reference) = ''`)).toEqual([])
   })
 
-  it('is read-only for users', async () => {
-    await expect(as(A, `insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('x', 'x', 'IN', 0, 0, 'verified', 'x')`)).rejects.toThrow()
-    await expect(as(null, 'select * from places')).rejects.toThrow()
+  it('is public to read (for the CDN-cached /api/catalog) but writable by no one', async () => {
+    expect((await as(null, 'select count(*)::int as n from collections'))[0].n).toBeGreaterThan(0)
+    for (const user of [A, null]) {
+      await expect(as(user, `insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('x', 'x', 'IN', 0, 0, 'verified', 'x')`)).rejects.toThrow()
+      await expect(as(user, `update collections set name = 'x'`)).rejects.toThrow(/permission denied/)
+      await expect(as(user, `delete from collection_places`)).rejects.toThrow(/permission denied/)
+    }
+  })
+
+  it("signed-out readers still can't see anyone's follows or destinations", async () => {
+    await expect(as(null, 'select * from collection_follows')).rejects.toThrow(/permission denied/)
+    await expect(as(null, 'select * from destinations')).rejects.toThrow(/permission denied/)
   })
 })
 
