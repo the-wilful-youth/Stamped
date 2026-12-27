@@ -130,10 +130,10 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
   }
 
   return (
-    <li className={`rounded-2xl p-4 shadow-[inset_0_0_0_1px_var(--color-line)] ${selected ? 'bg-elevated' : 'bg-surface'}`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-display text-lg leading-tight">
+    <li className={`rounded-2xl p-4 transition-colors ${selected ? 'bg-elevated shadow-[inset_0_1px_0_#ffffff14,inset_0_0_0_1px_#ffffff28]' : 'card'}`}>
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-lg leading-snug">
             <button type="button" onClick={onSelect} aria-current={selected ? 'true' : undefined} className="rounded text-left outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-visited">
               {p.name}
             </button>

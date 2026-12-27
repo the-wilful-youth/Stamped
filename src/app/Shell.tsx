@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { useDestinations } from '../features/constellation/queries'
 import CommandPalette from './CommandPalette'
 import OfflineBanner from './OfflineBanner'
 import BackupReminder from './BackupReminder'
@@ -112,13 +113,39 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     'max-md:flex-col max-md:justify-center max-md:gap-1 max-md:px-2 max-md:py-2',
     'motion-safe:transition-colors',
     isActive
-      ? 'font-medium text-text md:bg-white/[0.06] before:absolute before:bg-visited before:rounded-full max-md:before:inset-x-3 max-md:before:top-0 max-md:before:h-0.5 md:before:inset-y-2 md:before:left-0 md:before:w-0.5'
+      ? 'font-medium text-text md:bg-white/[0.06] md:shadow-[inset_0_1px_0_#ffffff0d,inset_0_0_0_1px_var(--color-line)] before:absolute before:bg-visited before:rounded-full max-md:before:inset-x-3 max-md:before:top-0 max-md:before:h-0.5 md:before:inset-y-2 md:before:left-0 md:before:w-0.5'
       : 'text-muted hover:bg-white/[0.03] hover:text-text',
   ].join(' ')
 
 // Detail pages are titled by their section; a page can't know a place's name before it loads, and that's fine for a tab.
 const titleFor = (path: string) =>
   path.startsWith('/places/') ? 'Place' : path === '/' ? 'My Constellation' : links.find((l) => l.to !== '/' && path.startsWith(l.to))?.label ?? 'Page not found'
+
+function AtlasSummary() {
+  const { data: places = [] } = useDestinations()
+  const stats = useMemo(() => {
+    const visited = places.filter((p) => p.status === 'visited')
+    const regions = new Set(visited.map((p) => p.region).filter(Boolean)).size
+    const countries = new Set(visited.map((p) => p.countryCode).filter(Boolean)).size
+    return { visited: visited.length, planned: places.filter((p) => p.status === 'planned').length, regions, countries }
+  }, [places])
+
+  return (
+    <Link
+      to="/stats"
+      className="mt-auto hidden border-t border-line px-5 pt-4 pb-1 text-xs outline-none hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-visited md:block"
+    >
+      <p className="font-medium text-text tabular-nums">
+        {stats.visited === 0 ? 'Your atlas awaits' : `${stats.visited} ${stats.visited === 1 ? 'place' : 'places'} visited`}
+      </p>
+      <p className="mt-1 text-muted tabular-nums">
+        {stats.visited === 0
+          ? 'Search or pick a Hot List'
+          : `${stats.regions} ${stats.regions === 1 ? 'region' : 'regions'} · ${stats.countries} ${stats.countries === 1 ? 'country' : 'countries'}`}
+      </p>
+    </Link>
+  )
+}
 
 export default function Shell() {
   useTitle(titleFor(useLocation().pathname))
@@ -138,13 +165,13 @@ export default function Shell() {
   return (
     <ToastProvider>
     <div className="flex h-full flex-col-reverse md:flex-row">
-      <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:w-56 md:border-r md:py-6">
+      <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:flex md:w-56 md:flex-col md:border-r md:py-6">
         <div className="hidden px-5 pb-6 md:block">
           <Logo />
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="mt-5 flex w-full items-center justify-between gap-2 rounded-lg bg-elevated px-3 py-2 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors"
+            className="mt-5 flex w-full items-center justify-between gap-2 rounded-lg bg-elevated px-3 py-2 text-xs text-muted shadow-[inset_0_1px_0_#ffffff0a,inset_0_0_0_1px_var(--color-line)] outline-none hover:text-text hover:shadow-[inset_0_1px_0_#ffffff14,inset_0_0_0_1px_#ffffff24] focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-all"
           >
             <span className="flex items-center gap-2">
               <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current stroke-[1.5]">
@@ -167,6 +194,7 @@ export default function Shell() {
             </li>
           ))}
         </ul>
+        <AtlasSummary />
       </nav>
       <main className="relative min-h-0 flex-1 overflow-auto">
         <Outlet />

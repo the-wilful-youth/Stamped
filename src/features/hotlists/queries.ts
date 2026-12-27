@@ -25,6 +25,7 @@ export interface HotList {
   name: string
   description: string | null
   source: string
+  kind: 'sacred' | 'other'
   placeIds: { id: string }[]
 }
 
@@ -34,6 +35,7 @@ type CatalogRow = {
   name: string
   description: string | null
   source_reference: string
+  kind?: 'sacred' | 'other'
   collection_places: { position: number; places: Record<string, unknown> }[]
 }
 
@@ -79,7 +81,22 @@ export function useHotLists() {
         name: r.name,
         description: r.description,
         source: r.source_reference,
+        kind: r.kind ?? 'sacred',
         placeIds: r.collection_places.map((cp) => ({ id: cp.places.id as string })),
+      })),
+  })
+}
+
+export function useCatalogLists() {
+  return useQuery({
+    ...catalogQuery,
+    select: (rows) =>
+      rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        name: r.name,
+        kind: (r.kind ?? 'sacred') as 'sacred' | 'other',
+        places: [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places)),
       })),
   })
 }

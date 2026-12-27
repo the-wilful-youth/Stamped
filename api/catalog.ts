@@ -2,7 +2,7 @@
 // Only public reference data goes through here; private user data never does, so a shared cache is safe.
 export const config = { runtime: 'edge' }
 
-export const CATALOG_SELECT = 'id,slug,name,description,source_reference,sort,collection_places(position,places(*))'
+export const CATALOG_SELECT = 'id,slug,name,description,source_reference,kind,sort,collection_places(position,places(*))'
 
 // The CDN keeps it a day and serves the old copy for up to a week while refreshing in the background;
 // browsers re-check after 5 minutes. The catalogue only changes with a migration.
