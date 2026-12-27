@@ -1,0 +1,99 @@
+import { NO_CREDENTIALS, expect, hasCredentials, mainNav, test } from './helpers.ts'
+
+// These tests write to whatever Supabase project .env.local points at. Each one removes what it adds.
+test.skip(!hasCredentials, NO_CREDENTIALS)
+
+const MAP_TIMEOUT = 30_000
+
+test('map page loads with filters, legend and a list view', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('application', { name: /^Map of / })).toBeVisible({ timeout: MAP_TIMEOUT })
+  const filters = page.getByRole('group', { name: 'Filter destinations' })
+  for (const chip of ['Visited', 'Planned', 'Wishlist', 'Sacred']) await expect(filters.getByRole('button', { name: chip })).toBeVisible()
+  await expect(page.getByText('Map legend')).toBeAttached()
+
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'List', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('application')).toHaveCount(0)
+})
+
+test('add a place by pin drop, open it, then remove it', async ({ page }) => {
+  const name = `E2E ${Date.now()}`
+  await page.goto('/')
+  await expect(page.getByRole('application', { name: /^Map of / })).toBeVisible({ timeout: MAP_TIMEOUT })
+
+  await page.getByRole('button', { name: 'Drop pin' }).click()
+  await page.getByRole('button', { name: 'Pin the centre' }).click({ timeout: MAP_TIMEOUT })
+  // The reverse lookup uses Photon, a free public service; its outages shouldn't fail this suite.
+  const panel = page.getByRole('complementary', { name: 'New pin' })
+  const lookupFailed = page.getByText(/Couldn't (identify a country|look up that spot)/)
+  await expect(panel.or(lookupFailed)).toBeVisible({ timeout: 20_000 })
+  test.skip(await lookupFailed.isVisible(), `Pin reverse lookup (Photon) failed: ${await lookupFailed.textContent()}`)
+
+  await panel.getByLabel('Name').fill(name)
+  await panel.getByRole('button', { name: "I've been here" }).click()
+  await expect(page.getByRole('heading', { name })).toBeVisible() // preview of the saved place
+
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  const row = page.getByRole('button', { name: new RegExp(`^${name}\\b`) })
+  await expect(row).toBeVisible()
+  await row.click()
+  await page.getByRole('link', { name: 'Open details' }).click()
+  await expect(page).toHaveURL(/\/places\//)
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your visits' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Remove from map' }).click()
+  await page.getByRole('group', { name: 'Confirm removal' }).getByRole('button', { name: 'Remove' }).click()
+  await expect(page).toHaveURL('/')
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  await expect(page.getByRole('button', { name: new RegExp(`^${name}\\b`) })).toHaveCount(0)
+})
+
+test('every nav item opens its page', async ({ page }) => {
+  await page.goto('/')
+  for (const label of ['My Constellation', 'To Visit', 'Journeys', 'Memories', 'Hot Lists', 'Statistics', 'Settings']) {
+    await mainNav(page).getByRole('link', { name: label }).click()
+    await expect(page.getByRole('heading', { level: 1, name: label })).toBeAttached({ timeout: 15_000 })
+    await expect(page.getByRole('heading', { name: 'Something went wrong' })).toHaveCount(0)
+  }
+})
+
+test('create a journey, open it, then archive it', async ({ page }) => {
+  const name = `E2E journey ${Date.now()}`
+  await page.goto('/journeys')
+  await page.getByRole('button', { name: 'New journey' }).click()
+  await page.getByRole('region', { name: 'New journey' }).getByLabel('Name').fill(name)
+  await page.getByRole('button', { name: 'Create journey' }).click()
+  await expect(page).toHaveURL(/\/journeys\/[^/]+$/)
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+
+  await mainNav(page).getByRole('link', { name: 'Journeys' }).click()
+  const link = page.getByRole('link', { name: new RegExp(`^${name}\\b`) })
+  await link.click()
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+
+  await page.goBack()
+  await page.getByRole('button', { name: `Archive ${name}` }).click()
+  await page.getByRole('group', { name: `Confirm archiving ${name}` }).getByRole('button', { name: 'Archive' }).click()
+  await expect(link).toHaveCount(0)
+})
+
+test('hot lists render and a list opens with its progress', async ({ page }) => {
+  await page.goto('/hot-lists')
+  const first = page.getByRole('main').getByRole('listitem').getByRole('heading', { level: 2 }).getByRole('link').first()
+  await expect(first).toBeVisible({ timeout: 15_000 })
+  const listName = (await first.textContent())!.trim()
+  await first.click()
+  await expect(page.getByRole('heading', { level: 1, name: listName })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: `${listName} progress` })).toBeVisible()
+  await expect(page.getByText(/^\d+ of \d+ visited$/).first()).toBeVisible()
+})
+
+test('settings shows storage and export sections', async ({ page }) => {
+  await page.goto('/settings')
+  await expect(page.getByRole('region', { name: 'Photo storage' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Photo storage used' }).or(page.getByText("Couldn't load storage use."))).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByText("Couldn't load storage use.")).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Your data' })).toBeVisible()
+})

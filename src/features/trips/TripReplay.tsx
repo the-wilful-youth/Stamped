@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { routeKm } from '../../domain/ontheway'
 import type { MapDestination } from '../../domain/types'
 import { defaultView } from '../../lib/geo'
 import ConstellationMap from '../constellation/ConstellationMap'
@@ -13,6 +14,7 @@ export default function TripReplay({ stops }: { stops: MapDestination[] }) {
   const [playing, setPlaying] = useState(false)
   const [noAutoplay] = useState(reducedMotion)
   const view = useMemo(() => defaultView(stops), [stops])
+  const route = useMemo(() => stops.map((s): [number, number] => [s.lon, s.lat]), [stops])
   const i = index === null ? null : Math.min(index, stops.length - 1) // a stop may be removed mid-replay
   const current = i === null ? null : stops[i]
 
@@ -30,7 +32,7 @@ export default function TripReplay({ stops }: { stops: MapDestination[] }) {
   return (
     <div className="mt-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--color-line)] sm:aspect-[16/9]">
-        <ConstellationMap destinations={stops} view={view} selectedId={current?.id ?? null} onSelect={(id) => id && setIndex(stops.findIndex((s) => s.id === id))} pending={null} flyToSelected />
+        <ConstellationMap destinations={stops} view={view} selectedId={current?.id ?? null} onSelect={(id) => id && setIndex(stops.findIndex((s) => s.id === id))} pending={null} flyToSelected route={route} />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => go((i ?? 1) - 1)} disabled={i === null || i === 0} className={quietBtn}>Previous</button>
@@ -54,6 +56,11 @@ export default function TripReplay({ stops }: { stops: MapDestination[] }) {
           {current ? <>Stop <span className="tabular-nums">{i! + 1} of {stops.length}</span>: <span className="text-text">{current.name}</span></> : `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`}
         </p>
       </div>
+      {stops.length > 1 && (
+        <p className="mt-2 text-xs text-muted">
+          ≈ <span className="tabular-nums">{Math.round(routeKm(stops)).toLocaleString('en-IN')} km</span> straight-line between stops (not road distance)
+        </p>
+      )}
       {noAutoplay && <p className="mt-2 text-xs text-muted">Autoplay is off because your device asks for reduced motion. Use Previous and Next to step through.</p>}
     </div>
   )

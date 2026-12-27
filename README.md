@@ -9,26 +9,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/React-19-171720?style=flat&logo=react&logoColor=cfe9f9" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-7-171720?style=flat&logo=typescript&logoColor=cfe9f9" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-171720?style=flat&logo=supabase&logoColor=7fd6e0" alt="Supabase" />
-  <img src="https://img.shields.io/badge/MapLibre-GL-171720?style=flat" alt="MapLibre GL" />
-  <img src="https://img.shields.io/badge/PWA-Ready-171720?style=flat" alt="PWA Ready" />
+  <a href="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
 </p>
+
+<p align="center">React 19 · TypeScript · Supabase (Postgres + RLS) · MapLibre GL · PWA</p>
 
 ---
 
 ## Features
 
-- **Constellation Map** — Dark MapLibre globe powered by OpenFreeMap tiles with Natural Earth India-POV borders, clustering, status filters, street-level temple highlights, and an accessible list view.
-- **Place Search & Visits** — Search via Photon (OpenStreetMap), deduplicate by OSM ID, record multiple visits with flexible date precision (`day`, `month`, `year`, `unknown`), rename, or archive places.
-- **To Visit (Wishlist)** — Track places you want to go with priority and notes, and promote them to visited in one click.
-- **Journeys (Trips)** — Group destinations into ordered trips, link visits, sort timelines with imprecise dates, and step through trip replay.
-- **Memories & Photo Archive** — Multi-file upload with browser-side EXIF parsing, thumbnail generation, lightbox viewer, nearest-destination matching, and private signed URLs.
-- **Hot Lists (Sacred India)** — 7 curated pilgrimage lists covering 49 deduplicated sites (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, Sapta Puri) with source references and progress tracking.
-- **Statistics & Export** — View unique places vs. visits, coverage, and export everything (JSON, CSVs, and original photos) as a ZIP archive.
-- **Privacy & Auth** — Google OAuth (PKCE), email/password sign-up with scanner-safe `/auth/confirm` links, public `/privacy` page, and self-service account deletion (`delete_my_account()`).
+- **Constellation map**: a dark MapLibre globe on OpenFreeMap tiles, with Natural Earth India-POV borders, clustering, status filters and an accessible list view. Marker shape carries meaning, not just colour: filled for visited, hollow for wishlist, a pulsing ring for planned, and a diamond (in the status colour) for sacred sites, with a legend.
+- **Adding places**: search via Photon (OpenStreetMap), ranked toward the region you're viewing. For places OpenStreetMap doesn't know, **drop a pin** on the map (or pin the map centre from the keyboard); Photon's reverse lookup suggests a name, region and country, you can edit the name, and a link opens the OpenStreetMap editor at that spot so the place can be added for everyone.
+- **Visits**: multiple visits per place with date precision (`day`, `month`, `year`, `unknown`), notes, rename and archive.
+- **To Visit**: a wishlist with priority and a reason per place.
+- **Journeys**: ordered trips with drag or button reordering, route previews on each card, visits linked to trips, a timeline that handles imprecise dates, and replay on the map with the route drawn and its straight-line distance. "On the way" suggests Hot List sites and wishlist places near the route, and photos taken during the trip's dates are offered for linking (never linked without a click).
+- **Memories and photos**: multi-file upload with EXIF read in the browser, WebP previews, duplicate warnings, a GPS-based place suggestion (never linked without confirmation), a gallery and lightbox, private signed URLs, and an "On this day" card for past visits on today's date.
+- **Hot Lists**: 8 curated pilgrimage lists covering 57 sites (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, Sapta Puri, Ashtavinayak), each site with its source and a verified/contested/unverified label. Follow lists like tags and track progress. For contested sites (e.g. Vaidyanath, Nageshwar, Bhimashankar), choose which location counts for you.
+- **Statistics and export**: unique places vs visits, states, countries, visits by year and list progress, each with its definition; a downloadable "passport card" image drawn in the browser; and a full ZIP export (JSON, CSVs, original photos).
+- **Account and privacy**: Google OAuth (PKCE) or email/password with scanner-safe `/auth/confirm` links, public `/privacy` and `/terms` pages, a photo storage meter, and self-service account deletion.
 
 ---
 
@@ -37,11 +35,11 @@
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router, TanStack Query |
-| Mapping & Geo | MapLibre GL, D3-geo, TopoJSON (`india.topo.json`, `world.topo.json`), Photon geocoding |
+| Mapping & Geo | MapLibre GL, topojson-client (`india.topo.json`, `world.topo.json`), Photon search and reverse lookup |
 | Backend | Supabase (Auth, Postgres with Row-Level Security, private Storage) |
 | Validation & Media | Zod, `exifr`, browser Canvas thumbnails & ZIP export |
-| Quality & Tooling | Vitest, PGlite (WASM Postgres RLS tests), `oxlint`, `vite-plugin-pwa`, GitHub Actions |
-| Hosting | Vercel (`vercel.json` with SPA fallback and strict CSP/security headers) |
+| Quality & Tooling | Vitest, PGlite (WASM Postgres RLS tests), Playwright (end-to-end), `oxlint`, `vite-plugin-pwa`, GitHub Actions |
+| Hosting | Vercel: static SPA with strict CSP/security headers, plus one Edge Function (`api/catalog.ts`) that serves the Hot Lists catalogue from the CDN cache |
 
 ---
 
@@ -49,7 +47,7 @@
 
 ### Prerequisites
 
-- **Node.js** 20+
+- **Node.js** 22 or newer (CI runs Node 26)
 - A free **[Supabase](https://supabase.com)** project (no Docker required for tests — RLS suites run on PGlite)
 
 ### Local Setup
@@ -82,6 +80,7 @@ npm run dev      # http://localhost:5173
 | --- | --- |
 | `npm run dev` | Start Vite dev server on `http://localhost:5173` (strict port) |
 | `npm test` | Run unit tests and PGlite Postgres RLS/migration tests |
+| `npm run test:e2e` | Playwright end-to-end tests against the dev server. Signed-out tests always run; signed-in ones run when `E2E_EMAIL` and `E2E_PASSWORD` (a dedicated email/password test account) are set in `.env.local`. They add and remove data in the Supabase project `.env.local` points at. |
 | `npm run lint` | Lint source files with `oxlint` |
 | `npm run build` | Type-check (`tsc -b`) and build production bundle + PWA assets |
 | `npm run preview` | Preview the production build locally |
@@ -123,7 +122,7 @@ npm run dev      # http://localhost:5173
 - **Row-Level Security (RLS)** is enabled on every user table (`user_id = auth.uid()`).
 - **Composite foreign keys** prevent visits, wishlist entries, or trip links from referencing another user's rows.
 - **`security_invoker` views** ensure `destination_status` always respects the caller's RLS policies.
-- **No anonymous access** — all grants are revoked from `anon` and `public`.
+- **No anonymous access to user data**: grants are revoked from `anon` and `public` on every user table. The one exception is the Hot Lists catalogue (`places`, `collections`, `collection_places`), public reference data that signed-out requests may read but nobody can write, so `/api/catalog` can serve one CDN-cached copy.
 - **Private storage** — photos live under `{uid}/{photo_id}/...` and are served through short-lived signed URLs.
 - **Input validation** — external geocoding responses are validated with Zod; database constraints reject invalid values.
 - **Automated proof** — `supabase/tests/*.test.ts` execute the real migrations against PGlite to verify cross-user isolation, trip ownership, hot list progress, and account deletion.
@@ -133,6 +132,8 @@ npm run dev      # http://localhost:5173
 ## Project Structure
 
 ```text
+api/              Vercel Edge Function: CDN-cached Hot Lists catalogue
+e2e/              Playwright end-to-end tests
 src/
   app/            App shell, routing, auth gate, sign-in, settings, privacy
   domain/         Pure domain logic & tests (filters, dates, timeline, progress, stats)
@@ -167,6 +168,8 @@ mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 !== "ATA"' -simplify
 ## Deployment (Vercel)
 
 1. Import this repository into Vercel (Vite preset).
-2. Add environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. `vercel.json` handles SPA routing (including `/auth/confirm` and `/privacy`), HSTS, frame denial, referrer policy, and CSP headers scoped to Supabase, OpenFreeMap, and Photon.
-4. Update your Supabase Site URL / Redirect URLs and Google OAuth Authorized JavaScript origins to match your production domain.
+2. Add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the Edge Function reads them too). For a custom domain, also set `VITE_SITE_URL=https://<your-domain>` so link previews and `sitemap.xml` use absolute URLs; on the default Vercel domain this is detected automatically.
+3. `vercel.json` handles SPA routing (including `/auth/confirm`, `/privacy` and `/terms`), HSTS, frame denial, the referrer policy and a CSP limited to Supabase, OpenFreeMap and Photon. If you change Supabase projects, update its URL in the CSP.
+4. `robots.txt` and `sitemap.xml` are generated at build time.
+5. Update your Supabase Site URL and Redirect URLs, and the Google OAuth Authorized JavaScript origins, to match the production domain.
+6. Set `CONTACT_EMAIL` in `src/app/legal.ts`; the Contact sections of `/privacy` and `/terms` stay hidden while it's empty.

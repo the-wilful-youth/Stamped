@@ -52,7 +52,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint }: ConstellationMapProps) {
+export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint, route }: ConstellationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -168,6 +168,15 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         filter: ['has', 'point_count'],
         layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 11 },
         paint: { 'text-color': c.bg },
+      })
+      // Trip routes: straight dashed segments between stops, drawn under the markers.
+      map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
+      map.addLayer({
+        id: 'route',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': c.visited, 'line-opacity': 0.45, 'line-width': 1.5, 'line-dasharray': [2, 2] },
       })
       map.addLayer({
         id: 'place-glow',
@@ -303,6 +312,16 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     }
     ;(mapRef.current!.getSource('places') as GeoJSONSource).setData(data)
   }, [destinations, ready])
+
+  const routeKey = JSON.stringify(route ?? [])
+  useEffect(() => {
+    if (!ready) return
+    const coords = JSON.parse(routeKey) as [number, number][]
+    ;(mapRef.current!.getSource('route') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: coords.length > 1 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: {} }] : [],
+    })
+  }, [routeKey, ready])
 
   // Planned places pulse: a ring grows and fades every 2.2 s. Static under reduced motion, and no frame loop
   // (which repaints the map continuously) when nothing is planned.

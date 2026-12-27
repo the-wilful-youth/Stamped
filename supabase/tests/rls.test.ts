@@ -134,3 +134,12 @@ describe('foundation tables (trips, photos, memories, hot lists)', () => {
     expect((await as(null, `select slug from places where slug = 'test-site'`)).length).toBe(1) // public catalogue (migration 0009)
   })
 })
+
+describe('photo links (migration 0013)', () => {
+  it('link a photo to the same trip only once', async () => {
+    const [t] = await as<{ id: string }>(A, `insert into trips (name) values ('Link test') returning id`)
+    const [p] = await as<{ id: string }>(A, `insert into photos (original_name) values ('dup.jpg') returning id`)
+    await as(A, 'insert into photo_links (photo_id, trip_id) values ($1, $2)', [p.id, t.id])
+    await expect(as(A, 'insert into photo_links (photo_id, trip_id) values ($1, $2)', [p.id, t.id])).rejects.toThrow(/duplicate key/)
+  })
+})

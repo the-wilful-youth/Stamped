@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 // Link previews need an absolute og:image URL. Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time;
 // VITE_SITE_URL overrides it (e.g. a custom domain). Without either, the URL stays relative.
@@ -48,5 +48,6 @@ export default defineConfig({
   // If 5173 is busy, fail loudly instead of moving to 5174 (where you'd look signed out).
   server: { port: 5173, strictPort: true },
   // DB tests boot Postgres (PGlite/WASM) and run every migration per file; in parallel that can pass the 10 s default.
-  test: { environment: 'node', hookTimeout: 30_000 },
+  // e2e/ holds Playwright specs (npm run test:e2e); Vitest would otherwise try to run them.
+  test: { environment: 'node', hookTimeout: 30_000, exclude: [...configDefaults.exclude, 'e2e/**'] },
 })

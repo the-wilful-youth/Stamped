@@ -22,7 +22,7 @@ describe('seed', () => {
       'chota-char-dham': 4,
       'panch-kedar': 5,
       'panch-prayag': 5,
-      'sapta-puri': 7,
+      'sapta-puri': 7, ashtavinayak: 8,
     })
   })
 
@@ -96,5 +96,16 @@ describe('link_destination_to_place', () => {
   it('refuses a second destination for the same site', async () => {
     const other = (await as<{ id: string }>(A, `select public.add_place('Somnath again', null, 'IN', 20.89, 70.40, null, 'wishlist') as id`))[0].id
     await expect(as(A, 'select public.link_destination_to_place($1, $2)', [other, await placeId('somnath')])).rejects.toThrow(/already counted/)
+  })
+})
+
+describe('Ashtavinayak (migration 0012)', () => {
+  it('has all eight temples in their traditional order, each with a source', async () => {
+    const rows = await as<{ slug: string; source_reference: string }>(A, `
+      select p.slug, p.source_reference from collection_places cp
+      join collections c on c.id = cp.collection_id join places p on p.id = cp.place_id
+      where c.slug = 'ashtavinayak' order by cp.position`)
+    expect(rows.map((r) => r.slug)).toEqual(['mayureshwar-morgaon', 'siddhivinayak-siddhatek', 'ballaleshwar-pali', 'varadavinayak-mahad', 'chintamani-theur', 'girijatmaj-lenyadri', 'vighneshwar-ozar', 'mahaganapati-ranjangaon'])
+    expect(rows.every((r) => r.source_reference.length > 0)).toBe(true)
   })
 })

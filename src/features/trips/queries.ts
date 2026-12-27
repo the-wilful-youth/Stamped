@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { DatePrecision } from '../../domain/dates'
 import type { PlaceSuggestion } from '../../lib/geocode'
+import { fetchAll } from '../../lib/fetchAll'
 import { supabase } from '../../lib/supabase'
 
 export type TripStatus = 'planned' | 'ongoing' | 'completed'
@@ -77,10 +78,11 @@ const VISIT_COLS = `id, start_date, date_precision, trip_id, destinations!inner(
 export function useTrips() {
   return useQuery({
     queryKey: ['trips'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('trips').select(TRIP_COLS).is('archived_at', null).order('start_date', { ascending: false, nullsFirst: true }).order('created_at', { ascending: false })
-      if (error) throw error
-      return data.map(toTrip)
+    queryFn: async ({ signal }) => {
+      // Paged by id (unique, so pages never overlap), then shown undated first, then newest start, then newest created.
+      const rows = await fetchAll('trips', `${TRIP_COLS}, created_at`, 'id', signal, (q) => q.is('archived_at', null))
+      const key = (r: Row) => [(r.start_date as string | null) ?? '\uffff', r.created_at as string] as const
+      return rows.sort((a, b) => key(b)[0].localeCompare(key(a)[0]) || key(b)[1].localeCompare(key(a)[1])).map(toTrip)
     },
   })
 }
@@ -117,12 +119,12 @@ export function useVisitsOf(destinationIds?: string[]) {
   return useQuery({
     queryKey: ['timeline', destinationIds ?? 'all'],
     enabled: !destinationIds || destinationIds.length > 0,
-    queryFn: async () => {
-      let q = supabase.from('visits').select(VISIT_COLS).is('destinations.archived_at', null)
-      if (destinationIds) q = q.in('destination_id', destinationIds)
-      const { data, error } = await q
-      if (error) throw error
-      return data.map(toVisit)
+    queryFn: async ({ signal }) => {
+      const rows = await fetchAll('visits', VISIT_COLS, 'id', signal, (q) => {
+        q = q.is('destinations.archived_at', null)
+        return destinationIds ? q.in('destination_id', destinationIds) : q
+      })
+      return rows.map(toVisit)
     },
   })
 }
@@ -174,6 +176,10 @@ export const useAddSearchedStop = (tripId: string) =>
     supabase.rpc('add_trip_place', { p_trip_id: tripId, p_name: p.name, p_region: p.region, p_country_code: p.countryCode, p_lat: p.lat, p_lon: p.lon, p_osm_ref: p.osmRef }),
   )
 
+/** A Hot List site as the last stop, linked to the catalogue (so list progress counts it), with no wishlist entry. */
+export const useAddCatalogStop = (tripId: string) =>
+  useTripWrite((placeId: string) => supabase.rpc('add_trip_catalog_stop', { p_trip_id: tripId, p_place_id: placeId }))
+
 export const useRemoveStop = () => useTripWrite((stopId: string) => supabase.from('trip_destinations').delete().eq('id', stopId))
 
 export const useSetPlannedDate = () =>
@@ -194,4 +200,24 @@ export function useReorderStops(tripId: string) {
       write.mutate(stops.map((s) => s.id))
     },
   }
+}
+
+/** Ids of the photos linked to this trip. */
+export function useTripPhotoIds(tripId: string) {
+  return useQuery({
+    queryKey: ['trips', tripId, 'photo-links'],
+    queryFn: async ({ signal }) => new Set((await fetchAll('photo_links', 'id, photo_id', 'id', signal, (q) => q.eq('trip_id', tripId))).map((r) => r.photo_id as string)),
+  })
+}
+
+/** Links photos to this trip by hand; nothing is linked without the user's click. */
+export function useLinkTripPhotos(tripId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (photoIds: string[]) => {
+      const { error } = await supabase.from('photo_links').insert(photoIds.map((photo_id) => ({ photo_id, trip_id: tripId, source: 'manual' })))
+      if (error) throw error
+    },
+    onSettled: () => Promise.all([['trips', tripId, 'photo-links'], ['photos']].map((queryKey) => qc.invalidateQueries({ queryKey }))),
+  })
 }

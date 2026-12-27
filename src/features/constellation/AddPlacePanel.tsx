@@ -51,6 +51,18 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
               className="mt-1.5 block w-full rounded-lg bg-elevated px-3 py-2 text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none focus-visible:ring-2 focus-visible:ring-visited"
             />
           </label>
+          {/* Search misses places OpenStreetMap doesn't have; adding them there fixes search for everyone (Photon refreshes from OSM). */}
+          <p className="mt-3 text-xs text-muted">
+            Not on the map for anyone?{' '}
+            <a
+              href={`https://www.openstreetmap.org/edit#map=18/${place.lat.toFixed(5)}/${place.lon.toFixed(5)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded text-text underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-visited"
+            >
+              Add it to OpenStreetMap<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </>
       )}
 
