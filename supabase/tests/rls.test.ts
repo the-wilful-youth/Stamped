@@ -131,6 +131,6 @@ describe('foundation tables (trips, photos, memories, hot lists)', () => {
     await db.exec(`insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('test-site', 'Test', 'IN', 25, 80, 'verified', 'test')`)
     expect((await as(B, `select slug from places where slug = 'test-site'`)).length).toBe(1)
     await expect(as(A, `insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('x', 'x', 'IN', 0, 0, 'verified', 'x')`)).rejects.toThrow(/permission denied/)
-    await expect(as(null, 'select * from places')).rejects.toThrow(/permission denied/)
+    expect((await as(null, `select slug from places where slug = 'test-site'`)).length).toBe(1) // public catalogue (migration 0009)
   })
 })

@@ -22,7 +22,9 @@ function SetupNeeded() {
   )
 }
 
-const queryClient = new QueryClient()
+// Data only changes when this user edits it, and every edit invalidates its queries, so a minute of freshness
+// stops refetching everything on each tab switch or page revisit without showing stale results after edits.
+const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000 } } })
 
 export default function Root() {
   if (!configured) return <SetupNeeded />

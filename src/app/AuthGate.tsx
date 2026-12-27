@@ -8,6 +8,7 @@ import SignIn, { RESET_FLAG } from './SignIn'
 import ConfirmLinkPage from './ConfirmLinkPage'
 import PageLoading from './PageLoading'
 import PrivacyPage from './PrivacyPage'
+import TermsPage from './TermsPage'
 import { readConfirmLink, readUrlAuthError } from './authLinks'
 
 /** Shows the sign-in screen until there is a session, then the app. */
@@ -51,6 +52,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
 
   // Public page: must open signed out (Google's consent screen links to it).
   if (window.location.pathname === '/privacy') return <PrivacyPage />
+  if (window.location.pathname === '/terms') return <TermsPage />
   if (confirmLink) return <ConfirmLinkPage link={confirmLink} />
   if (session === undefined) return <PageLoading />
   if (!session) return <SignIn initialError={authError} />

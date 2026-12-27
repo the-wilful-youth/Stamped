@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
+import { CATALOG_SELECT } from '../../../api/catalog'
 
 export interface CatalogPlace {
   id: string
@@ -26,59 +27,74 @@ export interface HotList {
   placeIds: { id: string }[]
 }
 
+type CatalogRow = {
+  id: string
+  slug: string
+  name: string
+  description: string | null
+  source_reference: string
+  collection_places: { position: number; places: Record<string, unknown> }[]
+}
+
+const toPlace = (p: Record<string, unknown>): CatalogPlace => ({
+  id: p.id as string,
+  slug: p.slug as string,
+  name: p.name as string,
+  alternateNames: p.alternate_names as string[],
+  region: p.region as string | null,
+  countryCode: p.country_code as string,
+  lat: p.lat as number,
+  lon: p.lon as number,
+  verification: p.verification_status as CatalogPlace['verification'],
+  source: p.source_reference as string,
+  notes: p.notes as string | null,
+})
+
+/** The whole catalogue in one request: from the CDN-cached /api/catalog in production, else straight from Supabase. */
+async function fetchCatalog(): Promise<CatalogRow[]> {
+  if (!import.meta.env.DEV) {
+    try {
+      const res = await fetch('/api/catalog')
+      if (res.ok) return (await res.json()) as CatalogRow[]
+    } catch {
+      // fall through: the direct query below still works for signed-in users
+    }
+  }
+  const { data, error } = await supabase.from('collections').select(CATALOG_SELECT).order('sort')
+  if (error) throw error
+  return data as unknown as CatalogRow[]
+}
+
+// One cached query feeds both hooks; system data that changes only with a migration.
+const catalogQuery = { queryKey: ['hot-lists'], queryFn: fetchCatalog, staleTime: Infinity }
+
 export function useHotLists() {
   return useQuery({
-    queryKey: ['hot-lists'],
-    staleTime: Infinity, // system data, changes only with a migration
-    queryFn: async (): Promise<HotList[]> => {
-      const { data, error } = await supabase.from('collections').select('id, slug, name, description, source_reference, collection_places(place_id)').order('sort')
-      if (error) throw error
-      return data.map((r) => ({
-        id: r.id as string,
-        slug: r.slug as string,
-        name: r.name as string,
-        description: r.description as string | null,
-        source: r.source_reference as string,
-        placeIds: (r.collection_places as { place_id: string }[]).map((cp) => ({ id: cp.place_id })),
-      }))
-    },
+    ...catalogQuery,
+    select: (rows): HotList[] =>
+      rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        name: r.name,
+        description: r.description,
+        source: r.source_reference,
+        placeIds: r.collection_places.map((cp) => ({ id: cp.places.id as string })),
+      })),
   })
 }
 
 export function useHotList(slug: string) {
   return useQuery({
-    queryKey: ['hot-lists', slug],
-    staleTime: Infinity,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('collections')
-        .select('id, slug, name, description, source_reference, collection_places(position, places(*))')
-        .eq('slug', slug)
-        .maybeSingle()
-      if (error) throw error
-      if (!data) return null
-      const rows = data.collection_places as unknown as { position: number; places: Record<string, unknown> }[]
-      const places: CatalogPlace[] = [...rows]
-        .sort((a, b) => a.position - b.position)
-        .map(({ places: p }) => ({
-          id: p.id as string,
-          slug: p.slug as string,
-          name: p.name as string,
-          alternateNames: p.alternate_names as string[],
-          region: p.region as string | null,
-          countryCode: p.country_code as string,
-          lat: p.lat as number,
-          lon: p.lon as number,
-          verification: p.verification_status as CatalogPlace['verification'],
-          source: p.source_reference as string,
-          notes: p.notes as string | null,
-        }))
-      return { id: data.id as string, name: data.name as string, description: data.description as string | null, source: data.source_reference as string, places }
+    ...catalogQuery,
+    select: (rows) => {
+      const r = rows.find((x) => x.slug === slug)
+      if (!r) return null
+      const places = [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places))
+      return { id: r.id, name: r.name, description: r.description, source: r.source_reference, places }
     },
   })
 }
 
-/** The user's places with their catalogue link. Under ['destinations'] so every destination write refreshes it. */
 export function useLinkedDestinations() {
   return useQuery({
     queryKey: ['destinations', 'linked'],
