@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { clearDriveToken, saveDriveToken } from '../../lib/gdrive'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
 
@@ -19,6 +20,8 @@ export interface Photo {
   lon: number | null
   caption: string | null
   favourite: boolean
+  storageProvider: 'supabase' | 'gdrive'
+  driveFileId: string | null
   links: PhotoLink[]
 }
 
@@ -45,6 +48,8 @@ interface PhotoRow {
   lon: number | null
   caption: string | null
   favourite: boolean
+  storage_provider?: 'supabase' | 'gdrive'
+  drive_file_id?: string | null
   photo_links: { id: string; destination_id: string | null }[]
 }
 
@@ -53,7 +58,7 @@ export function usePhotos() {
     queryKey: ['photos'],
     queryFn: async (): Promise<Photo[]> => {
       // Paged past PostgREST's 1,000-row cap by id, then put back in display order.
-      const rows = await fetchAll('photos', 'id, user_id, original_name, original_ext, width, height, taken_at, created_at, lat, lon, caption, favourite, photo_links(id, destination_id)', 'id')
+      const rows = await fetchAll('photos', 'id, user_id, original_name, original_ext, width, height, taken_at, created_at, lat, lon, caption, favourite, storage_provider, drive_file_id, photo_links(id, destination_id)', 'id')
       const data = rows as unknown as PhotoRow[]
       data.sort((a, b) => (b.taken_at ?? '').localeCompare(a.taken_at ?? '') || b.created_at.localeCompare(a.created_at))
       return data.map((r) => ({
@@ -68,6 +73,8 @@ export function usePhotos() {
         lon: r.lon,
         caption: r.caption,
         favourite: r.favourite,
+        storageProvider: r.storage_provider ?? 'supabase',
+        driveFileId: r.drive_file_id ?? null,
         links: r.photo_links.map((l) => ({ id: l.id, destinationId: l.destination_id })),
       }))
     },
@@ -76,7 +83,14 @@ export function usePhotos() {
 
 // Per-path cache, so adding one photo doesn't re-sign (and reload) every thumbnail on screen.
 const signed = new Map<string, { url: string | null; until: number }>()
-supabase.auth.onAuthStateChange((event) => event === 'SIGNED_OUT' && signed.clear())
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') {
+    signed.clear()
+    clearDriveToken()
+  } else if (session?.provider_token) {
+    saveDriveToken(session.provider_token)
+  }
+})
 
 /** Signed URLs (1 h) for many paths, in batches. A path with no object (e.g. HEIC without previews) maps to null. */
 export function useSignedUrls(paths: string[]) {

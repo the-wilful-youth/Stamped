@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router'
 import { useDestinations } from '../constellation/queries'
+import { fetchDriveOriginalBlob, getDriveToken } from '../../lib/gdrive'
 import LinkControl from './LinkControl'
 import { bucket, photoPath, useDeletePhoto, usePhotos, useSignedUrls, useUnlinkPhoto, useUpdatePhoto, type Photo } from './queries'
 import { altText, btn, danger, field, photoDate, primary, quiet, secondary, sectionTitle } from './ui'
@@ -103,6 +104,24 @@ function Details({ photo, onDeleted }: { photo: Photo; onDeleted: () => void }) 
   const openOriginal = async () => {
     setOpenError('')
     const tab = window.open('', '_blank') // open now, inside the click, so popup blockers allow it
+    if (photo.storageProvider === 'gdrive' && photo.driveFileId) {
+      const token = getDriveToken()
+      if (!token || !tab) {
+        tab?.close()
+        return setOpenError(token ? 'Allow pop-ups to open the original.' : 'Reconnect Google Drive in Settings to open this original.')
+      }
+      try {
+        const blob = await fetchDriveOriginalBlob(token, photo.driveFileId)
+        const objUrl = URL.createObjectURL(blob)
+        tab.opener = null
+        tab.location.href = objUrl
+        setTimeout(() => URL.revokeObjectURL(objUrl), 60_000)
+      } catch (e) {
+        tab.close()
+        setOpenError(e instanceof Error ? e.message : "Couldn't open the original from Google Drive.")
+      }
+      return
+    }
     const { data, error } = await bucket().createSignedUrl(photoPath(photo, 'original'), 3600)
     if (error || !tab) {
       tab?.close()
