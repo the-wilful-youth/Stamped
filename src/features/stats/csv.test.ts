@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest'
-import { toCsv } from './csv'
+import { toCsv, withStatus } from './csv'
 
 test('RFC 4180 escaping', () => {
   expect(toCsv([])).toBe('')
@@ -14,8 +14,7 @@ test('RFC 4180 escaping', () => {
 })
 
 describe('destinations.csv status column', () => {
-  it('marks places with a visit as visited and the rest as wishlist, so a re-import keeps them apart', async () => {
-    const { withStatus } = await import('./export')
+  it('marks places with a visit as visited and the rest as wishlist, so a re-import keeps them apart', () => {
     const rows = withStatus({
       destinations: [{ id: 'a', name: 'Kedarnath' }, { id: 'b', name: 'Leh' }],
       visits: [{ destination_id: 'a' }],

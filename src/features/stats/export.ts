@@ -1,6 +1,6 @@
 import { supabase } from '../../lib/supabase'
 import { zip, type ZipEntry } from '../../lib/zip'
-import { toCsv } from './csv'
+import { toCsv, withStatus } from './csv'
 import { fetchAll } from '../../lib/fetchAll'
 
 type Row = Record<string, unknown>
@@ -8,14 +8,6 @@ const USER_TABLES = ['profiles', 'destinations', 'visits', 'wishlist_entries', '
 // Stable paging order per table: its id, or its primary key (RLS already limits rows to one user).
 const ORDER_BY: Record<string, string[]> = { profiles: ['user_id'], memory_photos: ['memory_id', 'photo_id'], collection_follows: ['collection_id'] }
 const CSV_TABLES = ['destinations', 'visits', 'wishlist_entries', 'trips', 'trip_destinations', 'photos', 'memories']
-/**
- * destinations.csv gains a status column so the file re-imports faithfully (Settings → Import places accepts
- * visited | wishlist). Visited = has a visit; otherwise wishlist (a place only on a planned trip comes back as wishlist).
- */
-export function withStatus(tables: Record<string, Record<string, unknown>[]>): Record<string, unknown>[] {
-  const visited = new Set(tables.visits.map((v) => v.destination_id))
-  return tables.destinations.map((d) => ({ ...d, status: visited.has(d.id) ? 'visited' : 'wishlist' }))
-}
 
 export const LARGE_EXPORT_BYTES = 500 * 1024 ** 2
 
