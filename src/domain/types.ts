@@ -25,4 +25,5 @@ export interface ConstellationMapProps {
   selectedId: string | null
   onSelect: (id: string | null) => void
   pending: { lat: number; lon: number } | null // a searched place not saved yet
+  flyToSelected?: boolean // move the camera when selectedId changes from outside (e.g. trip replay)
 }

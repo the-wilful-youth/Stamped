@@ -1,0 +1,73 @@
+import { readExif } from '../../lib/exif'
+import { makeThumbs } from '../../lib/thumbs'
+import { supabase } from '../../lib/supabase'
+import { bucket, photoPath, type Photo } from './queries'
+
+export async function sha256Hex(buf: ArrayBuffer): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf))
+  return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export async function hasDuplicate(sha256: string): Promise<boolean> {
+  const { data, error } = await supabase.from('photos').select('id').eq('sha256', sha256).limit(1)
+  if (error) throw error
+  return data.length > 0
+}
+
+export function extOf(file: File): string {
+  const fromName = file.name.split('.').pop()?.toLowerCase() ?? ''
+  if (file.name.includes('.') && /^[a-z0-9]{1,5}$/.test(fromName)) return fromName
+  const fromMime = file.type.split('/')[1]?.toLowerCase() ?? ''
+  return /^[a-z0-9]{1,5}$/.test(fromMime) ? fromMime : 'bin'
+}
+
+export interface Saved {
+  id: string
+  lat: number | null
+  lon: number | null
+  hasPreview: boolean
+}
+
+/**
+ * Reads EXIF, makes thumbnails, inserts the row (for its id), then uploads. On any upload failure the row and any uploaded
+ * files are removed, so a retry starts clean. onStep reports which step is running: supabase-js can't report byte progress.
+ */
+export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, onStep: (step: 'reading' | 'saving' | 'uploading') => void): Promise<Saved> {
+  onStep('reading')
+  const [exif, thumbs] = await Promise.all([readExif(buf), makeThumbs(file)])
+
+  onStep('saving')
+  const { data, error } = await supabase
+    .from('photos')
+    .insert({
+      original_name: file.name.slice(0, 300) || null,
+      original_ext: extOf(file),
+      mime_type: file.type.slice(0, 100) || null,
+      size_bytes: file.size,
+      width: thumbs?.width ?? exif.width,
+      height: thumbs?.height ?? exif.height,
+      taken_at: exif.takenAt,
+      lat: exif.lat,
+      lon: exif.lon,
+      sha256,
+    })
+    .select('id, user_id, original_ext')
+    .single()
+  if (error) throw error
+  const p: Pick<Photo, 'id' | 'userId' | 'originalExt'> = { id: data.id, userId: data.user_id, originalExt: data.original_ext }
+
+  onStep('uploading')
+  const files: [string, Blob][] = [[photoPath(p, 'original'), file]]
+  if (thumbs) files.push([photoPath(p, '400'), thumbs.t400], [photoPath(p, '1600'), thumbs.t1600])
+  try {
+    for (const [path, blob] of files) {
+      const res = await bucket().upload(path, blob, { contentType: blob.type || 'application/octet-stream' })
+      if (res.error) throw res.error
+    }
+  } catch (e) {
+    await bucket().remove(files.map(([path]) => path))
+    await supabase.from('photos').delete().eq('id', p.id)
+    throw e
+  }
+  return { id: p.id, lat: exif.lat, lon: exif.lon, hasPreview: thumbs !== null }
+}

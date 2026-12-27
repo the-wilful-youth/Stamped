@@ -52,6 +52,10 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
 
   return (
     <div className="relative w-80 max-w-full">
+      <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-3 size-4 fill-none stroke-muted stroke-[1.5]">
+        <circle cx="7" cy="7" r="4.75" />
+        <path d="m10.5 10.5 3 3" strokeLinecap="round" />
+      </svg>
       <input
         type="search"
         role="combobox"
@@ -70,10 +74,10 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
-        className="w-full rounded-md bg-surface/90 px-3 py-2 text-sm text-text placeholder:text-muted outline-none focus-visible:ring-2 focus-visible:ring-visited"
+        className="chrome w-full rounded-lg py-2.5 pl-9 pr-3 text-sm text-text placeholder:text-muted outline-none focus-visible:ring-2 focus-visible:ring-visited [&::-webkit-search-cancel-button]:invert"
       />
       {showList && (
-        <ul id="place-results" role="listbox" aria-label="Places" className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-auto rounded-md bg-elevated py-1 shadow-xl">
+        <ul id="place-results" role="listbox" aria-label="Places" className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-auto rounded-lg bg-elevated p-1 shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
           {results.map((p, i) => (
             <li
               key={p.osmRef}
@@ -83,7 +87,7 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
               onMouseDown={(e) => e.preventDefault()} // keep focus so blur doesn't close before click
               onClick={() => pick(p)}
               onMouseEnter={() => setActive(i)}
-              className={`cursor-pointer px-3 py-2 text-sm ${i === active ? 'bg-surface' : ''}`}
+              className={`cursor-pointer rounded-md px-3 py-2 text-sm ${i === active ? 'bg-white/[0.06]' : ''}`}
             >
               <span className="block text-text">{p.name}</span>
               {p.context && <span className="block text-xs text-muted">{p.context}</span>}
@@ -91,7 +95,7 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
           ))}
         </ul>
       )}
-      <p aria-live="polite" className={status ? 'mt-1 rounded bg-surface/90 px-2 py-1 text-xs text-muted' : 'sr-only'}>
+      <p aria-live="polite" className={status ? 'chrome mt-1.5 rounded-lg px-3 py-1.5 text-xs text-muted' : 'sr-only'}>
         {status}
       </p>
     </div>

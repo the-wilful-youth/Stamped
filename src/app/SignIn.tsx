@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
+import { Logo } from './Logo'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
@@ -101,7 +102,7 @@ export default function SignIn({ initialError }: { initialError: string | null }
     setNotice(null)
   }
 
-  const field = 'mt-1 block w-full rounded-md bg-surface px-3 py-2.5 text-text outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-visited'
+  const field = 'mt-1.5 block w-full rounded-lg bg-surface px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] text-text outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-visited'
   const signingUp = mode === 'signup'
   const resetting = mode === 'reset'
 
@@ -109,20 +110,21 @@ export default function SignIn({ initialError }: { initialError: string | null }
     <main className="grid h-full place-items-center p-6">
       <div className="w-full max-w-sm">
         <div className="text-center">
-          <h1 className="text-3xl font-semibold tracking-wide">Stamped</h1>
-          <p className="mt-2 text-muted">Your private atlas of places you've been and want to go.</p>
+          <h1 className="sr-only">Stamped</h1>
+          <Logo size="lg" />
+          <p className="mt-3 text-balance text-muted">Your private atlas of places you've been and want to go.</p>
         </div>
 
         <button
           type="button"
           onClick={google}
           disabled={busy !== null}
-          className="mt-8 w-full rounded-md bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
+          className="mt-10 w-full rounded-lg bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
         >
           {busy === 'google' ? 'Opening Google…' : 'Continue with Google'}
         </button>
 
-        <p className="my-6 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-elevated after:h-px after:flex-1 after:bg-elevated">
+        <p className="my-6 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
           or use email
         </p>
 
@@ -157,7 +159,7 @@ export default function SignIn({ initialError }: { initialError: string | null }
           <button
             type="submit"
             disabled={busy !== null}
-            className="mt-6 w-full rounded-md bg-elevated px-4 py-3 font-medium text-text outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60"
+            className="mt-6 w-full rounded-lg bg-elevated px-4 py-3 font-medium text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60"
           >
             {busy === 'email' ? 'Please wait…' : resetting ? 'Send reset link' : signingUp ? 'Create account' : 'Sign in'}
           </button>
@@ -171,7 +173,7 @@ export default function SignIn({ initialError }: { initialError: string | null }
         </p>
 
         <div aria-live="polite">
-          {notice && <p className="mt-4 rounded-md bg-surface p-3 text-sm text-visited">{notice}</p>}
+          {notice && <p className="mt-4 rounded-lg bg-surface p-3 text-sm text-visited shadow-[inset_0_0_0_1px_var(--color-line)]">{notice}</p>}
           {shownError && <p role="alert" className="mt-4 text-sm text-wishlist">{shownError}</p>}
           {unconfirmed && (
             <button type="button" onClick={resend} disabled={busy !== null} className="mt-2 rounded text-sm text-text underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60">

@@ -29,7 +29,7 @@ setWorkerUrl(workerUrl)
 
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending }: ConstellationMapProps) {
+export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false }: ConstellationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -264,6 +264,17 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     if (ready) mapRef.current!.setFilter('place-selected', ['==', ['get', 'id'], selectedId ?? ''])
   }, [selectedId, ready])
 
+  // Only the id triggers a flight, so a refetch with new destination objects doesn't move the camera.
+  const destsRef = useRef(destinations)
+  useEffect(() => {
+    destsRef.current = destinations
+  }, [destinations])
+  useEffect(() => {
+    if (!ready || !flyToSelected || !selectedId) return
+    const d = destsRef.current.find((x) => x.id === selectedId)
+    if (d) mapRef.current!.flyTo({ center: [d.lon, d.lat], zoom: Math.max(mapRef.current!.getZoom(), 8) })
+  }, [selectedId, ready, flyToSelected])
+
   useEffect(() => {
     if (viewRef.current === view) return
     viewRef.current = view
@@ -288,7 +299,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       <div ref={containerRef} className="h-full w-full" /> {/* maplibre CSS forces position: relative */}
       {failed && <p className="absolute inset-x-0 top-28 text-center text-sm text-muted">Couldn't load the map. Check your connection.</p>}
       {bordersFailed && !failed && (
-        <p role="status" className="absolute right-3 top-3 rounded bg-surface/90 px-2 py-1 text-xs text-muted">Country borders didn't load. Reload to try again.</p>
+        <p role="status" className="absolute right-3 top-3 chrome rounded-lg px-3 py-1.5 text-xs text-muted">Country borders didn't load. Reload to try again.</p>
       )}
     </div>
   )

@@ -41,13 +41,13 @@ export default function ConfirmLinkPage({ link }: { link: ConfirmLink | 'invalid
   return (
     <main className="grid h-full place-items-center p-6">
       <div className="w-full max-w-sm text-center">
-        <h1 className="text-2xl font-semibold">{copy.title}</h1>
+        <h1 className="font-display text-3xl">{copy.title}</h1>
         {link !== 'invalid' && (
           <button
             type="button"
             onClick={confirm}
             disabled={busy}
-            className="mt-8 w-full rounded-md bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
+            className="mt-8 w-full rounded-lg bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
           >
             {busy ? 'Please wait…' : copy.action}
           </button>

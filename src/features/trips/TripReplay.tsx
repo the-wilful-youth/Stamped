@@ -1,0 +1,60 @@
+import { useEffect, useMemo, useState } from 'react'
+import type { MapDestination } from '../../domain/types'
+import { defaultView } from '../../lib/geo'
+import ConstellationMap from '../constellation/ConstellationMap'
+import { quietBtn } from './ui'
+
+const STEP_MS = 3500
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Steps through the stops in order; the map flies to each selected stop. */
+export default function TripReplay({ stops }: { stops: MapDestination[] }) {
+  const [index, setIndex] = useState<number | null>(null) // null: overview, nothing focused yet
+  const [playing, setPlaying] = useState(false)
+  const [noAutoplay] = useState(reducedMotion)
+  const view = useMemo(() => defaultView(stops), [stops])
+  const i = index === null ? null : Math.min(index, stops.length - 1) // a stop may be removed mid-replay
+  const current = i === null ? null : stops[i]
+
+  useEffect(() => {
+    if (!playing) return
+    const t = setTimeout(() => {
+      if (i !== null && i >= stops.length - 1) setPlaying(false)
+      else setIndex(i === null ? 0 : i + 1)
+    }, i === null ? 0 : STEP_MS)
+    return () => clearTimeout(t)
+  }, [playing, i, stops.length])
+
+  const go = (to: number) => setIndex(Math.max(0, Math.min(stops.length - 1, to)))
+
+  return (
+    <div className="mt-3">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--color-line)] sm:aspect-[16/9]">
+        <ConstellationMap destinations={stops} view={view} selectedId={current?.id ?? null} onSelect={(id) => id && setIndex(stops.findIndex((s) => s.id === id))} pending={null} flyToSelected />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => go((i ?? 1) - 1)} disabled={i === null || i === 0} className={quietBtn}>Previous</button>
+        {playing ? (
+          <button type="button" onClick={() => setPlaying(false)} className={quietBtn}>Pause</button>
+        ) : (
+          <button
+            type="button"
+            disabled={noAutoplay}
+            onClick={() => {
+              if (i !== null && i >= stops.length - 1) setIndex(null) // replay from the start
+              setPlaying(true)
+            }}
+            className={quietBtn}
+          >
+            Play
+          </button>
+        )}
+        <button type="button" onClick={() => go(i === null ? 0 : i + 1)} disabled={i === stops.length - 1} className={quietBtn}>Next</button>
+        <p aria-live="polite" className="ml-1 text-sm text-muted">
+          {current ? <>Stop <span className="tabular-nums">{i! + 1} of {stops.length}</span>: <span className="text-text">{current.name}</span></> : `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`}
+        </p>
+      </div>
+      {noAutoplay && <p className="mt-2 text-xs text-muted">Autoplay is off because your device asks for reduced motion. Use Previous and Next to step through.</p>}
+    </div>
+  )
+}

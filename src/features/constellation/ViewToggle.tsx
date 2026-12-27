@@ -17,7 +17,7 @@ export default function ViewToggle({ value, onChange }: { value: MapView; onChan
     ;(e.currentTarget.querySelector(`[data-value="${next.value}"]`) as HTMLElement | null)?.focus()
   }
   return (
-    <div role="radiogroup" aria-label="Map view" onKeyDown={onKeyDown} className="flex gap-1 rounded-md bg-surface/90 p-1">
+    <div role="radiogroup" aria-label="Map view" onKeyDown={onKeyDown} className="chrome flex gap-0.5 rounded-lg p-1">
       {options.map((o) => (
         <button
           key={o.value}
