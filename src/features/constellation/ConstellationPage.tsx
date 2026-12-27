@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import type { MapFilters, MapView } from '../../domain/types'
 import { isTypingTarget } from '../../domain/command'
 import { applyFilters } from '../../domain/filter'
@@ -178,7 +179,27 @@ export default function ConstellationPage() {
         )}
         {isError && <p role="alert" className="chrome pointer-events-auto rounded-lg px-3 py-2 text-sm text-wishlist">Couldn't load your places. Try reloading.</p>}
         {!isPending && !isError && all.length === 0 && !pending && (
-          <p className="chrome w-80 max-w-full rounded-lg px-3 py-2 text-sm text-muted">Search for a place you've been to start your map.</p>
+          <div className="chrome panel-in pointer-events-auto w-80 max-w-full rounded-xl p-4">
+            <p className="font-display text-lg text-text">Start your atlas</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted">
+              Search a place above, drop a pin on the map, or browse curated Hot Lists to stamp your first spot.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link
+                to="/hot-lists?tab=hot-lists"
+                className="rounded-lg bg-elevated px-3 py-1.5 text-xs font-medium text-text shadow-[inset_0_1px_0_#ffffff12,inset_0_0_0_1px_var(--color-line)] outline-none hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors"
+              >
+                Explore Hot Lists
+              </Link>
+              <button
+                type="button"
+                onClick={startPin}
+                className="rounded-lg px-3 py-1.5 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors"
+              >
+                Drop pin
+              </button>
+            </div>
+          </div>
         )}
         <p className="sr-only" aria-live="polite">{visible.length} of {all.length} destinations shown</p>
       </div>
