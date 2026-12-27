@@ -11,6 +11,7 @@ import { btn, card, field, primaryBtn, secondaryBtn, sectionTitle, textLink } fr
 import { toStartDate } from './visitDate'
 import TagInput from './TagInput'
 import { useVisitMeta } from '../constellation/visitMeta'
+import NearbyHotListSites from '../discovery/NearbyHotListSites'
 
 const backLink = `${textLink} text-sm`
 
@@ -111,6 +112,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <Visits destinationId={p.id} visited={row?.status === 'visited'} />
 
       <PlaceNotes placeId={p.id} initial={p.bestTimeNotes ?? ''} />
+
+      {row && <NearbyHotListSites lat={row.lat} lon={row.lon} />}
 
       {/* Wishlist only matters until the first visit; visited places leave To Visit. */}
       {row?.status !== 'visited' && (

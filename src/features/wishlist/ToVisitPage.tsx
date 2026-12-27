@@ -5,6 +5,7 @@ import { card, textLink } from '../destinations/ui'
 import WishForm from './WishForm'
 import { groupByPriority, priorityLabel } from './priority'
 import { useWishEntries } from './queries'
+import CircuitNudges from '../discovery/CircuitNudges'
 
 export default function ToVisitPage() {
   const places = useDestinations()
@@ -73,6 +74,7 @@ export default function ToVisitPage() {
           ))}
         </div>
       )}
+      <CircuitNudges />
     </div>
   )
 }
