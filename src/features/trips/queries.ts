@@ -14,6 +14,7 @@ export interface Trip {
   endDate: string | null
   notes: string | null
   stopCount: number
+  route: string[] // stop names in trip order, for the card preview
 }
 
 export interface Place {
@@ -57,7 +58,10 @@ const toTrip = (r: Row): Trip => ({
   startDate: r.start_date as string | null,
   endDate: r.end_date as string | null,
   notes: r.notes as string | null,
-  stopCount: (r.trip_destinations as { count: number }[] | undefined)?.[0]?.count ?? 0,
+  ...(() => {
+    const stops = [...((r.trip_destinations as { position: number; destinations: { name: string } | null }[] | undefined) ?? [])].sort((a, b) => a.position - b.position)
+    return { stopCount: stops.length, route: stops.flatMap((s) => (s.destinations ? [s.destinations.name] : [])) }
+  })(),
 })
 const toVisit = (r: Row): TripVisit => ({
   id: r.id as string,
@@ -66,7 +70,7 @@ const toVisit = (r: Row): TripVisit => ({
   tripId: r.trip_id as string | null,
   place: toPlace(r.destinations as Row),
 })
-const TRIP_COLS = 'id, name, status, start_date, end_date, notes, trip_destinations(count)'
+const TRIP_COLS = 'id, name, status, start_date, end_date, notes, trip_destinations(position, destinations(name))'
 const PLACE_COLS = 'id, name, region, country_code, lat, lon'
 const VISIT_COLS = `id, start_date, date_precision, trip_id, destinations!inner(${PLACE_COLS})`
 

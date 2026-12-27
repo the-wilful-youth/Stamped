@@ -1,10 +1,10 @@
 import { lazy, Suspense, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { listProgress, nearbyUnlinked, type LinkedDestination } from '../../domain/progress'
+import { applyChoices, listProgress, nearbyUnlinked, type ChosenSite, type LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus, MapDestination } from '../../domain/types'
 import { statusDot, statusLabel } from '../constellation/labels'
 import Progress from './Progress'
-import { useAddCatalogPlace, useHotList, useLinkDestination, useLinkedDestinations, type CatalogPlace } from './queries'
+import { useAddCatalogPlace, useAlternatives, useChooseSite, useHotList, useLinkDestination, useLinkedDestinations, useSiteChoices, type CatalogPlace } from './queries'
 
 const ConstellationMap = lazy(() => import('../constellation/ConstellationMap'))
 
@@ -18,7 +18,12 @@ export default function HotListPage() {
   const mine = useLinkedDestinations()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const destinations = useMemo(() => mine.data ?? [], [mine.data])
-  const places = useMemo(() => list.data?.places ?? [], [list.data])
+  const alternatives = useAlternatives().data
+  const choices = useSiteChoices().data
+  // Contested sites count as whichever location the user chose (default: the one the list names).
+  const sites = useMemo(() => applyChoices(list.data?.places ?? [], alternatives ?? [], choices ?? new Map()), [list.data, alternatives, choices])
+  const places = useMemo(() => sites.map((x) => x.place), [sites])
+  const siteOf = useMemo(() => new Map(sites.map((x) => [x.place.id, x])), [sites])
   const progress = useMemo(() => listProgress(places, destinations), [places, destinations])
 
   // Unsaved sites appear as wishlist rings; the legend under the map says so in words.
@@ -62,8 +67,8 @@ export default function HotListPage() {
 
       {mine.isError && <p role="alert" className="mt-4 text-sm text-wishlist">Couldn't load your places, so progress may be missing.</p>}
 
-      <SiteSection title="Remaining" places={progress.remaining} statusOf={progress.statusOf} destinations={destinations} selectedId={selectedId} onSelect={setSelectedId} />
-      <SiteSection title="Visited" places={progress.visited} statusOf={progress.statusOf} destinations={destinations} selectedId={selectedId} onSelect={setSelectedId} />
+      <SiteSection title="Remaining" places={progress.remaining} siteOf={siteOf} statusOf={progress.statusOf} destinations={destinations} selectedId={selectedId} onSelect={setSelectedId} />
+      <SiteSection title="Visited" places={progress.visited} siteOf={siteOf} statusOf={progress.statusOf} destinations={destinations} selectedId={selectedId} onSelect={setSelectedId} />
     </div>
   )
 }
@@ -71,13 +76,14 @@ export default function HotListPage() {
 interface SectionProps {
   title: string
   places: CatalogPlace[]
+  siteOf: Map<string, ChosenSite<CatalogPlace>>
   statusOf: Map<string, DestinationStatus>
   destinations: LinkedDestination[]
   selectedId: string | null
   onSelect: (id: string) => void
 }
 
-function SiteSection({ title, places, statusOf, destinations, selectedId, onSelect }: SectionProps) {
+function SiteSection({ title, places, siteOf, statusOf, destinations, selectedId, onSelect }: SectionProps) {
   const id = `sites-${title.toLowerCase()}`
   return (
     <section aria-labelledby={id} className="mt-10">
@@ -89,7 +95,7 @@ function SiteSection({ title, places, statusOf, destinations, selectedId, onSele
       ) : (
         <ul className="space-y-2">
           {places.map((p) => (
-            <SiteRow key={p.id} place={p} status={statusOf.get(p.id) ?? null} destinations={destinations} selected={p.id === selectedId} onSelect={() => onSelect(p.id)} />
+            <SiteRow key={p.id} place={p} site={siteOf.get(p.id)} status={statusOf.get(p.id) ?? null} destinations={destinations} selected={p.id === selectedId} onSelect={() => onSelect(p.id)} />
           ))}
         </ul>
       )}
@@ -99,22 +105,24 @@ function SiteSection({ title, places, statusOf, destinations, selectedId, onSele
 
 interface RowProps {
   place: CatalogPlace
+  site: ChosenSite<CatalogPlace> | undefined
   status: DestinationStatus | null
   destinations: LinkedDestination[]
   selected: boolean
   onSelect: () => void
 }
 
-function SiteRow({ place: p, status, destinations, selected, onSelect }: RowProps) {
+function SiteRow({ place: p, site, status, destinations, selected, onSelect }: RowProps) {
   const add = useAddCatalogPlace()
+  const choose = useChooseSite()
   const link = useLinkDestination()
   const [logging, setLogging] = useState(false)
   const [date, setDate] = useState('')
   const [dismissed, setDismissed] = useState(false)
   const [today] = useState(() => new Date().toLocaleDateString('en-CA')) // YYYY-MM-DD, local time
   const nearby = status ? null : nearbyUnlinked(p, destinations)
-  const busy = add.isPending || link.isPending
-  const failed = add.error ?? link.error
+  const busy = add.isPending || link.isPending || choose.isPending
+  const failed = add.error ?? link.error ?? choose.error
 
   const logVisit = (e: FormEvent) => {
     e.preventDefault()
@@ -162,6 +170,24 @@ function SiteRow({ place: p, status, destinations, selected, onSelect }: RowProp
           <button type="submit" disabled={busy} className={`${btn} bg-visited font-medium text-bg hover:opacity-90`}>Mark visited</button>
           <button type="button" onClick={() => setLogging(false)} className={quiet}>Cancel</button>
         </form>
+      )}
+
+      {site && site.options.length > 1 && (
+        <label className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted">Counts as</span>
+          <select
+            value={p.id}
+            disabled={busy}
+            onChange={(e) => choose.mutate({ placeId: site.slot.id, chosenId: e.target.value })}
+            className={`${field} max-w-full`}
+          >
+            {site.options.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.name}, {o.region}{o === site.slot ? ' (as listed)' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
 
       {p.verification !== 'verified' && (

@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
-import { distanceKm, listProgress, nearbyUnlinked, type LinkedDestination, type ListPlace } from './progress'
+import { describe, expect, it, test } from 'vitest'
+import { applyChoices, distanceKm, listProgress, nearbyUnlinked, type LinkedDestination, type ListPlace } from './progress'
 
 const kedarnath: ListPlace = { id: 'kedarnath', name: 'Kedarnath', lat: 30.7352, lon: 79.0669 }
 const badrinath: ListPlace = { id: 'badrinath', name: 'Badrinath', lat: 30.7447, lon: 79.4912 }
@@ -46,4 +46,34 @@ test('nearby suggestion: only unlinked, within 2 km, nearest wins', () => {
   const linked = dest('linked', 'badrinath', 'visited', 30.7352, 79.0669)
   expect(nearbyUnlinked(kedarnath, [far, linked])).toBeNull()
   expect(nearbyUnlinked(kedarnath, [far, near, linked])?.id).toBe('near')
+})
+
+describe('applyChoices', () => {
+  const site = (id: string) => ({ id, name: id, lat: 0, lon: 0 })
+  const deoghar = site('deoghar')
+  const somnath = site('somnath')
+  const parli = { ...site('parli'), alternativeOf: 'deoghar' }
+  const aundha = { ...site('aundha'), alternativeOf: 'dwarka' }
+
+  it('keeps the listed site without a choice, and offers its alternatives', () => {
+    const [d, s] = applyChoices([deoghar, somnath], [parli, aundha], new Map())
+    expect(d.place).toBe(deoghar)
+    expect(d.options.map((o) => o.id)).toEqual(['deoghar', 'parli'])
+    expect(s.options).toEqual([somnath]) // nothing to choose
+  })
+
+  it("counts the chosen alternative's visit, not the listed site's", () => {
+    const sites = applyChoices([deoghar, somnath], [parli], new Map([['deoghar', 'parli']]))
+    const p = listProgress(sites.map((s) => s.place), [
+      { id: 'd1', name: 'Parli', lat: 0, lon: 0, placeId: 'parli', status: 'visited' },
+      { id: 'd2', name: 'Deoghar', lat: 0, lon: 0, placeId: 'deoghar', status: 'visited' },
+    ])
+    expect(p.visited.map((x) => x.id)).toEqual(['parli'])
+    expect(p.total).toBe(2) // choosing never changes the list's size
+  })
+
+  it("ignores a choice that isn't one of that site's alternatives", () => {
+    const [d] = applyChoices([deoghar], [parli, aundha], new Map([['deoghar', 'aundha']]))
+    expect(d.place).toBe(deoghar)
+  })
 })

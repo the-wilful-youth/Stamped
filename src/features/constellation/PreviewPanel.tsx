@@ -123,7 +123,7 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
 
       <section aria-labelledby="visits-title" className="mt-6 border-t border-line pt-5">
         <div className="flex items-baseline justify-between">
-          <h3 id="visits-title" className="text-xs font-medium uppercase tracking-wider text-muted">Your visits</h3>
+          <h3 id="visits-title" className="text-sm font-medium text-muted">Your visits</h3>
           {list.length > 0 && <span className="text-xs text-muted tabular-nums">{list.length}</span>}
         </div>
         {visits.isPending ? (

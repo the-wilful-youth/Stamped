@@ -26,8 +26,9 @@ describe('seed', () => {
     })
   })
 
-  it('every place is in at least one list, and shared sites are one row', async () => {
-    expect(await as(A, 'select slug from places p where not exists (select 1 from collection_places cp where cp.place_id = p.id)')).toEqual([])
+  it('every listed site is in at least one list, and shared sites are one row', async () => {
+    // Alternatives for contested sites (migration 0010) belong to no list by design.
+    expect(await as(A, 'select slug from places p where p.alternative_of is null and not exists (select 1 from collection_places cp where cp.place_id = p.id)')).toEqual([])
     const kedar = await as<{ n: number }>(A, `select count(*)::int as n from collection_places cp join places p on p.id = cp.place_id where p.slug = 'kedarnath'`)
     expect(kedar[0].n).toBe(3) // Jyotirlingas, Chota Char Dham, Panch Kedar
   })

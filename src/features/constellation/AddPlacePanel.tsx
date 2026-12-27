@@ -6,9 +6,11 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
   const ref = useRef<HTMLElement>(null)
   const add = useAddPlace()
   const [date, setDate] = useState('')
+  const isPin = place.osmRef === null
+  const [name, setName] = useState(place.name) // a pin's name is only Photon's nearest feature, so it's editable
   const [today] = useState(() => new Date().toLocaleDateString('en-CA')) // YYYY-MM-DD in local time
 
-  useEffect(() => ref.current?.focus(), [place.osmRef])
+  useEffect(() => ref.current?.focus(), [place.osmRef, place.lat, place.lon])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -17,7 +19,7 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
   }, [onClose])
 
   const save = (status: 'visited' | 'wishlist') =>
-    add.mutate({ place, status, date: status === 'visited' && date ? date : null }, { onSuccess: onSaved })
+    add.mutate({ place: { ...place, name: name.trim() }, status, date: status === 'visited' && date ? date : null }, { onSuccess: onSaved })
 
   const btn = 'rounded-lg px-3.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60'
   return (
@@ -28,12 +30,29 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
       className="panel-in absolute inset-x-0 bottom-0 z-20 max-h-[75%] overflow-auto rounded-t-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line),0_-12px_40px_-12px_#000] outline-none focus-visible:ring-2 focus-visible:ring-visited md:inset-x-auto md:bottom-auto md:right-5 md:top-5 md:max-h-[calc(100%-2.5rem)] md:w-[22rem] md:rounded-2xl md:shadow-[inset_0_0_0_1px_var(--color-line),0_24px_60px_-16px_#000]"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id="add-title" className="font-display text-2xl leading-tight">{place.name}</h2>
+        <h2 id="add-title" className="font-display text-2xl leading-tight">{isPin ? 'New pin' : place.name}</h2>
         <button type="button" onClick={onClose} aria-label="Cancel adding" className="-m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted outline-none hover:bg-white/[0.06] hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
           ✕
         </button>
       </div>
-      {place.context && <p className="mt-1 text-sm text-muted">{place.context}</p>}
+      {place.context && <p className="mt-1 text-sm text-muted">{isPin ? `Near ${place.context}` : place.context}</p>}
+      {isPin && (
+        <>
+          <p className="mt-1 text-xs text-muted tabular-nums">
+            {place.lat.toFixed(5)}, {place.lon.toFixed(5)}
+          </p>
+          <label className="mt-5 block text-sm">
+            <span className="text-muted">Name</span>
+            <input
+              required
+              maxLength={200}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="mt-1.5 block w-full rounded-lg bg-elevated px-3 py-2 text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none focus-visible:ring-2 focus-visible:ring-visited"
+            />
+          </label>
+        </>
+      )}
 
       <label className="mt-5 block text-sm">
         <span className="text-muted">When did you go? (optional)</span>
@@ -47,10 +66,10 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
       </label>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <button type="button" disabled={add.isPending} onClick={() => save('visited')} className={`${btn} bg-visited font-medium text-bg hover:opacity-90 motion-safe:transition-colors`}>
+        <button type="button" disabled={add.isPending || !name.trim()} onClick={() => save('visited')} className={`${btn} bg-visited font-medium text-bg hover:opacity-90 motion-safe:transition-colors`}>
           I've been here
         </button>
-        <button type="button" disabled={add.isPending} onClick={() => save('wishlist')} className={`${btn} bg-elevated text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.08] motion-safe:transition-colors`}>
+        <button type="button" disabled={add.isPending || !name.trim()} onClick={() => save('wishlist')} className={`${btn} bg-elevated text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.08] motion-safe:transition-colors`}>
           Want to go
         </button>
       </div>

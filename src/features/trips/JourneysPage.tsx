@@ -63,6 +63,7 @@ function Trips() {
                 <span className="text-sm text-muted">
                   {tripStatusLabel[t.status]} · {tripDates(t.startDate, t.endDate)} · <span className="tabular-nums">{t.stopCount}</span> {t.stopCount === 1 ? 'stop' : 'stops'}
                 </span>
+                {t.route.length > 0 && <RoutePreview route={t.route} />}
               </Link>
               {confirmId === t.id ? (
                 <div role="group" aria-label={`Confirm archiving ${t.name}`} className="flex gap-2">
@@ -78,6 +79,25 @@ function Trips() {
       )}
       {archive.isError && <p role="alert" className="rounded-lg bg-wishlist/10 px-3 py-2 text-sm text-wishlist">Couldn't archive: {archive.error.message}</p>}
     </div>
+  )
+}
+
+const ROUTE_MAX = 5
+
+/** "Rishikesh → Devprayag → Kedarnath …", so a trip is recognisable at a glance. */
+function RoutePreview({ route }: { route: string[] }) {
+  const shown = route.slice(0, ROUTE_MAX)
+  const more = route.length - shown.length
+  return (
+    <ol aria-label="Route" className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+      {shown.map((name, i) => (
+        <li key={i} className="flex items-center gap-1.5">
+          {i > 0 && <span aria-hidden className="text-muted">→</span>}
+          <span className="rounded-full bg-elevated px-2.5 py-0.5 text-text shadow-[inset_0_0_0_1px_var(--color-line)]">{name}</span>
+        </li>
+      ))}
+      {more > 0 && <li className="text-muted">+{more} more</li>}
+    </ol>
   )
 }
 

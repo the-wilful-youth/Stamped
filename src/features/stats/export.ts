@@ -1,10 +1,12 @@
 import { supabase } from '../../lib/supabase'
 import { zip, type ZipEntry } from '../../lib/zip'
 import { toCsv } from './csv'
-import { fetchAll } from './queries'
+import { fetchAll } from '../../lib/fetchAll'
 
 type Row = Record<string, unknown>
 const USER_TABLES = ['profiles', 'destinations', 'visits', 'wishlist_entries', 'trips', 'trip_destinations', 'photos', 'photo_links', 'memories', 'memory_photos', 'collection_follows']
+// Stable paging order per table: its id, or its primary key (RLS already limits rows to one user).
+const ORDER_BY: Record<string, string[]> = { profiles: ['user_id'], memory_photos: ['memory_id', 'photo_id'], collection_follows: ['collection_id'] }
 const CSV_TABLES = ['destinations', 'visits', 'wishlist_entries', 'trips', 'trip_destinations', 'photos', 'memories']
 export const LARGE_EXPORT_BYTES = 500 * 1024 ** 2
 
@@ -16,7 +18,7 @@ export interface ExportData {
 
 /** All of the caller's rows (RLS scopes every table to them) plus the lists they follow, with their sites. */
 export async function loadExportData(signal: AbortSignal): Promise<ExportData> {
-  const tables = Object.fromEntries(await Promise.all(USER_TABLES.map(async (t) => [t, await fetchAll(t, '*', signal)] as const)))
+  const tables = Object.fromEntries(await Promise.all(USER_TABLES.map(async (t) => [t, await fetchAll(t, '*', ORDER_BY[t] ?? 'id', signal)] as const)))
   const ids = tables.collection_follows.map((f) => f.collection_id as string)
   let collections: Row[] = []
   if (ids.length) {

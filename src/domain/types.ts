@@ -26,4 +26,5 @@ export interface ConstellationMapProps {
   onSelect: (id: string | null) => void
   pending: { lat: number; lon: number } | null // a searched place not saved yet
   flyToSelected?: boolean // move the camera when selectedId changes from outside (e.g. trip replay)
+  onPickPoint?: (p: { lat: number; lon: number }) => void // set = pin mode: the next click (or 'Pin the centre') picks a point
 }

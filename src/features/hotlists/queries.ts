@@ -158,3 +158,55 @@ export function useLinkDestination() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['destinations'] }),
   })
 }
+
+// Until migration 0010 is pushed, the alternatives column and site_choices table don't exist. Treat only that as
+// "no alternatives / no choices" so Hot Lists keeps working; any other error still surfaces.
+const notMigratedYet = (e: { code?: string }) => e.code === 'PGRST205' || e.code === '42703'
+
+export type Alternative = CatalogPlace & { alternativeOf: string }
+
+/** Alternative locations for contested sites (system data, changes only with a migration). */
+export function useAlternatives() {
+  return useQuery({
+    queryKey: ['hot-lists', 'alternatives'],
+    staleTime: Infinity,
+    queryFn: async (): Promise<Alternative[]> => {
+      const { data, error } = await supabase.from('places').select('*').not('alternative_of', 'is', null).order('name')
+      if (error) {
+        if (notMigratedYet(error)) return []
+        throw error
+      }
+      return data.map((p) => ({ ...toPlace(p), alternativeOf: p.alternative_of as string }))
+    },
+  })
+}
+
+/** The user's choices for contested sites: listed place id → chosen place id. */
+export function useSiteChoices() {
+  return useQuery({
+    queryKey: ['site-choices'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('site_choices').select('place_id, chosen_id')
+      if (error) {
+        if (notMigratedYet(error)) return new Map<string, string>()
+        throw error
+      }
+      return new Map(data.map((r) => [r.place_id as string, r.chosen_id as string]))
+    },
+  })
+}
+
+/** Picks which location counts for a contested site; picking the listed site itself clears the choice. */
+export function useChooseSite() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ placeId, chosenId }: { placeId: string; chosenId: string }) => {
+      const { error } =
+        chosenId === placeId
+          ? await supabase.from('site_choices').delete().eq('place_id', placeId)
+          : await supabase.from('site_choices').upsert({ place_id: placeId, chosen_id: chosenId }, { onConflict: 'user_id,place_id' })
+      if (error) throw error
+    },
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ['site-choices'] }), qc.invalidateQueries({ queryKey: ['stats'] })]),
+  })
+}
