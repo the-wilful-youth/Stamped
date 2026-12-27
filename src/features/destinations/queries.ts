@@ -28,6 +28,8 @@ export interface FullVisit {
   startDate: string | null
   precision: DatePrecision
   note: string | null
+  tags: string[]
+  companions: string | null
 }
 
 /** Visits with notes. Under ['visits', id] so the map's visit mutations refresh it too. */
@@ -37,11 +39,11 @@ export function useFullVisits(id: string) {
     queryFn: async (): Promise<FullVisit[]> => {
       const { data, error } = await supabase
         .from('visits')
-        .select('id, start_date, date_precision, note')
+        .select('id, start_date, date_precision, note, tags, companions')
         .eq('destination_id', id)
         .order('start_date', { ascending: false, nullsFirst: false })
       if (error) throw error
-      return data.map((r) => ({ id: r.id, startDate: r.start_date, precision: r.date_precision, note: r.note }))
+      return data.map((r) => ({ id: r.id, startDate: r.start_date, precision: r.date_precision, note: r.note, tags: r.tags, companions: r.companions }))
     },
   })
 }
@@ -62,5 +64,7 @@ export const useAddDatedVisit = (destinationId: string) =>
     supabase.from('visits').insert({ destination_id: destinationId, start_date: startDate, end_date: startDate, date_precision: precision }),
   )
 
-export const useSaveVisitNote = () =>
-  useVisitWrite(({ visitId, note }: { visitId: string; note: string }) => supabase.from('visits').update({ note: note.trim() || null }).eq('id', visitId))
+export const useSaveVisitDetails = () =>
+  useVisitWrite(({ visitId, note, tags, companions }: { visitId: string; note: string; tags: string[]; companions: string }) =>
+    supabase.from('visits').update({ note: note.trim() || null, tags, companions: companions.trim() || null }).eq('id', visitId),
+  )

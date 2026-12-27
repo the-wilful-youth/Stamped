@@ -1,6 +1,6 @@
 import { supabase } from '../../lib/supabase'
 import { zip, type ZipEntry } from '../../lib/zip'
-import { toCsv } from './csv'
+import { toCsv, withStatus } from './csv'
 import { fetchAll } from '../../lib/fetchAll'
 
 type Row = Record<string, unknown>
@@ -8,6 +8,7 @@ const USER_TABLES = ['profiles', 'destinations', 'visits', 'wishlist_entries', '
 // Stable paging order per table: its id, or its primary key (RLS already limits rows to one user).
 const ORDER_BY: Record<string, string[]> = { profiles: ['user_id'], memory_photos: ['memory_id', 'photo_id'], collection_follows: ['collection_id'] }
 const CSV_TABLES = ['destinations', 'visits', 'wishlist_entries', 'trips', 'trip_destinations', 'photos', 'memories']
+
 export const LARGE_EXPORT_BYTES = 500 * 1024 ** 2
 
 export interface ExportData {
@@ -61,7 +62,7 @@ export async function buildExportZip(userId: string, d: ExportData, signal: Abor
   return zip([
     { name: 'manifest.json', data: JSON.stringify(manifest, null, 2) },
     { name: 'data.json', data: JSON.stringify({ ...d.tables, followed_collections: d.collections }, null, 2) },
-    ...CSV_TABLES.map((t) => ({ name: `csv/${t}.csv`, data: toCsv(d.tables[t]) })),
+    ...CSV_TABLES.map((t) => ({ name: `csv/${t}.csv`, data: toCsv(t === 'destinations' ? withStatus(d.tables) : d.tables[t]) })),
     ...entries,
   ])
 }

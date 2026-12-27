@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
+import { clearOfflineCache } from '../lib/offlineCache'
 import { SessionContext } from './session'
 import SetNewPassword from './SetNewPassword'
 import SignIn, { RESET_FLAG } from './SignIn'
@@ -9,6 +10,7 @@ import ConfirmLinkPage from './ConfirmLinkPage'
 import PageLoading from './PageLoading'
 import PrivacyPage from './PrivacyPage'
 import TermsPage from './TermsPage'
+import SharedTripPage from '../features/share/SharedTripPage'
 import { readConfirmLink, readUrlAuthError } from './authLinks'
 
 /** Shows the sign-in screen until there is a session, then the app. */
@@ -42,7 +44,10 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       })
     const { data } = supabase.auth.onAuthStateChange((event, s) => {
       // Drop the previous user's cached rows so the next person on this browser never sees them.
-      if (event === 'SIGNED_OUT') queryClient.clear()
+      if (event === 'SIGNED_OUT') {
+        queryClient.clear()
+        void clearOfflineCache()
+      }
       if (event === 'PASSWORD_RECOVERY') setRecovering(true)
       if (s) setAuthError(null)
       setSession(s)
@@ -53,6 +58,8 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   // Public page: must open signed out (Google's consent screen links to it).
   if (window.location.pathname === '/privacy') return <PrivacyPage />
   if (window.location.pathname === '/terms') return <TermsPage />
+  // Public read-only journey links (revocable tokens); never shows anything else of the owner's atlas.
+  if (window.location.pathname.startsWith('/share/')) return <SharedTripPage />
   if (confirmLink) return <ConfirmLinkPage link={confirmLink} />
   if (session === undefined) return <PageLoading />
   if (!session) return <SignIn initialError={authError} />

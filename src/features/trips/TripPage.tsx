@@ -6,6 +6,8 @@ import OnTheWay from './OnTheWay'
 import Stops from './Stops'
 import TripFieldsForm from './TripFieldsForm'
 import TripPhotos from './TripPhotos'
+import TripShare from './TripShare'
+import PrintButton from '../../app/PrintButton'
 import TripVisits from './TripVisits'
 import { tripStatusLabel, useStops, useTrip, useUpdateTrip, type Trip } from './queries'
 import { btn, sectionTitle, tripDates } from './ui'
@@ -42,7 +44,10 @@ function TripView({ trip }: { trip: Trip }) {
 
   return (
     <div className="mx-auto max-w-3xl p-6 md:p-10">
-      <Link to="/journeys" className="rounded text-sm text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">← Journeys</Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link to="/journeys" className="rounded text-sm text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">← Journeys</Link>
+        <PrintButton label="Print this journey" />
+      </div>
       {editing ? (
         <section aria-label="Edit journey" className="mt-4 rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
           <TripFieldsForm
@@ -102,6 +107,8 @@ function TripView({ trip }: { trip: Trip }) {
         <h2 id="trip-photos-title" className={sectionTitle}>Photos from these dates</h2>
         <TripPhotos trip={trip} />
       </section>
+
+      <TripShare tripId={trip.id} />
     </div>
   )
 }

@@ -1,17 +1,19 @@
-import { useRef, useState, type DragEvent } from 'react'
+import { useEffect, useRef, useState, type DragEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useDestinations } from '../constellation/queries'
 import LinkControl from './LinkControl'
-import { useLinkPhoto, usePhotos } from './queries'
-import { hasDuplicate, savePhoto, sha256Hex, type Saved } from './upload'
-import { primary, quiet, secondary } from './ui'
+import { photoPath, useLinkPhoto, usePhotos, useSignedUrls, type Photo } from './queries'
+import { findDuplicate, savePhoto, sha256Hex, type Saved } from './upload'
+import { photoDate, primary, quiet, secondary } from './ui'
 
-type Step = 'hashing' | 'duplicate' | 'reading' | 'saving' | 'uploading' | 'done' | 'error'
+type Step = 'hashing' | 'duplicate' | 'reading' | 'converting' | 'saving' | 'uploading' | 'done' | 'error'
 
 interface Item {
   key: string
   file: File
+  batch: string // one drop or pick
   step: Step
+  dupOf?: string // id of the earlier upload with the same bytes
   error?: string
   saved?: Saved
 }
@@ -21,11 +23,14 @@ const stepInfo: Record<Step, [number, string]> = {
   hashing: [1, 'Checking for duplicates'],
   duplicate: [1, 'Already uploaded'],
   reading: [2, 'Reading details and making previews'],
+  converting: [2, 'Converting iPhone photo…'],
   saving: [3, 'Saving'],
   uploading: [4, 'Uploading'],
   done: [5, 'Uploaded'],
   error: [0, 'Failed'],
 }
+
+type Choice = 'skip' | 'upload'
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)
 
@@ -38,15 +43,23 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
   const link = useLinkPhoto()
   const photos = usePhotos().data
   const places = useDestinations().data
+  const placeName = (id: string) => places?.find((d) => d.id === id)?.name
+  // "Apply to all duplicates in this batch": also covers duplicates in the batch not yet checked.
+  const batchChoice = useRef(new Map<string, Choice>())
 
   const patch = (key: string, p: Partial<Item>) => setItems((xs) => xs.map((x) => (x.key === key ? { ...x, ...p } : x)))
 
-  const run = async ({ key, file }: Item, keepDuplicate: boolean) => {
+  const run = async ({ key, file, batch }: Item, keepDuplicate: boolean) => {
     try {
       patch(key, { step: 'hashing', error: undefined })
       const buf = await file.arrayBuffer()
       const sha = await sha256Hex(buf)
-      if (!keepDuplicate && (await hasDuplicate(sha))) return patch(key, { step: 'duplicate' })
+      const dupOf = keepDuplicate ? null : await findDuplicate(sha)
+      if (dupOf) {
+        const choice = batchChoice.current.get(batch)
+        if (choice === 'skip') return remove(key)
+        if (choice !== 'upload') return patch(key, { step: 'duplicate', dupOf })
+      }
       const saved = await savePhoto(file, buf, sha, (step) => patch(key, { step }))
       let error: string | undefined
       if (destinationId) {
@@ -62,7 +75,8 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
 
   const add = async (files: FileList | null) => {
     if (!files?.length) return
-    const added: Item[] = Array.from(files, (file) => ({ key: crypto.randomUUID(), file, step: 'hashing' as Step }))
+    const batch = crypto.randomUUID()
+    const added: Item[] = Array.from(files, (file) => ({ key: crypto.randomUUID(), file, batch, step: 'hashing' as Step }))
     const rejected = added.filter((x) => !isImage(x.file)).map((x) => ({ ...x, step: 'error' as Step, error: 'Not an image file.' }))
     setItems((xs) => [...xs, ...added.map((x) => rejected.find((r) => r.key === x.key) ?? x)])
     // One at a time: whole photos are held in memory while hashing and resizing.
@@ -76,6 +90,13 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
   }
 
   const remove = (key: string) => setItems((xs) => xs.filter((x) => x.key !== key))
+
+  const choose = async (it: Item, choice: Choice, all: boolean) => {
+    if (all) batchChoice.current.set(it.batch, choice)
+    const targets = all ? items.filter((x) => x.batch === it.batch && x.step === 'duplicate') : [it]
+    if (choice === 'skip') return setItems((xs) => xs.filter((x) => !targets.some((t) => t.key === x.key)))
+    for (const t of targets) await run(t, true)
+  }
   const finished = items.filter((x) => x.step === 'done')
 
   return (
@@ -129,11 +150,13 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
                   )}
 
                   {it.step === 'duplicate' && (
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <p className="mr-auto text-sm text-muted">You've uploaded this exact photo before.</p>
-                      <button type="button" onClick={() => remove(it.key)} className={secondary}>Skip</button>
-                      <button type="button" onClick={() => run(it, true)} className={quiet}>Keep both</button>
-                    </div>
+                    <DuplicatePrompt
+                      file={it.file}
+                      existing={photos?.find((p) => p.id === it.dupOf)}
+                      placeName={placeName}
+                      inBatch={items.filter((x) => x.batch === it.batch).length > 1}
+                      onChoose={(choice, all) => void choose(it, choice, all)}
+                    />
                   )}
 
                   {it.error && (
@@ -148,7 +171,11 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
 
                   {it.step === 'done' && (
                     <div className="mt-2 space-y-2">
-                      {!it.saved?.hasPreview && <p className="text-sm text-muted">Preview not available for this format. The original is saved.</p>}
+                      {it.saved?.conversionFailed ? (
+                        <p className="text-sm text-muted">Couldn't convert this iPhone photo, so there's no preview. The original is saved.</p>
+                      ) : (
+                        !it.saved?.hasPreview && <p className="text-sm text-muted">Preview not available for this format. The original is saved.</p>
+                      )}
                       {!destinationId && photo && (
                         photo.links.length > 0 ? (
                           <p className="text-sm text-muted">
@@ -171,6 +198,64 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+const tile = 'flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-elevated p-2 text-center text-xs text-muted'
+
+/** Side by side: the earlier upload (its 400px preview) and the new file (local, never uploaded unless chosen). */
+function DuplicatePrompt({ file, existing, placeName, inBatch, onChoose }: {
+  file: File
+  existing?: Photo
+  placeName: (id: string) => string | undefined
+  inBatch: boolean
+  onChoose: (choice: Choice, all: boolean) => void
+}) {
+  const [all, setAll] = useState(false)
+  const img = useRef<HTMLImageElement>(null)
+  const [localFailed, setLocalFailed] = useState(false)
+  useEffect(() => {
+    const url = URL.createObjectURL(file)
+    img.current!.src = url
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+  const path = existing ? photoPath(existing, '400') : null
+  const existingUrl = useSignedUrls(path ? [path] : []).data?.get(path ?? '')
+  const place = existing?.links.map((l) => l.destinationId && placeName(l.destinationId)).find(Boolean)
+  const details = existing ? [photoDate(existing), place].filter(Boolean).join(' · ') : ''
+
+  return (
+    <div role="group" aria-label={`${file.name} is already uploaded`} className="mt-2 space-y-3">
+      <p className="text-sm text-muted">You've uploaded this exact photo before.</p>
+      <div className="grid max-w-sm grid-cols-2 gap-3">
+        <figure>
+          {existingUrl ? (
+            <img src={existingUrl} alt="Earlier upload" className={`${tile} object-cover p-0`} />
+          ) : (
+            <div className={tile}>{existingUrl === null ? 'No preview' : ''}</div>
+          )}
+          <figcaption className="mt-1 text-xs text-muted">
+            Already uploaded{details && <span className="block text-text/70">{details}</span>}
+          </figcaption>
+        </figure>
+        <figure>
+          {/* HEIC shows only in Safari; elsewhere the img errors and the text tile takes over. */}
+          <img ref={img} alt="New file" hidden={localFailed} onError={() => setLocalFailed(true)} className={`${tile} object-cover p-0`} />
+          {localFailed && <div className={tile}>No preview in this browser</div>}
+          <figcaption className="mt-1 text-xs text-muted">This file</figcaption>
+        </figure>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => onChoose('skip', all)} className={secondary}>Keep existing (skip)</button>
+        <button type="button" onClick={() => onChoose('upload', all)} className={quiet}>Upload anyway</button>
+        {inBatch && (
+          <label className="ml-auto flex items-center gap-2 text-sm text-muted">
+            <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} className="accent-[var(--color-visited)] outline-none focus-visible:ring-2 focus-visible:ring-visited" />
+            Apply to all duplicates in this batch
+          </label>
+        )}
+      </div>
     </div>
   )
 }

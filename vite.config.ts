@@ -25,9 +25,12 @@ export default defineConfig({
     },
     react(),
     tailwindcss(),
-    // App shell only; user data is never cached offline in v1.
+    // Service worker caches the app shell only. The one piece of user data kept offline is the place list, in IndexedDB
+    // per user and cleared on sign-out (src/lib/offlineCache.ts); photos and everything else stay online-only.
     VitePWA({
       registerType: 'autoUpdate',
+      // The HEIC converter (~3 MB) loads on demand when an iPhone photo is uploaded; never precache it.
+      workbox: { globIgnores: ['**/heic-to-*.js'] },
       manifest: {
         name: 'Stamped',
         short_name: 'Stamped',

@@ -1,14 +1,23 @@
+import { useContext } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { DatePrecision } from '../../domain/dates'
 import type { DestinationStatus, MapDestination } from '../../domain/types'
 import type { PlaceSuggestion } from '../../lib/geocode'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
+import { isOfflineError, placesWithOfflineFallback } from '../../lib/offlineCache'
+import { SessionContext } from '../../app/session'
 
 export function useDestinations() {
+  // Read directly (not useSession) so a caller outside AuthGate just skips the offline cache.
+  const userId = useContext(SessionContext)?.user.id
   return useQuery({
     queryKey: ['destinations'],
-    queryFn: async (): Promise<MapDestination[]> => {
+    // Run even when the browser reports offline, so the cached-places fallback below gets its chance.
+    networkMode: 'always',
+    retry: (failures, err) => failures < 3 && !isOfflineError(err),
+    // Cached places only stand in when the live fetch fails for lack of a connection, so they never replace fresher data.
+    queryFn: () => placesWithOfflineFallback(userId, async (): Promise<MapDestination[]> => {
       // Paged: a single request stops at 1,000 rows, which would silently drop places from the map.
       const data = await fetchAll('destination_status', 'id, name, region, country_code, lat, lon, status, sacred', 'id')
       return data.map((r) => ({
@@ -21,7 +30,7 @@ export function useDestinations() {
         status: r.status as DestinationStatus,
         sacred: r.sacred as boolean,
       }))
-    },
+    }),
   })
 }
 

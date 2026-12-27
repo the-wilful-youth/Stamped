@@ -19,8 +19,8 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-muted">Last updated {UPDATED}</p>
 
         <p className={p}>
-          Stamped is a private travel atlas. Your places, photos and notes are visible only to you. There are no ads, no analytics or tracking scripts, and
-          nothing is sold or shared with other users.
+          Stamped is a private travel atlas. Your places, photos and notes are visible only to you, unless you choose to share a journey through a link
+          (see below). There are no ads, no analytics or tracking scripts, and nothing is sold.
         </p>
 
         <h2 className={h2}>What is stored</h2>
@@ -36,6 +36,8 @@ export default function PrivacyPage() {
         <p className={p}>
           In a Supabase database and private file storage hosted on AWS in Mumbai <span className="whitespace-nowrap">(ap-south-1)</span>. Every row and file is locked to your account by the database
           itself. Photos are shown through temporary links that expire after one hour.
+          To keep your map usable without a connection, a copy of your place list (names, locations and status, no photos) is also stored in
+          this browser, and deleted when you sign out.
         </p>
 
         <h2 className={h2}>Services that see some of your activity</h2>
@@ -50,6 +52,10 @@ export default function PrivacyPage() {
 
         <h2 className={h2}>Your choices</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
+          <li className={li}>
+            Journey links are off by default. If you create a read-only link to a journey, anyone who has the link can see that journey's name, dates and stops,
+            nothing else, until the link expires or you turn it off.
+          </li>
           <li className={li}>Download everything (data, spreadsheets and original photos) from Settings → Download my data.</li>
           <li className={li}>
             Delete your account from Settings. This removes your login, every place, visit, journey and memory, and your photo files at once. Copies may remain

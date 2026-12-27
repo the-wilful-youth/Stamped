@@ -17,6 +17,8 @@ export interface MapDestination {
 export interface MapFilters {
   statuses: ReadonlySet<DestinationStatus> // empty set = show all
   sacredOnly: boolean
+  tags?: ReadonlySet<string> // empty or absent = any; else a place matches if any of its visits has one of these
+  year?: number | null // null or absent = all; else only places first visited (dated) in or before this year
 }
 
 export interface ConstellationMapProps {
@@ -28,4 +30,6 @@ export interface ConstellationMapProps {
   flyToSelected?: boolean // move the camera when selectedId changes from outside (e.g. trip replay)
   route?: [number, number][] // [lon, lat] points joined by a dashed line in order (e.g. a trip's stops)
   onPickPoint?: (p: { lat: number; lon: number }) => void // set = pin mode: the next click (or 'Pin the centre') picks a point
+  photos?: { id: string; lat: number; lon: number }[] // geotagged photos, drawn as square markers (main map only)
+  onOpenPhoto?: (id: string) => void
 }

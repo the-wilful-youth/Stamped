@@ -22,15 +22,11 @@ export interface Thumbs {
   t1600: Blob
 }
 
-/**
- * 400px and 1600px thumbnails, upright per EXIF orientation. Null if the browser can't decode the file.
- * shortcut: HEIC only decodes in Safari; elsewhere the original is stored without previews. Add heic2any (lazy-loaded) once
- * non-Safari iPhone uploads are common.
- */
-export async function makeThumbs(file: Blob): Promise<Thumbs | null> {
+/** 400px and 1600px thumbnails, upright per EXIF orientation. Takes a file or an already decoded bitmap (closed after). Null if the browser can't decode it. */
+export async function makeThumbs(src: Blob | ImageBitmap): Promise<Thumbs | null> {
   let bmp: ImageBitmap
   try {
-    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' })
+    bmp = src instanceof Blob ? await createImageBitmap(src, { imageOrientation: 'from-image' }) : src
   } catch {
     return null
   }
