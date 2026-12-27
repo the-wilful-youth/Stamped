@@ -1,6 +1,6 @@
 import { readExif } from '../../lib/exif'
 import { decodeHeic, previewPlan } from '../../lib/heic'
-import { makeThumbs } from '../../lib/thumbs'
+import { makeThumbs, shouldResizeOriginals } from '../../lib/thumbs'
 import { supabase } from '../../lib/supabase'
 import { bucket, photoPath, type Photo } from './queries'
 
@@ -37,24 +37,29 @@ export interface Saved {
  */
 export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, onStep: (step: 'reading' | 'converting' | 'saving' | 'uploading') => void): Promise<Saved> {
   onStep('reading')
-  const [exif, native] = await Promise.all([readExif(buf), makeThumbs(file)])
+  const include2400 = shouldResizeOriginals()
+  // EXIF & SHA-256 always run on the untouched source file, even when saving a resized original.
+  const [exif, native] = await Promise.all([readExif(buf), makeThumbs(file, { include2400 })])
   let thumbs = native
   let conversionFailed = false
   if (previewPlan(file, native !== null) === 'convert') {
-    // Previews only: the original HEIC is still uploaded unchanged below.
     onStep('converting')
-    thumbs = await decodeHeic(file).then(makeThumbs, () => null)
+    thumbs = await decodeHeic(file).then((bmp) => makeThumbs(bmp, { include2400 }), () => null)
     conversionFailed = thumbs === null
   }
+
+  const originalBlob: Blob = thumbs?.resizedOriginal && thumbs.resizedOriginal.size < file.size ? thumbs.resizedOriginal : file
+  const originalExt = originalBlob === file ? extOf(file) : originalBlob.type === 'image/webp' ? 'webp' : 'jpg'
+  const originalMime = originalBlob === file ? file.type.slice(0, 100) || null : originalBlob.type
 
   onStep('saving')
   const { data, error } = await supabase
     .from('photos')
     .insert({
       original_name: file.name.slice(0, 300) || null,
-      original_ext: extOf(file),
-      mime_type: file.type.slice(0, 100) || null,
-      size_bytes: file.size,
+      original_ext: originalExt,
+      mime_type: originalMime,
+      size_bytes: originalBlob.size,
       width: thumbs?.width ?? exif.width,
       height: thumbs?.height ?? exif.height,
       taken_at: exif.takenAt,
@@ -68,7 +73,7 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
   const p: Pick<Photo, 'id' | 'userId' | 'originalExt'> = { id: data.id, userId: data.user_id, originalExt: data.original_ext }
 
   onStep('uploading')
-  const files: [string, Blob][] = [[photoPath(p, 'original'), file]]
+  const files: [string, Blob][] = [[photoPath(p, 'original'), originalBlob]]
   if (thumbs) files.push([photoPath(p, '400'), thumbs.t400], [photoPath(p, '1600'), thumbs.t1600])
   try {
     for (const [path, blob] of files) {

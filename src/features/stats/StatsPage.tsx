@@ -4,6 +4,7 @@ import { useStats, type StatsData } from './queries'
 import { drawPassportCard } from './passportCard'
 import TravelStats from './TravelStats'
 import TagStats from './TagStats'
+import Milestones from './Milestones'
 import PrintButton from '../../app/PrintButton'
 
 const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
@@ -78,6 +79,7 @@ function Body({ s }: { s: StatsData }) {
           </ul>
         )}
       </section>
+      <Milestones s={s} />
       <TravelStats />
       <TagStats />
     </>

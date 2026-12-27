@@ -5,6 +5,7 @@ import { useSession } from './session'
 import ExportSection from '../features/stats/ExportSection'
 import DeleteAccount from './DeleteAccount'
 import StorageUsage from './StorageUsage'
+import PhotoStorageSettings from './PhotoStorageSettings'
 import ImportSection from '../features/import/ImportSection'
 import RemovedPlaces from '../features/restore/RemovedPlaces'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
@@ -83,6 +84,8 @@ export default function SettingsPage() {
       </section>
 
       <StorageUsage />
+
+      <PhotoStorageSettings />
 
       <ImportSection />
 

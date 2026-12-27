@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import CommandPalette from './CommandPalette'
 import OfflineBanner from './OfflineBanner'
 import BackupReminder from './BackupReminder'
+import { ToastProvider } from './Toast'
 import { useTitle } from './legal'
 import { Logo } from './Logo'
 
@@ -71,7 +72,7 @@ const links: NavItem[] = [
   },
   {
     to: '/hot-lists',
-    label: 'Hot Lists',
+    label: 'My Lists',
     short: 'Lists',
     icon: (
       <svg {...iconProps}>
@@ -135,6 +136,7 @@ export default function Shell() {
   }, [])
 
   return (
+    <ToastProvider>
     <div className="flex h-full flex-col-reverse md:flex-row">
       <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:w-56 md:border-r md:py-6">
         <div className="hidden px-5 pb-6 md:block">
@@ -173,5 +175,6 @@ export default function Shell() {
       </main>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
+    </ToastProvider>
   )
 }

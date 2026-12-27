@@ -23,6 +23,8 @@ describe('seed', () => {
       'panch-kedar': 5,
       'panch-prayag': 5,
       'sapta-puri': 7, ashtavinayak: 8,
+      'panch-bhuta-sthalams': 5,
+      'navagraha-temples': 9,
     })
   })
 

@@ -6,7 +6,7 @@ import { useArchiveDestination, useDeleteVisit, useDestinations, useRenameDestin
 import PlacePhotos from '../memories/PlacePhotos'
 import WishForm from '../wishlist/WishForm'
 import { useWishEntries } from '../wishlist/queries'
-import { useAddDatedVisit, useFullVisits, usePlace, useSaveVisitDetails, type FullVisit, type Place } from './queries'
+import { useAddDatedVisit, useFullVisits, usePlace, useSavePlaceNotes, useSaveVisitDetails, type FullVisit, type Place } from './queries'
 import { btn, card, field, primaryBtn, secondaryBtn, sectionTitle, textLink } from './ui'
 import { toStartDate } from './visitDate'
 import TagInput from './TagInput'
@@ -110,6 +110,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
 
       <Visits destinationId={p.id} visited={row?.status === 'visited'} />
 
+      <PlaceNotes placeId={p.id} initial={p.bestTimeNotes ?? ''} />
+
       {/* Wishlist only matters until the first visit; visited places leave To Visit. */}
       {row?.status !== 'visited' && (
         <section aria-labelledby="wish-title" className={`mt-6 ${card}`}>
@@ -147,6 +149,52 @@ function PlaceDetail({ place: p }: { place: Place }) {
 
       {failed && <p role="alert" className="mt-3 rounded-lg bg-wishlist/10 px-3 py-2 text-sm text-wishlist">Couldn't save: {failed.message}</p>}
     </Frame>
+  )
+}
+
+function PlaceNotes({ placeId, initial }: { placeId: string; initial: string }) {
+  const save = useSavePlaceNotes(placeId)
+  const [editing, setEditing] = useState(false)
+  const [text, setText] = useState(initial)
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    save.mutate(text, { onSuccess: () => setEditing(false) })
+  }
+  return (
+    <section aria-labelledby="place-notes-title" className={`mt-6 ${card}`}>
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 id="place-notes-title" className={sectionTitle}>Quick notes & best time to visit</h2>
+        {!editing && (
+          <button type="button" onClick={() => setEditing(true)} className={`${textLink} text-xs`}>
+            {initial ? 'Edit' : 'Add note'}
+          </button>
+        )}
+      </div>
+      {editing ? (
+        <form onSubmit={submit} className="mt-3 flex flex-col gap-2">
+          <label className="sr-only" htmlFor="best-time-notes">Quick notes and best time to visit</label>
+          <textarea
+            id="best-time-notes"
+            autoFocus
+            rows={3}
+            maxLength={1000}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="e.g. Temple closes 12–4 PM. Best in Oct–Nov; avoid July landslides."
+            className={`${field} w-full`}
+          />
+          <div className="flex gap-2">
+            <button type="submit" disabled={save.isPending} className={primaryBtn}>Save</button>
+            <button type="button" onClick={() => { setText(initial); setEditing(false) }} className={secondaryBtn}>Cancel</button>
+          </div>
+        </form>
+      ) : initial ? (
+        <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted">{initial}</p>
+      ) : (
+        <p className="mt-2 text-sm text-muted">Keep practical reminders here — timings, season, or a favourite café.</p>
+      )}
+      {save.isError && <p role="alert" className="mt-2 text-sm text-wishlist">Couldn't save: {save.error.message}</p>}
+    </section>
   )
 }
 

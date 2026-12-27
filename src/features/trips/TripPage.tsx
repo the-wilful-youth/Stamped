@@ -7,6 +7,7 @@ import Stops from './Stops'
 import TripFieldsForm from './TripFieldsForm'
 import TripPhotos from './TripPhotos'
 import TripShare from './TripShare'
+import TripChecklist from './TripChecklist'
 import PrintButton from '../../app/PrintButton'
 import TripVisits from './TripVisits'
 import { tripStatusLabel, useStops, useTrip, useUpdateTrip, type Trip } from './queries'
@@ -97,6 +98,11 @@ function TripView({ trip }: { trip: Trip }) {
           <OnTheWay tripId={trip.id} stops={list} />
         </section>
       )}
+
+      <section aria-labelledby="trip-checklist-title" className="mt-10">
+        <h2 id="trip-checklist-title" className={sectionTitle}>Packing & checklist</h2>
+        <TripChecklist tripId={trip.id} />
+      </section>
 
       <section aria-labelledby="trip-visits-title" className="mt-10">
         <h2 id="trip-visits-title" className={sectionTitle}>Visits on this journey</h2>
