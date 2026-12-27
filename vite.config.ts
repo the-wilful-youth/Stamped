@@ -3,8 +3,13 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+// Link previews need an absolute og:image URL. Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time;
+// VITE_SITE_URL overrides it (e.g. a custom domain). Without either, the URL stays relative.
+const siteUrl = process.env.VITE_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+
 export default defineConfig({
   plugins: [
+    { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl.replace(/\/$/, '')) },
     react(),
     tailwindcss(),
     // App shell only; user data is never cached offline in v1.

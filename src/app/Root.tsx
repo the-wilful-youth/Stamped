@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ErrorBoundary from './ErrorBoundary'
+import PageLoading from './PageLoading'
 
 // Loaded lazily so a missing Supabase config shows the message below instead of crashing to a blank page.
 const App = lazy(() => import('../App.tsx'))
@@ -28,7 +29,7 @@ export default function Root() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <App />
         </Suspense>
       </QueryClientProvider>

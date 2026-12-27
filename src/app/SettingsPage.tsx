@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useSession } from './session'
 import ExportSection from '../features/stats/ExportSection'
+import DeleteAccount from './DeleteAccount'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
 
 const viewOptions: { value: MapViewPref; label: string; hint: string }[] = [
@@ -75,6 +76,12 @@ export default function SettingsPage() {
       <div className="mt-6">
         <ExportSection />
       </div>
+
+      <DeleteAccount userId={session.user.id} />
+
+      <p className="mt-8 text-center text-xs text-muted">
+        <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>
+      </p>
     </div>
   )
 }
