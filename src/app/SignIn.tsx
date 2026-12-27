@@ -181,7 +181,10 @@ export default function SignIn({ initialError }: { initialError: string | null }
             </button>
           )}
         </div>
-        <p className="mt-6 text-center text-xs text-muted">Only you can see your places. Nothing is shared.</p>
+        <p className="mt-6 text-center text-xs text-muted">
+          Only you can see your places. Nothing is shared.{' '}
+          <a href="/privacy" className="rounded underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">Privacy</a>
+        </p>
       </div>
     </main>
   )
