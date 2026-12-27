@@ -2,6 +2,7 @@ import { createBrowserRouter, Link, Navigate, RouterProvider, useRouteError } fr
 import Shell from './app/Shell'
 import AuthGate from './app/AuthGate'
 import SettingsPage from './app/SettingsPage'
+import PageLoading from './app/PageLoading'
 import { Suspense, lazy, type ReactNode } from 'react'
 // Lazy: keeps MapLibre (~300 KB gzip) out of the sign-in screen's download.
 const ConstellationPage = lazy(() => import('./features/constellation/ConstellationPage'))
@@ -14,7 +15,7 @@ const HotListsPage = lazy(() => import('./features/hotlists/HotListsPage'))
 const HotListPage = lazy(() => import('./features/hotlists/HotListPage'))
 const StatsPage = lazy(() => import('./features/stats/StatsPage'))
 
-const page = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>
+const page = (el: ReactNode) => <Suspense fallback={<PageLoading />}>{el}</Suspense>
 
 const router = createBrowserRouter([
   {
