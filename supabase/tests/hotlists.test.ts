@@ -25,6 +25,9 @@ describe('seed', () => {
       'sapta-puri': 7, ashtavinayak: 8,
       'panch-bhuta-sthalams': 5,
       'navagraha-temples': 9,
+      'unesco-india': 45,
+      '51-shakti-peethas': 47,
+      '108-shakti-peethas': 29,
     })
   })
 
@@ -32,7 +35,7 @@ describe('seed', () => {
     // Alternatives for contested sites (migration 0010) belong to no list by design.
     expect(await as(A, 'select slug from places p where p.alternative_of is null and not exists (select 1 from collection_places cp where cp.place_id = p.id)')).toEqual([])
     const kedar = await as<{ n: number }>(A, `select count(*)::int as n from collection_places cp join places p on p.id = cp.place_id where p.slug = 'kedarnath'`)
-    expect(kedar[0].n).toBe(3) // Jyotirlingas, Chota Char Dham, Panch Kedar
+    expect(kedar[0].n).toBe(4) // Jyotirlingas, Chota Char Dham, Panch Kedar, 108 Shakti Peethas
   })
 
   it('slugs are unique and every place has a source', async () => {
