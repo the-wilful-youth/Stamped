@@ -20,7 +20,9 @@
 
 /* Floating chrome over the map: one recipe so every overlay matches. */
 @utility chrome {
-  background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+  /* Nearly opaque: map labels behind must not compete with control text, even where backdrop blur doesn't apply. */
+  background: color-mix(in oklab, var(--color-surface) 96%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: inset 0 0 0 1px var(--color-line), 0 8px 24px -8px #000c;
 }

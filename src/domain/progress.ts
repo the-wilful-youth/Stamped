@@ -59,3 +59,22 @@ export function nearbyUnlinked(place: ListPlace, destinations: LinkedDestination
   }
   return best
 }
+
+/** One list entry after the user's choice: the place that counts, the site as listed, and what they can pick from. */
+export interface ChosenSite<P> {
+  place: P // counts toward progress and shows on the map: the listed site, or the alternative the user chose
+  slot: P // the site as the list names it
+  options: P[] // slot first, then its alternatives; one option = nothing to choose
+}
+
+/**
+ * Swaps contested sites for the alternative each user chose (choices: listed place id → chosen place id).
+ * A choice that isn't one of that site's alternatives is ignored, so stale or bad data falls back to the listed site.
+ */
+export function applyChoices<P extends { id: string }>(places: P[], alternatives: (P & { alternativeOf: string })[], choices: Map<string, string>): ChosenSite<P>[] {
+  return places.map((slot) => {
+    const options = [slot, ...alternatives.filter((a) => a.alternativeOf === slot.id)]
+    const place = options.find((o) => o.id === choices.get(slot.id)) ?? slot
+    return { place, slot, options }
+  })
+}

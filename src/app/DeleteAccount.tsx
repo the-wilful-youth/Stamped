@@ -44,7 +44,7 @@ export default function DeleteAccount({ userId }: { userId: string }) {
 
   return (
     <section aria-labelledby="delete-account" className="mt-6 rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
-      <h2 id="delete-account" className="text-xs font-medium uppercase tracking-wider text-muted">Delete account</h2>
+      <h2 id="delete-account" className="text-sm font-medium text-muted">Delete account</h2>
       <p className="mt-3 text-sm text-muted">
         Permanently removes your login, every place, visit, journey and memory, and all your photos. This can't be undone, so download your data first if you
         want a copy.

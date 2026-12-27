@@ -3,13 +3,14 @@ import type { DatePrecision } from '../../domain/dates'
 import type { DestinationStatus, MapDestination } from '../../domain/types'
 import type { PlaceSuggestion } from '../../lib/geocode'
 import { supabase } from '../../lib/supabase'
+import { fetchAll } from '../../lib/fetchAll'
 
 export function useDestinations() {
   return useQuery({
     queryKey: ['destinations'],
     queryFn: async (): Promise<MapDestination[]> => {
-      const { data, error } = await supabase.from('destination_status').select('id, name, region, country_code, lat, lon, status, sacred')
-      if (error) throw error
+      // Paged: a single request stops at 1,000 rows, which would silently drop places from the map.
+      const data = await fetchAll('destination_status', 'id, name, region, country_code, lat, lon, status, sacred', 'id')
       return data.map((r) => ({
         id: r.id as string,
         name: r.name as string,

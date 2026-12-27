@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="Stamped logo" width="72" height="72" />
+  <img src="./public/pwa-192.png" alt="Stamped logo" width="84" height="84" />
 </p>
 
 <h1 align="center">Stamped</h1>
@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/the-wilful-youth/Stamped/actions"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/React-19-171720?logo=react&logoColor=cfe9f9" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-7-171720?logo=typescript&logoColor=cfe9f9" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-171720?logo=supabase&logoColor=7fd6e0" alt="Supabase" />
-  <img src="https://img.shields.io/badge/MapLibre-GL-171720" alt="MapLibre GL" />
-  <img src="https://img.shields.io/badge/PWA-Ready-171720" alt="PWA Ready" />
+  <a href="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/React-19-171720?style=flat&logo=react&logoColor=cfe9f9" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7-171720?style=flat&logo=typescript&logoColor=cfe9f9" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-171720?style=flat&logo=supabase&logoColor=7fd6e0" alt="Supabase" />
+  <img src="https://img.shields.io/badge/MapLibre-GL-171720?style=flat" alt="MapLibre GL" />
+  <img src="https://img.shields.io/badge/PWA-Ready-171720?style=flat" alt="PWA Ready" />
 </p>
 
 ---

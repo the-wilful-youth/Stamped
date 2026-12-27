@@ -4,7 +4,7 @@ export const primaryBtn = `${btn} bg-visited font-medium text-bg hover:opacity-9
 export const quietBtn = `${btn} bg-elevated text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.08]`
 export const field = 'rounded-lg bg-elevated px-3 py-2 text-sm text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited'
 export const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
-export const sectionTitle = 'text-xs font-medium uppercase tracking-wider text-muted'
+export const sectionTitle = 'text-sm font-medium text-muted'
 
 /** "2 Oct 2026 – 9 Oct 2026", "From 2 Oct 2026", or "No dates". Trip dates are plans or ranges, never visit dates. */
 export function tripDates(start: string | null, end: string | null) {

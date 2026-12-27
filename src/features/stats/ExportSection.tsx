@@ -46,7 +46,7 @@ export default function ExportSection() {
 
   return (
     <section aria-labelledby="export" className="mt-6 rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
-      <h2 id="export" className="text-xs font-medium uppercase tracking-wider text-muted">Your data</h2>
+      <h2 id="export" className="text-sm font-medium text-muted">Your data</h2>
       <p className="mt-4 text-sm leading-relaxed text-muted">
         One ZIP with everything you've saved: <span className="text-text">data.json</span>, a CSV per table, your original photos and a manifest.
       </p>

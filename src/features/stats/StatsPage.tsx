@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useStats, type StatsData } from './queries'
 
 const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
-const heading = 'text-xs font-medium uppercase tracking-wider text-muted'
+const heading = 'text-sm font-medium text-muted'
 const n = (x: number) => x.toLocaleString('en-IN')
 
 function Tile({ value, label, definition }: { value: number; label: string; definition: string }) {

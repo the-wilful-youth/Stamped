@@ -1,11 +1,18 @@
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { geocode, type PlaceSuggestion } from '../../lib/geocode'
+import { CAMERA } from '../../lib/geo'
 
 const MIN_CHARS = 3
 
 /** Combobox: type a place name, pick a suggestion with mouse or arrow keys + Enter. */
-export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) => void }) {
+interface Props {
+  onPick: (p: PlaceSuggestion) => void
+  near?: [number, number] // [lon, lat] to rank results around; defaults to India
+  onDropPin?: () => void // shows "Can't find it? Drop a pin" under the results
+}
+
+export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin }: Props) {
   const [text, setText] = useState('')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -19,8 +26,8 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
 
   const enabled = query.length >= MIN_CHARS
   const { data = [], isFetching, isError } = useQuery({
-    queryKey: ['geocode', query],
-    queryFn: ({ signal }) => geocode(query, signal),
+    queryKey: ['geocode', query, near],
+    queryFn: ({ signal }) => geocode(query, signal, near),
     enabled,
     staleTime: Infinity,
   })
@@ -50,9 +57,24 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
 
   const status = !open || !enabled ? '' : isError ? "Search isn't working right now." : isFetching && !results.length ? 'Searching…' : !results.length ? 'No places found. Try another spelling or a nearby landmark.' : ''
 
+  // OpenStreetMap doesn't know every place (e.g. Devalsari, Uttarakhand), so offer a pin whenever results show.
+  const dropPin = onDropPin && (
+    <button
+      type="button"
+      onMouseDown={(e) => e.preventDefault()} // keep the list open until the click lands
+      onClick={() => {
+        setOpen(false)
+        onDropPin()
+      }}
+      className="block w-full border-t border-line px-4 py-2.5 text-left text-xs text-muted outline-none hover:bg-white/[0.04] hover:text-text focus-visible:ring-2 focus-visible:ring-visited"
+    >
+      Can't find it? <span className="text-text underline underline-offset-2">Drop a pin on the map</span>
+    </button>
+  )
+
   return (
     <div className="relative w-80 max-w-full">
-      <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-3 size-4 fill-none stroke-muted stroke-[1.5]">
+      <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-3 z-10 size-4 fill-none stroke-muted stroke-[1.5]">
         <circle cx="7" cy="7" r="4.75" />
         <path d="m10.5 10.5 3 3" strokeLinecap="round" />
       </svg>
@@ -77,10 +99,11 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
         className="chrome w-full rounded-lg py-2.5 pl-9 pr-3 text-sm text-text placeholder:text-muted outline-none focus-visible:ring-2 focus-visible:ring-visited [&::-webkit-search-cancel-button]:invert"
       />
       {showList && (
-        <ul id="place-results" role="listbox" aria-label="Places" className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-auto rounded-lg bg-elevated p-1 shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
+        <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg bg-elevated shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
+        <ul id="place-results" role="listbox" aria-label="Places" className="max-h-80 overflow-auto p-1">
           {results.map((p, i) => (
             <li
-              key={p.osmRef}
+              key={p.osmRef ?? i}
               id={`place-${i}`}
               role="option"
               aria-selected={i === active}
@@ -94,10 +117,13 @@ export default function PlaceSearch({ onPick }: { onPick: (p: PlaceSuggestion) =
             </li>
           ))}
         </ul>
+        {dropPin}
+        </div>
       )}
       <p aria-live="polite" className={status ? 'chrome mt-1.5 rounded-lg px-3 py-1.5 text-xs text-muted' : 'sr-only'}>
         {status}
       </p>
+      {!showList && status && !isFetching && dropPin}
     </div>
   )
 }

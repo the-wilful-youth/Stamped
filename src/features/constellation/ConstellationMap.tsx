@@ -22,14 +22,37 @@ import { CAMERA, loadBorders } from '../../lib/geo'
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark'
 const FOCUS_ZOOM = 15 // street level: nearby temples and landmarks are labelled from z14
 const HIT_PX = 8 // touch-friendly slop around markers
-const MARKER_LAYERS = ['clusters', 'places']
+const MARKER_LAYERS = ['clusters', 'places', 'places-sacred']
 
 // Vite pre-bundles MapLibre away from its worker file, so MapLibre can't find it on its own.
 setWorkerUrl(workerUrl)
 
+/** A diamond as an SDF mask, so one image can be tinted per status with icon-color. Drawn at 2x for crisp edges. */
+function diamondImage(hollow: boolean) {
+  const size = 28
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  const m = size / 2
+  const r = m - 3
+  ctx.beginPath()
+  ctx.moveTo(m, m - r)
+  ctx.lineTo(m + r, m)
+  ctx.lineTo(m, m + r)
+  ctx.lineTo(m - r, m)
+  ctx.closePath()
+  if (hollow) {
+    ctx.lineWidth = 3
+    ctx.stroke()
+  } else ctx.fill()
+  return ctx.getImageData(0, 0, size, size)
+}
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false }: ConstellationMapProps) {
+export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint }: ConstellationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -38,8 +61,10 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
   const [failed, setFailed] = useState(false)
   const [bordersFailed, setBordersFailed] = useState(false)
 
+  const onPickRef = useRef(onPickPoint)
   useEffect(() => {
     onSelectRef.current = onSelect
+    onPickRef.current = onPickPoint
   })
 
   // Create the map once; props flow in through the effects below.
@@ -56,6 +81,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     const statusColor: ExpressionSpecification = ['match', ['get', 'status'], 'visited', c.visited, 'planned', c.planned, c.wishlist]
     const notCluster: ExpressionSpecification = ['!', ['has', 'point_count']]
     const isWishlist: ExpressionSpecification = ['==', ['get', 'status'], 'wishlist']
+    const isSacred: ExpressionSpecification = ['==', ['get', 'sacred'], true]
 
     const map = new MapLibreMap({
       container: containerRef.current!,
@@ -150,13 +176,20 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         filter: notCluster,
         paint: { 'circle-radius': 10, 'circle-color': statusColor, 'circle-opacity': 0.18 },
       })
-      // Shape carries meaning, not just colour: filled = visited, ring = wishlist.
-      // shortcut: diamond for sacred sites and pulse for planned come with M4/M5, when those statuses exist in data.
+      // Shape carries meaning, not just colour: filled = visited/planned, hollow = wishlist,
+      // diamond = sacred (still tinted by status), and a pulsing ring = planned.
+      map.addLayer({
+        id: 'place-pulse',
+        type: 'circle',
+        source: 'places',
+        filter: ['all', notCluster, ['==', ['get', 'status'], 'planned']],
+        paint: { 'circle-radius': 9, 'circle-opacity': 0, 'circle-stroke-color': c.planned, 'circle-stroke-width': 1.2, 'circle-stroke-opacity': 0.5 },
+      })
       map.addLayer({
         id: 'places',
         type: 'circle',
         source: 'places',
-        filter: notCluster,
+        filter: ['all', notCluster, ['!', isSacred]],
         paint: {
           'circle-radius': 4.5,
           'circle-color': statusColor,
@@ -164,6 +197,16 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
           'circle-stroke-color': statusColor,
           'circle-stroke-width': ['case', isWishlist, 1.5, 0],
         },
+      })
+      map.addImage('diamond', diamondImage(false), { sdf: true, pixelRatio: 2 })
+      map.addImage('diamond-ring', diamondImage(true), { sdf: true, pixelRatio: 2 })
+      map.addLayer({
+        id: 'places-sacred',
+        type: 'symbol',
+        source: 'places',
+        filter: ['all', notCluster, isSacred],
+        layout: { 'icon-image': ['case', isWishlist, 'diamond-ring', 'diamond'], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+        paint: { 'icon-color': statusColor },
       })
       map.addLayer({
         id: 'place-selected',
@@ -226,6 +269,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     map.on('mouseout', () => tip.remove())
 
     map.on('click', (e) => {
+      if (onPickRef.current) return onPickRef.current({ lat: e.lngLat.lat, lon: e.lngLat.lng }) // pin mode
       const f = hitAt(e.point)
       tip.remove()
       if (!f) return onSelectRef.current(null)
@@ -254,11 +298,26 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       features: destinations.map((d) => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [d.lon, d.lat] },
-        properties: { id: d.id, name: d.name, status: d.status },
+        properties: { id: d.id, name: d.name, status: d.status, sacred: d.sacred },
       })),
     }
     ;(mapRef.current!.getSource('places') as GeoJSONSource).setData(data)
   }, [destinations, ready])
+
+  // Planned places pulse: a ring grows and fades every 2.2 s. Static under reduced motion, and no frame loop
+  // (which repaints the map continuously) when nothing is planned.
+  const hasPlanned = destinations.some((d) => d.status === 'planned')
+  useEffect(() => {
+    if (!ready || !hasPlanned || reducedMotion()) return
+    const map = mapRef.current!
+    let frame = requestAnimationFrame(function tick(now) {
+      const t = (now % 2200) / 2200
+      map.setPaintProperty('place-pulse', 'circle-radius', 6 + t * 10)
+      map.setPaintProperty('place-pulse', 'circle-stroke-opacity', 0.6 * (1 - t))
+      frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [ready, hasPlanned])
 
   useEffect(() => {
     if (ready) mapRef.current!.setFilter('place-selected', ['==', ['get', 'id'], selectedId ?? ''])
@@ -292,11 +351,36 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     }
   }, [pending])
 
+  const picking = Boolean(onPickPoint)
+  useEffect(() => {
+    if (ready) mapRef.current!.getCanvas().style.cursor = picking ? 'crosshair' : ''
+  }, [picking, ready])
+  const pinCentre = () => {
+    const c = mapRef.current!.getCenter()
+    onPickPoint?.({ lat: c.lat, lon: c.lng })
+  }
+
   const n = destinations.length
   const label = `Map of ${view === 'india' ? 'India' : 'the world'}, ${n} ${n === 1 ? 'place' : 'places'}`
   return (
     <div role="application" aria-label={label} className="relative h-full w-full">
       <div ref={containerRef} className="h-full w-full" /> {/* maplibre CSS forces position: relative */}
+      {picking && ready && (
+        <>
+          {/* Crosshair marks the centre, so keyboard users can pan (arrow keys) and pin without a pointer. */}
+          <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 stroke-text" strokeWidth="1.5" fill="none">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v6M12 17v6M1 12h6M17 12h6" strokeLinecap="round" />
+          </svg>
+          <button
+            type="button"
+            onClick={pinCentre}
+            className="chrome absolute bottom-24 left-1/2 z-10 -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium text-text outline-none focus-visible:ring-2 focus-visible:ring-visited md:bottom-8"
+          >
+            Pin the centre
+          </button>
+        </>
+      )}
       {failed && <p className="absolute inset-x-0 top-28 text-center text-sm text-muted">Couldn't load the map. Check your connection.</p>}
       {bordersFailed && !failed && (
         <p role="status" className="absolute right-3 top-3 chrome rounded-lg px-3 py-1.5 text-xs text-muted">Country borders didn't load. Reload to try again.</p>

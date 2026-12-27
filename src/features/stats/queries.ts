@@ -3,21 +3,7 @@ import type { DatePrecision } from '../../domain/dates'
 import { computeStats, type FollowedList, type Stats } from '../../domain/stats'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
-
-const PAGE = 1000 // PostgREST's default max rows per request
-
-/** Every row the caller can see (RLS limits it to their own), paged past the 1,000-row cap. */
-export async function fetchAll(table: string, columns = '*', signal?: AbortSignal): Promise<Record<string, unknown>[]> {
-  const rows: Record<string, unknown>[] = []
-  for (let from = 0; ; from += PAGE) {
-    let q = supabase.from(table).select(columns).range(from, from + PAGE - 1)
-    if (signal) q = q.abortSignal(signal)
-    const { data, error } = await q
-    if (error) throw error
-    rows.push(...(data as unknown as Record<string, unknown>[]))
-    if (data.length < PAGE) return rows
-  }
-}
+import { fetchAll } from '../../lib/fetchAll'
 
 async function count(table: string) {
   const { count, error } = await supabase.from(table).select('*', { count: 'exact', head: true })
@@ -34,15 +20,20 @@ export function useStats() {
     queryKey: ['stats'],
     queryFn: async (): Promise<StatsData> => {
       const [dests, visits, follows, photos, memories] = await Promise.all([
-        fetchAll('destination_status', 'id, region, country_code, status, place_id'),
-        fetchAll('visits', 'destination_id, start_date, date_precision'),
-        fetchAll('collection_follows', 'collections(id, name, collection_places(place_id))'),
+        fetchAll('destination_status', 'id, region, country_code, status, place_id', 'id'),
+        fetchAll('visits', 'id, destination_id, start_date, date_precision', 'id'),
+        fetchAll('collection_follows', 'collection_id, collections(id, name, collection_places(place_id))', 'collection_id'),
         count('photos'),
         count('memories'),
       ])
+      // Contested sites count as the location the user chose (Hot Lists → "Counts as"). Before migration 0010
+      // the table doesn't exist; then nobody has a choice.
+      const picks = await supabase.from('site_choices').select('place_id, chosen_id')
+      if (picks.error && picks.error.code !== 'PGRST205') throw picks.error
+      const chosen = new Map((picks.data ?? []).map((r) => [r.place_id as string, r.chosen_id as string]))
       const lists: FollowedList[] = follows.map((f) => {
         const c = f.collections as { id: string; name: string; collection_places: { place_id: string }[] }
-        return { id: c.id, name: c.name, placeIds: c.collection_places.map((p) => p.place_id) }
+        return { id: c.id, name: c.name, placeIds: c.collection_places.map((p) => chosen.get(p.place_id) ?? p.place_id) }
       })
       const stats = computeStats(
         dests.map((r) => ({ id: r.id as string, region: r.region as string | null, countryCode: r.country_code as string, status: r.status as DestinationStatus, placeId: r.place_id as string | null })),

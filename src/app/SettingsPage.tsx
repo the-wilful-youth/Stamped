@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useSession } from './session'
 import ExportSection from '../features/stats/ExportSection'
 import DeleteAccount from './DeleteAccount'
+import StorageUsage from './StorageUsage'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
 
 const viewOptions: { value: MapViewPref; label: string; hint: string }[] = [
@@ -29,7 +30,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-2xl p-6 md:p-10">
       <h1 className="font-display text-4xl">Settings</h1>
       <section aria-labelledby="account" className="mt-8 rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
-        <h2 id="account" className="text-xs font-medium uppercase tracking-wider text-muted">Account</h2>
+        <h2 id="account" className="text-sm font-medium text-muted">Account</h2>
         <div className="mt-4 flex items-center gap-3.5">
           <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-elevated font-display text-lg text-visited shadow-[inset_0_0_0_1px_var(--color-line)]">
             {initial}
@@ -49,7 +50,7 @@ export default function SettingsPage() {
 
       <section aria-labelledby="map-view" className="mt-6 rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
         <fieldset disabled={pref.isPending || setPref.isPending}>
-          <legend id="map-view" className="text-xs font-medium uppercase tracking-wider text-muted">Starting map view</legend>
+          <legend id="map-view" className="text-sm font-medium text-muted">Starting map view</legend>
           <div className="mt-4 space-y-1.5">
             {viewOptions.map((o) => (
               <label key={o.value} className="flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-white/[0.04] has-[:checked]:bg-elevated has-[:checked]:shadow-[inset_0_0_0_1px_var(--color-line)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-visited">
@@ -72,6 +73,8 @@ export default function SettingsPage() {
         {pref.isError && <p role="alert" className="mt-3 text-sm text-wishlist">Couldn't load your preference. Showing the default.</p>}
         {setPref.isError && <p role="alert" className="mt-3 text-sm text-wishlist">Couldn't save: {setPref.error.message}</p>}
       </section>
+
+      <StorageUsage />
 
       <div className="mt-6">
         <ExportSection />

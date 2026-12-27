@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { MapFilters, MapView } from '../../domain/types'
 import { applyFilters } from '../../domain/filter'
 import { defaultView } from '../../lib/geo'
@@ -7,11 +7,13 @@ import DestinationList from './DestinationList'
 import FilterChips from './FilterChips'
 import PreviewPanel from './PreviewPanel'
 import ViewToggle from './ViewToggle'
+import MapLegend from './MapLegend'
 import { segmentClass } from './labels'
 import AddPlacePanel from './AddPlacePanel'
 import PlaceSearch from './PlaceSearch'
 import { useDestinations } from './queries'
-import type { PlaceSuggestion } from '../../lib/geocode'
+import { reverseGeocode, type PlaceSuggestion } from '../../lib/geocode'
+import { CAMERA } from '../../lib/geo'
 import { useMapViewPref } from '../settings/queries'
 
 export default function ConstellationPage() {
@@ -38,6 +40,36 @@ export default function ConstellationPage() {
     setSelectedId(id)
   }
 
+  // Pin drop: for places search can't find (OpenStreetMap doesn't have them all).
+  const [pinning, setPinning] = useState(false)
+  const [pinStatus, setPinStatus] = useState<string | null>(null)
+  const startPin = () => {
+    setShowList(false)
+    setSelectedId(null)
+    setPending(null)
+    setPinStatus(null)
+    setPinning(true)
+  }
+  const pinAt = useCallback(({ lat, lon }: { lat: number; lon: number }) => {
+    setPinning(false)
+    setPinStatus('Looking up this spot…')
+    reverseGeocode(lat, lon).then(
+      (p) => {
+        if (!p) return setPinStatus("Couldn't identify a country at that spot. Try a point on land.")
+        setPinStatus(null)
+        setSelectedId(null)
+        setPending(p)
+      },
+      (e: unknown) => setPinStatus(`Couldn't look up that spot: ${e instanceof Error ? e.message : String(e)}`),
+    )
+  }, [])
+  useEffect(() => {
+    if (!pinning) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPinning(false)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [pinning])
+
   return (
     <div className="relative flex h-full flex-col">
       <h1 className="sr-only">My Constellation</h1>
@@ -47,7 +79,8 @@ export default function ConstellationPage() {
         </div>
       ) : (
         <div className="absolute inset-0">
-          <ConstellationMap destinations={visible} view={view} selectedId={selectedId} onSelect={setSelectedId} pending={pending} />
+          <ConstellationMap destinations={visible} view={view} selectedId={selectedId} onSelect={setSelectedId} pending={pending} onPickPoint={pinning ? pinAt : undefined} />
+          <MapLegend />
         </div>
       )}
 
@@ -59,14 +92,28 @@ export default function ConstellationPage() {
             <button type="button" aria-pressed={showList} onClick={() => setShowList(!showList)} className={segmentClass(showList)}>
               List
             </button>
+            <button type="button" aria-pressed={pinning} onClick={() => (pinning ? setPinning(false) : startPin())} className={segmentClass(pinning)}>
+              Drop pin
+            </button>
           </div>
         </div>
         <div className="pointer-events-auto">
-          <PlaceSearch onPick={pick} />
+          <PlaceSearch onPick={pick} near={CAMERA[view].center} onDropPin={startPin} />
         </div>
         <div className="pointer-events-auto">
           <FilterChips filters={filters} onChange={setFilters} />
         </div>
+        {pinning && (
+          <p role="status" className="chrome pointer-events-auto flex w-80 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2 text-sm text-text">
+            Click the map where the place is, or move the map and use Pin the centre.
+            <button type="button" onClick={() => setPinning(false)} className="rounded text-muted underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+              Cancel
+            </button>
+          </p>
+        )}
+        {pinStatus && (
+          <p role="status" className="chrome pointer-events-auto w-80 max-w-full rounded-lg px-3 py-2 text-sm text-muted">{pinStatus}</p>
+        )}
         {isError && <p role="alert" className="chrome pointer-events-auto rounded-lg px-3 py-2 text-sm text-wishlist">Couldn't load your places. Try reloading.</p>}
         {!isPending && !isError && all.length === 0 && !pending && (
           <p className="chrome w-80 max-w-full rounded-lg px-3 py-2 text-sm text-muted">Search for a place you've been to start your map.</p>
@@ -75,7 +122,7 @@ export default function ConstellationPage() {
       </div>
 
       {pending ? (
-        <AddPlacePanel place={pending} onClose={cancelAdd} onSaved={saved} />
+        <AddPlacePanel key={`${pending.osmRef ?? ""}@${pending.lat},${pending.lon}`} place={pending} onClose={cancelAdd} onSaved={saved} />
       ) : (
         selected && <PreviewPanel key={selected.id} destination={selected} onClose={close} />
       )}
