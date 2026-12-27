@@ -119,9 +119,21 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     map.on('style.load', () => {
       map.setProjection({ type: 'globe' })
 
-      // Hide the tiles' de facto borders; India-POV borders are drawn below instead.
+      // Hide the tiles' de facto borders (India-POV borders are drawn below) and switch
+      // bilingual place/water/peak labels to single-line English without altering colours or coastlines.
       for (const layer of map.getStyle().layers) {
-        if ('source-layer' in layer && layer['source-layer'] === 'boundary') map.setLayoutProperty(layer.id, 'visibility', 'none')
+        const src = 'source-layer' in layer ? layer['source-layer'] : undefined
+        if (src === 'boundary') {
+          map.setLayoutProperty(layer.id, 'visibility', 'none')
+          continue
+        }
+        if (layer.type === 'symbol' && (src === 'place' || src === 'water_name' || src === 'mountain_peak') && layer.layout && 'text-field' in layer.layout) {
+          try {
+            map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']])
+          } catch (err) {
+            console.warn(`Skipped English label override for "${layer.id}"`, err)
+          }
+        }
       }
 
       // The dark style has no points of interest; add temples, landmarks, shops etc. at street zoom.

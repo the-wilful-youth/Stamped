@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MapFilters, MapView } from '../../domain/types'
+import { isTypingTarget } from '../../domain/command'
 import { applyFilters } from '../../domain/filter'
 import { defaultView } from '../../lib/geo'
 import ConstellationMap from './ConstellationMap'
@@ -26,6 +27,22 @@ export default function ConstellationPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [showList, setShowList] = useState(false)
   const [pending, setPending] = useState<PlaceSuggestion | null>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return
+      if (e.key === '/') {
+        e.preventDefault()
+        searchRef.current?.focus()
+      } else if (e.key.toLowerCase() === 'l') {
+        e.preventDefault()
+        setShowList((v) => !v)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
 
   const visible = useMemo(() => applyFilters(all, filters), [all, filters])
   const selected = all.find((d) => d.id === selectedId)
@@ -98,7 +115,7 @@ export default function ConstellationPage() {
           </div>
         </div>
         <div className="pointer-events-auto">
-          <PlaceSearch onPick={pick} near={CAMERA[view].center} onDropPin={startPin} />
+          <PlaceSearch inputRef={searchRef} onPick={pick} near={CAMERA[view].center} onDropPin={startPin} />
         </div>
         <div className="pointer-events-auto">
           <FilterChips filters={filters} onChange={setFilters} />
