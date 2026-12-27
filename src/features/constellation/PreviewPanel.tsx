@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import { useToast } from '../../app/toastContext'
+import { supabase } from '../../lib/supabase'
 import type { MapDestination } from '../../domain/types'
 import { formatVisitDate } from '../../domain/dates'
 import { statusDot, statusLabel } from './labels'
@@ -16,6 +19,8 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
   const deleteVisit = useDeleteVisit(d.id)
   const rename = useRenameDestination(d.id)
   const archive = useArchiveDestination(d.id)
+  const toast = useToast()
+  const qc = useQueryClient()
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(d.name)
   const [date, setDate] = useState('')
@@ -172,7 +177,34 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
           <div role="group" aria-label="Confirm removal" className="rounded-xl bg-elevated p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
             <p className="text-sm leading-snug">Remove <span className="font-medium">{d.name}</span> from your map? Its visits are kept but hidden.</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" autoFocus disabled={busy} onClick={() => archive.mutate(undefined, { onSuccess: onClose })} className={`${btn} bg-wishlist font-medium text-bg hover:opacity-90`}>
+              <button
+                type="button"
+                autoFocus
+                disabled={busy}
+                onClick={() =>
+                  archive.mutate(undefined, {
+                    onSuccess: () => {
+                      const placeId = d.id
+                      const placeName = d.name
+                      onClose()
+                      toast({
+                        text: `Removed ${placeName} from your map.`,
+                        actionLabel: 'Undo',
+                        onAction: () => {
+                          void supabase
+                            .from('destinations')
+                            .update({ archived_at: null })
+                            .eq('id', placeId)
+                            .then(({ error }) => {
+                              if (!error) void qc.invalidateQueries({ queryKey: ['destinations'] })
+                            })
+                        },
+                      })
+                    },
+                  })
+                }
+                className={`${btn} bg-wishlist font-medium text-bg hover:opacity-90`}
+              >
                 Remove
               </button>
               <button type="button" onClick={() => setConfirmRemove(false)} className={`${btn} bg-surface text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.06]`}>Cancel</button>

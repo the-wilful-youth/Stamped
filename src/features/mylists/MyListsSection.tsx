@@ -5,6 +5,7 @@ import { useDestinations } from '../constellation/queries'
 import Progress from '../hotlists/Progress'
 import { field, primaryBtn, secondaryBtn, textLink } from '../destinations/ui'
 import { useAddItem, useCreateList, useDeleteList, useMyLists, useRemoveItem, useUpdateList, type ListFields, type MyList } from './queries'
+import { LIST_TEMPLATES } from './templates'
 
 const statusLabel = { visited: 'Visited', planned: 'Planned', wishlist: 'Wishlist' } as const
 const alert = 'rounded-lg bg-wishlist/10 px-3 py-2 text-sm text-wishlist'
@@ -32,7 +33,7 @@ function ListForm({ initial, submitLabel, busy, onSubmit, onCancel }: { initial:
   )
 }
 
-export default function MyListsSection() {
+export default function MyListsSection({ embedded = false }: { embedded?: boolean }) {
   const lists = useMyLists()
   const destinations = useDestinations()
   const create = useCreateList()
@@ -41,12 +42,31 @@ export default function MyListsSection() {
   const byId = new Map((destinations.data ?? []).map((d) => [d.id, d]))
 
   return (
-    <section aria-labelledby="my-lists" className="mt-14">
-      <h2 id="my-lists" className="font-display text-3xl">My lists</h2>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">Your own checklists of places you've saved. Only a recorded visit counts toward progress.</p>
+    <section aria-labelledby="my-lists" className={embedded ? '' : 'mt-14'}>
+      {!embedded && (
+        <>
+          <h2 id="my-lists" className="font-display text-3xl">My lists</h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">Your own checklists of places you've saved. Only a recorded visit counts toward progress.</p>
+        </>
+      )}
+      {embedded && <h2 id="my-lists" className="sr-only">Your custom lists</h2>}
 
-      <div className="mt-6 rounded-2xl bg-surface p-5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+      <div className={`${embedded ? '' : 'mt-6'} rounded-2xl bg-surface p-5 shadow-[inset_0_0_0_1px_var(--color-line)]`}>
         <ListForm key={formKey} initial={{ name: '', description: '' }} submitLabel="Create list" busy={create.isPending} onSubmit={(f) => create.mutate(f, { onSuccess: () => setFormKey((k) => k + 1) })} />
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3.5 text-xs">
+          <span className="text-muted">Quick templates:</span>
+          {LIST_TEMPLATES.map((tpl) => (
+            <button
+              key={tpl.name}
+              type="button"
+              disabled={create.isPending}
+              onClick={() => create.mutate(tpl)}
+              className="rounded-full bg-elevated px-3 py-1 text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60 motion-safe:transition-colors"
+            >
+              + {tpl.name}
+            </button>
+          ))}
+        </div>
         {create.isError && <p role="alert" className={`mt-3 ${alert}`}>Couldn't create the list: {create.error.message}</p>}
       </div>
 

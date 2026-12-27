@@ -8,6 +8,7 @@ export interface Place {
   region: string | null
   countryCode: string
   archived: boolean
+  bestTimeNotes: string | null
 }
 
 /** The destination row itself, so a place with no visit or wish left (absent from the status view) still opens. */
@@ -15,11 +16,22 @@ export function usePlace(id: string) {
   return useQuery({
     queryKey: ['destinations', id],
     queryFn: async (): Promise<Place | null> => {
-      const { data, error } = await supabase.from('destinations').select('id, name, region, country_code, archived_at').eq('id', id).maybeSingle()
+      const { data, error } = await supabase.from('destinations').select('id, name, region, country_code, archived_at, best_time_notes').eq('id', id).maybeSingle()
       if (error) throw error
       if (!data) return null
-      return { id: data.id, name: data.name, region: data.region, countryCode: data.country_code, archived: data.archived_at !== null }
+      return { id: data.id, name: data.name, region: data.region, countryCode: data.country_code, archived: data.archived_at !== null, bestTimeNotes: data.best_time_notes }
     },
+  })
+}
+
+export function useSavePlaceNotes(id: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (notes: string) => {
+      const { error } = await supabase.from('destinations').update({ best_time_notes: notes.trim() || null }).eq('id', id)
+      if (error) throw error
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['destinations', id] }),
   })
 }
 

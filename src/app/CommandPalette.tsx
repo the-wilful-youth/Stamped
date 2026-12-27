@@ -10,7 +10,7 @@ const PAGE_ITEMS: CommandItem[] = [
   { id: 'page-wishlist', group: 'Pages', label: 'To Visit', subtitle: 'Wishlist', to: '/to-visit', keywords: 'saved' },
   { id: 'page-journeys', group: 'Pages', label: 'Journeys', subtitle: 'Trips & timeline', to: '/journeys', keywords: 'trips routes' },
   { id: 'page-memories', group: 'Pages', label: 'Memories', subtitle: 'Photos & notes', to: '/memories', keywords: 'photos gallery' },
-  { id: 'page-hot-lists', group: 'Pages', label: 'Hot Lists', subtitle: 'Pilgrimage circuits', to: '/hot-lists', keywords: 'sacred india' },
+  { id: 'page-hot-lists', group: 'Pages', label: 'My Lists', subtitle: 'Custom & Hot Lists', to: '/hot-lists', keywords: 'hot lists recommendations sacred india' },
   { id: 'page-stats', group: 'Pages', label: 'Statistics', subtitle: 'Counts & export', to: '/stats', keywords: 'backup zip csv' },
   { id: 'page-settings', group: 'Pages', label: 'Settings', subtitle: 'Account & preferences', to: '/settings', keywords: 'privacy sign out' },
 ]
