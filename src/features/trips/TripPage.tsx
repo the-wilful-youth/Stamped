@@ -2,8 +2,10 @@ import { Suspense, lazy, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { MapDestination } from '../../domain/types'
 import { useDestinations } from '../constellation/queries'
+import OnTheWay from './OnTheWay'
 import Stops from './Stops'
 import TripFieldsForm from './TripFieldsForm'
+import TripPhotos from './TripPhotos'
 import TripVisits from './TripVisits'
 import { tripStatusLabel, useStops, useTrip, useUpdateTrip, type Trip } from './queries'
 import { btn, sectionTitle, tripDates } from './ui'
@@ -84,9 +86,21 @@ function TripView({ trip }: { trip: Trip }) {
         )}
       </section>
 
+      {list.length > 1 && (
+        <section aria-labelledby="on-the-way-title" className="mt-10">
+          <h2 id="on-the-way-title" className={sectionTitle}>On the way</h2>
+          <OnTheWay tripId={trip.id} stops={list} />
+        </section>
+      )}
+
       <section aria-labelledby="trip-visits-title" className="mt-10">
         <h2 id="trip-visits-title" className={sectionTitle}>Visits on this journey</h2>
         <TripVisits tripId={trip.id} destinationIds={list.map((s) => s.place.id)} />
+      </section>
+
+      <section aria-labelledby="trip-photos-title" className="mt-10">
+        <h2 id="trip-photos-title" className={sectionTitle}>Photos from these dates</h2>
+        <TripPhotos trip={trip} />
       </section>
     </div>
   )

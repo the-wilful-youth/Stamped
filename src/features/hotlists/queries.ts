@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
+import { fetchAll } from '../../lib/fetchAll'
 import { CATALOG_SELECT } from '../../../api/catalog'
 
 export interface CatalogPlace {
@@ -99,8 +100,7 @@ export function useLinkedDestinations() {
   return useQuery({
     queryKey: ['destinations', 'linked'],
     queryFn: async (): Promise<LinkedDestination[]> => {
-      const { data, error } = await supabase.from('destination_status').select('id, name, lat, lon, status, place_id')
-      if (error) throw error
+      const data = await fetchAll('destination_status', 'id, name, lat, lon, status, place_id', 'id') // paged past 1,000 rows
       return data.map((r) => ({
         id: r.id as string,
         name: r.name as string,
@@ -208,5 +208,22 @@ export function useChooseSite() {
       if (error) throw error
     },
     onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ['site-choices'] }), qc.invalidateQueries({ queryKey: ['stats'] })]),
+  })
+}
+
+/** Every listed site once (deduplicated across lists), with the names of the lists it belongs to. */
+export function useCatalogPlaces() {
+  return useQuery({
+    ...catalogQuery,
+    select: (rows) => {
+      const byId = new Map<string, CatalogPlace & { lists: string[] }>()
+      for (const r of rows)
+        for (const cp of r.collection_places) {
+          const p = byId.get(cp.places.id as string) ?? { ...toPlace(cp.places), lists: [] }
+          p.lists.push(r.name)
+          byId.set(p.id, p)
+        }
+      return [...byId.values()]
+    },
   })
 }

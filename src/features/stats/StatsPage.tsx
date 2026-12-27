@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { useStats, type StatsData } from './queries'
+import { drawPassportCard } from './passportCard'
 
 const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
 const heading = 'text-sm font-medium text-muted'
@@ -77,11 +79,41 @@ function Body({ s }: { s: StatsData }) {
   )
 }
 
+/** Saves a shareable PNG summary. Drawn in the browser; nothing leaves the device unless the user shares the file. */
+function PassportButton({ s }: { s: StatsData }) {
+  const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle')
+  const download = async () => {
+    setState('busy')
+    try {
+      const url = URL.createObjectURL(await drawPassportCard(s))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `stamped-passport-${new Date().toLocaleDateString('en-CA')}.png`
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+      setState('idle')
+    } catch {
+      setState('failed')
+    }
+  }
+  return (
+    <div className="text-right">
+      <button type="button" onClick={download} disabled={state === 'busy'} className="rounded-lg bg-elevated px-3.5 py-2 text-sm text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60">
+        {state === 'busy' ? 'Drawing…' : 'Download passport card'}
+      </button>
+      {state === 'failed' && <p role="alert" className="mt-1.5 text-xs text-wishlist">Couldn't create the image.</p>}
+    </div>
+  )
+}
+
 export default function StatsPage() {
   const { data, isPending, isError } = useStats()
   return (
     <div className="mx-auto max-w-4xl p-6 md:p-10">
-      <h1 className="font-display text-4xl">Statistics</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-4xl">Statistics</h1>
+        {data && data.uniqueVisited > 0 && <PassportButton s={data} />}
+      </div>
       {isPending && <p className="mt-8 text-sm text-muted">Loading…</p>}
       {isError && <p role="alert" className="mt-8 text-sm text-wishlist">Couldn't load your statistics. Try reloading.</p>}
       {data && data.uniqueVisited + data.planned + data.wishlist === 0 && data.photos + data.memories === 0 ? (

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../../lib/supabase'
+import { fetchAll } from '../../lib/fetchAll'
 import type { Priority } from './priority'
 
 export interface WishEntry {
@@ -19,9 +20,8 @@ export function useWishEntries() {
   return useQuery({
     queryKey: ['destinations', 'wishlist'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('wishlist_entries').select('destination_id, priority, reason')
-      if (error) throw error
-      return data.map(toEntry)
+      // Paged: a single request stops at 1,000 rows.
+      return (await fetchAll('wishlist_entries', 'id, destination_id, priority, reason', 'id')).map(toEntry)
     },
   })
 }

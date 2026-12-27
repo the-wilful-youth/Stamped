@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../../lib/supabase'
+import { fetchAll } from '../../lib/fetchAll'
 
 export interface PhotoLink {
   id: string
@@ -31,16 +32,30 @@ const BUCKET = 'photos'
 export const bucket = () => supabase.storage.from(BUCKET)
 
 /** All photos, newest taken first (undated last). Place pages filter this same list, so every view shares one cache. */
+interface PhotoRow {
+  id: string
+  user_id: string
+  original_name: string | null
+  original_ext: string
+  width: number | null
+  height: number | null
+  taken_at: string | null
+  created_at: string
+  lat: number | null
+  lon: number | null
+  caption: string | null
+  favourite: boolean
+  photo_links: { id: string; destination_id: string | null }[]
+}
+
 export function usePhotos() {
   return useQuery({
     queryKey: ['photos'],
     queryFn: async (): Promise<Photo[]> => {
-      const { data, error } = await supabase
-        .from('photos')
-        .select('id, user_id, original_name, original_ext, width, height, taken_at, lat, lon, caption, favourite, photo_links(id, destination_id)')
-        .order('taken_at', { ascending: false, nullsFirst: false })
-        .order('created_at', { ascending: false })
-      if (error) throw error
+      // Paged past PostgREST's 1,000-row cap by id, then put back in display order.
+      const rows = await fetchAll('photos', 'id, user_id, original_name, original_ext, width, height, taken_at, created_at, lat, lon, caption, favourite, photo_links(id, destination_id)', 'id')
+      const data = rows as unknown as PhotoRow[]
+      data.sort((a, b) => (b.taken_at ?? '').localeCompare(a.taken_at ?? '') || b.created_at.localeCompare(a.created_at))
       return data.map((r) => ({
         id: r.id,
         userId: r.user_id,
@@ -53,7 +68,7 @@ export function usePhotos() {
         lon: r.lon,
         caption: r.caption,
         favourite: r.favourite,
-        links: (r.photo_links as { id: string; destination_id: string | null }[]).map((l) => ({ id: l.id, destinationId: l.destination_id })),
+        links: r.photo_links.map((l) => ({ id: l.id, destinationId: l.destination_id })),
       }))
     },
   })

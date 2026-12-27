@@ -19,6 +19,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "api"],
+  "include": ["vite.config.ts", "api", "playwright.config.ts", "e2e"],
   "exclude": ["api/**/*.test.ts"]
 }
