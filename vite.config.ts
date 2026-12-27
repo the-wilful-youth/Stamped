@@ -1,0 +1,28 @@
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    // App shell only; user data is never cached offline in v1.
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'Stamped',
+        short_name: 'Stamped',
+        description: 'A private atlas of where you have been.',
+        theme_color: '#050508',
+        background_color: '#050508',
+        display: 'standalone',
+        icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
+      },
+    }),
+  ],
+  // Always the same origin: the saved sign-in lives per origin, and only :5173 is allowed by Google/Supabase redirects.
+  // If 5173 is busy, fail loudly instead of moving to 5174 (where you'd look signed out).
+  server: { port: 5173, strictPort: true },
+  test: { environment: 'node' },
+})

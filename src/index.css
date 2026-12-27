@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Palette from blueprint §3.3 — starting values; verify contrast in the real UI. */
+@theme static {
+  --color-bg: #050508;
+  --color-surface: #101016;
+  --color-elevated: #171720;
+  --color-text: #f5f3fa;
+  --color-muted: #9692a2;
+  --color-visited: #cfe9f9;
+  --color-sacred: #d6a64b;
+  --color-pilgrim: #a995d8;
+  --color-wishlist: #8b7fb8;
+  --color-planned: #7fd6e0;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--color-bg); color: var(--color-text); font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* MapLibre tooltip and controls in the app's palette. Prefixed with .maplibregl-map to outrank MapLibre's own CSS, which loads later. */
+.maplibregl-map .stamped-tip .maplibregl-popup-content { background: var(--color-elevated); color: var(--color-text); padding: 4px 8px; border-radius: 4px; font-size: 12px; box-shadow: 0 4px 12px #0008; }
+.maplibregl-map .stamped-tip .maplibregl-popup-tip { display: none; }
+.maplibregl-map .maplibregl-ctrl-group { background: var(--color-elevated); }
+.maplibregl-map .maplibregl-ctrl-group button { color: var(--color-text); }
+.maplibregl-map .maplibregl-ctrl-group button + button { border-top-color: var(--color-surface); }
+.maplibregl-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+.maplibregl-map .maplibregl-ctrl-attrib, .maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact { background: var(--color-surface); color: var(--color-muted); }
+.maplibregl-map .maplibregl-ctrl-attrib a { color: var(--color-text); }
