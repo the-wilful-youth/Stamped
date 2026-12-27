@@ -19,7 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 object IDs; actions/checkout creates a SHA-1 repo and can't fetch them.
+      # Public repo, so no token is needed.
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 26
