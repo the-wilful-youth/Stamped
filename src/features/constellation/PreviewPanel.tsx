@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import type { MapDestination } from '../../domain/types'
 import { formatVisitDate } from '../../domain/dates'
-import { statusLabel } from './labels'
+import { statusDot, statusLabel } from './labels'
 import { useAddVisit, useArchiveDestination, useDeleteVisit, useRenameDestination, useVisits } from './queries'
 
-const btn = 'rounded px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60'
-const field = 'rounded bg-elevated px-3 py-1.5 text-sm text-text outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited'
+const btn = 'rounded-lg px-3.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60 motion-safe:transition-colors'
+const field = 'rounded-lg bg-elevated px-3 py-2 text-sm text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited'
 
 /** Selected place: its visits, plus rename, add/remove visit and remove-from-map. Keyed by place id by the caller. */
 export default function PreviewPanel({ destination: d, onClose }: { destination: MapDestination; onClose: () => void }) {
@@ -27,8 +28,18 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
 
   useEffect(() => ref.current?.focus(), [])
 
+  // Track editing in a ref so Escape cancels an active rename instead of closing the panel.
+  const editingRef = useRef(editing)
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    editingRef.current = editing
+  }, [editing])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (editingRef.current) return
+      onClose()
+    }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
@@ -52,7 +63,7 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
       ref={ref}
       tabIndex={-1}
       aria-labelledby="preview-title"
-      className="absolute inset-x-0 bottom-0 z-20 max-h-[70%] overflow-auto rounded-t-xl bg-surface p-5 shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-visited md:inset-x-auto md:inset-y-0 md:right-0 md:max-h-none md:w-80 md:rounded-none"
+      className="panel-in absolute inset-x-0 bottom-0 z-20 max-h-[75%] overflow-auto rounded-t-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line),0_-12px_40px_-12px_#000] outline-none focus-visible:ring-2 focus-visible:ring-visited md:inset-x-auto md:bottom-auto md:right-5 md:top-5 md:max-h-[calc(100%-2.5rem)] md:w-[22rem] md:rounded-2xl md:shadow-[inset_0_0_0_1px_var(--color-line),0_24px_60px_-16px_#000]"
     >
       <div className="flex items-start justify-between gap-3">
         {editing ? (
@@ -67,58 +78,75 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key !== 'Escape') return
-                e.stopPropagation() // cancel the edit, don't close the panel
                 setName(d.name)
                 setEditing(false)
               }}
               className={`${field} text-base`}
             />
             <div className="flex gap-2">
-              <button type="submit" disabled={busy || !name.trim()} className={`${btn} bg-visited font-medium text-bg`}>Save</button>
-              <button type="button" onClick={() => { setName(d.name); setEditing(false) }} className={`${btn} bg-elevated text-text`}>Cancel</button>
+              <button type="submit" disabled={busy || !name.trim()} className={`${btn} bg-visited font-medium text-bg hover:opacity-90`}>Save</button>
+              <button type="button" onClick={() => { setName(d.name); setEditing(false) }} className={`${btn} bg-elevated text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.08]`}>Cancel</button>
             </div>
           </form>
         ) : (
           <div className="min-w-0">
-            <h2 id="preview-title" className="text-lg font-semibold break-words">{d.name}</h2>
-            <button type="button" onClick={() => setEditing(true)} className="rounded text-xs text-muted underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
-              Rename
-            </button>
+            <h2 id="preview-title" className="font-display text-2xl leading-tight break-words">{d.name}</h2>
+            <div className="mt-1 flex gap-3 text-xs">
+              <button type="button" onClick={() => setEditing(true)} className="rounded text-muted underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+                Rename
+              </button>
+              <Link to={`/places/${d.id}`} className="rounded text-muted underline underline-offset-2 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+                Open details
+              </Link>
+            </div>
           </div>
         )}
-        <button type="button" onClick={onClose} aria-label="Close preview" className="-m-1 rounded px-2 py-1 text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+        <button type="button" onClick={onClose} aria-label="Close preview" className="-m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted outline-none hover:bg-white/[0.06] hover:text-text focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors">
           ✕
         </button>
       </div>
-      {where && <p className="mt-1 text-sm text-muted">{where}</p>}
-      <p className="mt-3 text-sm">
-        <span className="font-medium">{statusLabel[d.status]}</span>
-        {d.sacred && <span className="ml-2 text-sacred">· Sacred site</span>}
-      </p>
 
-      <section aria-labelledby="visits-title" className="mt-5">
-        <h3 id="visits-title" className="text-sm font-medium">Your visits</h3>
+      {where && <p className="mt-1.5 text-sm text-muted">{where}</p>}
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-elevated px-2.5 py-1 text-xs font-medium shadow-[inset_0_0_0_1px_var(--color-line)]">
+          <span aria-hidden className={`size-1.5 rounded-full ${statusDot[d.status]}`} />
+          {statusLabel[d.status]}
+        </span>
+        {d.sacred && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sacred/10 px-2.5 py-1 text-xs font-medium text-sacred shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-sacred)_30%,transparent)]">
+            <span aria-hidden className="size-1.5 rotate-45 bg-sacred" />
+            Sacred site
+          </span>
+        )}
+      </div>
+
+      <section aria-labelledby="visits-title" className="mt-6 border-t border-line pt-5">
+        <div className="flex items-baseline justify-between">
+          <h3 id="visits-title" className="text-xs font-medium uppercase tracking-wider text-muted">Your visits</h3>
+          {list.length > 0 && <span className="text-xs text-muted tabular-nums">{list.length}</span>}
+        </div>
         {visits.isPending ? (
-          <p className="mt-2 text-sm text-muted">Loading…</p>
+          <p className="mt-2.5 text-sm text-muted">Loading…</p>
         ) : visits.isError ? (
-          <p role="alert" className="mt-2 text-sm text-wishlist">Couldn't load visits.</p>
+          <p role="alert" className="mt-2.5 text-sm text-wishlist">Couldn't load visits.</p>
         ) : list.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Not visited yet.</p>
+          <p className="mt-2.5 text-sm text-muted">Not visited yet.</p>
         ) : (
-          <ul className="mt-2 space-y-1">
+          <ul className="mt-2.5 space-y-1.5">
             {list.map((v) => {
               const label = formatVisitDate(v.startDate, v.precision)
               const only = list.length === 1
               return (
-                <li key={v.id} className="flex items-center justify-between gap-2 rounded bg-elevated px-3 py-1.5 text-sm">
-                  <span>{label}</span>
+                <li key={v.id} className="flex items-center justify-between gap-2 rounded-lg bg-elevated px-3 py-2 text-sm shadow-[inset_0_0_0_1px_var(--color-line)]">
+                  <span className="tabular-nums">{label}</span>
                   <button
                     type="button"
                     disabled={busy || only}
                     title={only ? 'Your only visit. To take this place off your map, use Remove from map.' : undefined}
                     aria-label={`Remove visit: ${label}`}
                     onClick={() => deleteVisit.mutate(v.id)}
-                    className="rounded px-1 text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited disabled:cursor-not-allowed disabled:opacity-40"
+                    className="grid size-6 place-items-center rounded-full text-xs text-muted outline-none hover:bg-white/[0.08] hover:text-text focus-visible:ring-2 focus-visible:ring-visited disabled:cursor-not-allowed disabled:opacity-35 motion-safe:transition-colors"
                   >
                     ✕
                   </button>
@@ -128,37 +156,37 @@ export default function PreviewPanel({ destination: d, onClose }: { destination:
           </ul>
         )}
 
-        <form onSubmit={saveVisit} className="mt-3 flex flex-wrap items-end gap-2">
-          <label className="text-sm">
+        <form onSubmit={saveVisit} className="mt-4 flex flex-wrap items-end gap-2">
+          <label className="min-w-0 flex-1 text-sm">
             <span className="block text-xs text-muted">Date (optional)</span>
-            <input type="date" max={today} value={date} onChange={(e) => setDate(e.target.value)} className={`${field} mt-1`} />
+            <input type="date" max={today} value={date} onChange={(e) => setDate(e.target.value)} className={`${field} mt-1.5 w-full`} />
           </label>
-          <button type="submit" disabled={busy} className={`${btn} bg-visited font-medium text-bg`}>
+          <button type="submit" disabled={busy} className={`${btn} shrink-0 bg-visited font-medium text-bg hover:opacity-90`}>
             {d.status === 'visited' ? 'Add visit' : 'Mark visited'}
           </button>
         </form>
       </section>
 
-      <div className="mt-6 border-t border-elevated pt-4">
+      <div className="mt-6 border-t border-line pt-4">
         {confirmRemove ? (
-          <div role="group" aria-label="Confirm removal">
-            <p className="text-sm">Remove {d.name} from your map? Its visits are kept but hidden.</p>
-            <div className="mt-2 flex gap-2">
-              <button type="button" autoFocus disabled={busy} onClick={() => archive.mutate(undefined, { onSuccess: onClose })} className={`${btn} bg-wishlist font-medium text-bg`}>
+          <div role="group" aria-label="Confirm removal" className="rounded-xl bg-elevated p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <p className="text-sm leading-snug">Remove <span className="font-medium">{d.name}</span> from your map? Its visits are kept but hidden.</p>
+            <div className="mt-3 flex gap-2">
+              <button type="button" autoFocus disabled={busy} onClick={() => archive.mutate(undefined, { onSuccess: onClose })} className={`${btn} bg-wishlist font-medium text-bg hover:opacity-90`}>
                 Remove
               </button>
-              <button type="button" onClick={() => setConfirmRemove(false)} className={`${btn} bg-elevated text-text`}>Cancel</button>
+              <button type="button" onClick={() => setConfirmRemove(false)} className={`${btn} bg-surface text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.06]`}>Cancel</button>
             </div>
           </div>
         ) : (
-          <button type="button" onClick={() => setConfirmRemove(true)} className={`${btn} -ml-3 text-muted hover:text-text`}>
+          <button type="button" onClick={() => setConfirmRemove(true)} className={`${btn} -ml-3.5 text-muted hover:bg-white/[0.04] hover:text-text`}>
             Remove from map
           </button>
         )}
       </div>
 
       {failed && (
-        <p role="alert" className="mt-3 text-sm text-wishlist">
+        <p role="alert" className="mt-3 rounded-lg bg-wishlist/10 px-3 py-2 text-sm text-wishlist">
           Couldn't save: {failed.message}
         </p>
       )}

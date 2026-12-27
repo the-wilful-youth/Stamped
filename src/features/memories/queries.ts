@@ -1,0 +1,180 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { supabase } from '../../lib/supabase'
+
+export interface PhotoLink {
+  id: string
+  destinationId: string | null
+}
+
+export interface Photo {
+  id: string
+  userId: string
+  originalName: string | null
+  originalExt: string
+  width: number | null
+  height: number | null
+  takenAt: string | null
+  lat: number | null
+  lon: number | null
+  caption: string | null
+  favourite: boolean
+  links: PhotoLink[]
+}
+
+export type PhotoFile = 'original' | '400' | '1600'
+
+/** Storage path; the first segment must be the owner's id (bucket policy). */
+export const photoPath = (p: Pick<Photo, 'userId' | 'id' | 'originalExt'>, f: PhotoFile) =>
+  `${p.userId}/${p.id}/${f === 'original' ? `original.${p.originalExt}` : `${f}.webp`}`
+
+const BUCKET = 'photos'
+export const bucket = () => supabase.storage.from(BUCKET)
+
+/** All photos, newest taken first (undated last). Place pages filter this same list, so every view shares one cache. */
+export function usePhotos() {
+  return useQuery({
+    queryKey: ['photos'],
+    queryFn: async (): Promise<Photo[]> => {
+      const { data, error } = await supabase
+        .from('photos')
+        .select('id, user_id, original_name, original_ext, width, height, taken_at, lat, lon, caption, favourite, photo_links(id, destination_id)')
+        .order('taken_at', { ascending: false, nullsFirst: false })
+        .order('created_at', { ascending: false })
+      if (error) throw error
+      return data.map((r) => ({
+        id: r.id,
+        userId: r.user_id,
+        originalName: r.original_name,
+        originalExt: r.original_ext,
+        width: r.width,
+        height: r.height,
+        takenAt: r.taken_at,
+        lat: r.lat,
+        lon: r.lon,
+        caption: r.caption,
+        favourite: r.favourite,
+        links: (r.photo_links as { id: string; destination_id: string | null }[]).map((l) => ({ id: l.id, destinationId: l.destination_id })),
+      }))
+    },
+  })
+}
+
+// Per-path cache, so adding one photo doesn't re-sign (and reload) every thumbnail on screen.
+const signed = new Map<string, { url: string | null; until: number }>()
+supabase.auth.onAuthStateChange((event) => event === 'SIGNED_OUT' && signed.clear())
+
+/** Signed URLs (1 h) for many paths, in batches. A path with no object (e.g. HEIC without previews) maps to null. */
+export function useSignedUrls(paths: string[]) {
+  return useQuery({
+    queryKey: ['signed', paths],
+    enabled: paths.length > 0,
+    staleTime: 50 * 60 * 1000, // refresh before the hour runs out
+    queryFn: async () => {
+      const now = Date.now()
+      const missing = paths.filter((p) => (signed.get(p)?.until ?? 0) <= now)
+      for (let i = 0; i < missing.length; i += 100) {
+        const { data, error } = await bucket().createSignedUrls(missing.slice(i, i + 100), 3600)
+        if (error) throw error
+        for (const d of data) if (d.path) signed.set(d.path, { url: d.error ? null : d.signedUrl, until: now + 50 * 60 * 1000 })
+      }
+      return new Map(paths.map((p) => [p, signed.get(p)?.url ?? null]))
+    },
+  })
+}
+
+function usePhotoWrite<V>(write: (vars: V) => PromiseLike<{ error: unknown } | void>, keys: string[][] = [['photos']]) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (vars: V) => {
+      const res = await write(vars)
+      if (res && res.error) throw res.error
+    },
+    onSuccess: () => Promise.all(keys.map((queryKey) => qc.invalidateQueries({ queryKey }))),
+  })
+}
+
+export const useUpdatePhoto = () =>
+  usePhotoWrite(({ id, ...patch }: { id: string; caption?: string | null; favourite?: boolean }) => supabase.from('photos').update(patch).eq('id', id))
+
+/** source is 'exif_confirmed' only when the user accepted a GPS suggestion. */
+export const useLinkPhoto = () =>
+  usePhotoWrite(({ photoId, destinationId, source }: { photoId: string; destinationId: string; source: 'manual' | 'exif_confirmed' }) =>
+    supabase.from('photo_links').insert({ photo_id: photoId, destination_id: destinationId, source }),
+  )
+
+export const useUnlinkPhoto = () => usePhotoWrite((linkId: string) => supabase.from('photo_links').delete().eq('id', linkId))
+
+/** Files first, then the row: if storage fails the row stays, so nothing is orphaned and the user can retry. */
+export const useDeletePhoto = () =>
+  usePhotoWrite(
+    async (p: Photo) => {
+      const { error } = await bucket().remove((['original', '400', '1600'] as const).map((f) => photoPath(p, f)))
+      if (error) throw error
+      return supabase.from('photos').delete().eq('id', p.id)
+    },
+    [['photos'], ['memories']],
+  )
+
+export interface Memory {
+  id: string
+  title: string | null
+  body: string | null
+  date: string | null // YYYY-MM-DD
+  destinationId: string | null
+  createdAt: string
+  photoIds: string[]
+}
+
+/** Newest first: by memory date, or by when it was written if it has none. */
+export function useMemories() {
+  return useQuery({
+    queryKey: ['memories'],
+    queryFn: async (): Promise<Memory[]> => {
+      const { data, error } = await supabase.from('memories').select('id, title, body, memory_date, destination_id, created_at, memory_photos(photo_id)')
+      if (error) throw error
+      const list = data.map((r) => ({
+        id: r.id,
+        title: r.title,
+        body: r.body,
+        date: r.memory_date,
+        destinationId: r.destination_id,
+        createdAt: r.created_at,
+        photoIds: (r.memory_photos as { photo_id: string }[]).map((m) => m.photo_id),
+      }))
+      const key = (m: Memory) => m.date ?? m.createdAt.slice(0, 10)
+      return list.sort((a, b) => key(b).localeCompare(key(a)) || b.createdAt.localeCompare(a.createdAt))
+    },
+  })
+}
+
+export interface MemoryInput {
+  id?: string
+  title: string
+  body: string
+  date: string
+  destinationId: string
+  photoIds: string[]
+  previousPhotoIds: string[]
+}
+
+export const useSaveMemory = () =>
+  usePhotoWrite(
+    async (m: MemoryInput) => {
+      const row = { title: m.title.trim() || null, body: m.body.trim() || null, memory_date: m.date || null, destination_id: m.destinationId || null }
+      const { data, error } = m.id
+        ? await supabase.from('memories').update(row).eq('id', m.id).select('id').single()
+        : await supabase.from('memories').insert(row).select('id').single()
+      if (error) throw error
+      // Only touch what changed, so a failure midway never drops photos the user kept.
+      const added = m.photoIds.filter((id) => !m.previousPhotoIds.includes(id))
+      const removed = m.previousPhotoIds.filter((id) => !m.photoIds.includes(id))
+      if (removed.length) {
+        const res = await supabase.from('memory_photos').delete().eq('memory_id', data.id).in('photo_id', removed)
+        if (res.error) throw res.error
+      }
+      if (added.length) return supabase.from('memory_photos').insert(added.map((photo_id) => ({ memory_id: data.id, photo_id })))
+    },
+    [['memories']],
+  )
+
+export const useDeleteMemory = () => usePhotoWrite((id: string) => supabase.from('memories').delete().eq('id', id), [['memories']])

@@ -10,7 +10,7 @@ function SetupNeeded() {
   return (
     <main className="grid h-full place-items-center p-6">
       <div className="max-w-md">
-        <h1 className="text-2xl font-semibold">Supabase isn't configured</h1>
+        <h1 className="font-display text-3xl">Supabase isn't configured</h1>
         <p className="mt-3 text-muted">
           Copy <code className="text-text">.env.example</code> to <code className="text-text">.env.local</code>, fill in your project URL and anon key
           (Supabase → Project Settings → API), then restart <code className="text-text">npm run dev</code>.

@@ -19,17 +19,17 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
   const save = (status: 'visited' | 'wishlist') =>
     add.mutate({ place, status, date: status === 'visited' && date ? date : null }, { onSuccess: onSaved })
 
-  const btn = 'rounded px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60'
+  const btn = 'rounded-lg px-3.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60'
   return (
     <aside
       ref={ref}
       tabIndex={-1}
       aria-labelledby="add-title"
-      className="absolute inset-x-0 bottom-0 z-20 rounded-t-xl bg-surface p-5 shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-visited md:inset-x-auto md:inset-y-0 md:right-0 md:w-80 md:rounded-none"
+      className="panel-in absolute inset-x-0 bottom-0 z-20 max-h-[75%] overflow-auto rounded-t-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line),0_-12px_40px_-12px_#000] outline-none focus-visible:ring-2 focus-visible:ring-visited md:inset-x-auto md:bottom-auto md:right-5 md:top-5 md:max-h-[calc(100%-2.5rem)] md:w-[22rem] md:rounded-2xl md:shadow-[inset_0_0_0_1px_var(--color-line),0_24px_60px_-16px_#000]"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id="add-title" className="text-lg font-semibold">{place.name}</h2>
-        <button type="button" onClick={onClose} aria-label="Cancel adding" className="-m-1 rounded px-2 py-1 text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+        <h2 id="add-title" className="font-display text-2xl leading-tight">{place.name}</h2>
+        <button type="button" onClick={onClose} aria-label="Cancel adding" className="-m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted outline-none hover:bg-white/[0.06] hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
           ✕
         </button>
       </div>
@@ -42,15 +42,15 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
           max={today}
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="mt-1 block w-full rounded bg-elevated px-3 py-2 text-text outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited"
+          className="mt-1.5 block w-full rounded-lg bg-elevated px-3 py-2 text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited"
         />
       </label>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <button type="button" disabled={add.isPending} onClick={() => save('visited')} className={`${btn} bg-visited font-medium text-bg`}>
+        <button type="button" disabled={add.isPending} onClick={() => save('visited')} className={`${btn} bg-visited font-medium text-bg hover:opacity-90 motion-safe:transition-colors`}>
           I've been here
         </button>
-        <button type="button" disabled={add.isPending} onClick={() => save('wishlist')} className={`${btn} bg-elevated text-text`}>
+        <button type="button" disabled={add.isPending} onClick={() => save('wishlist')} className={`${btn} bg-elevated text-text shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-white/[0.08] motion-safe:transition-colors`}>
           Want to go
         </button>
       </div>

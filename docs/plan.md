@@ -15,7 +15,7 @@
 | Clustering | MapLibre's built-in GeoJSON clustering; clicking a cluster zooms until it splits. | Comes with MapLibre, no extra dependency. |
 | Thumbnails | Generated **in the browser** (Canvas resize to 400px and 1600px WebP) before upload. | Supabase image transformations are a paid feature. |
 | Sharing, offline, user-created collections | Out of v1. The PWA caches the app shell only. | Scope control (blueprint §22.8). |
-| Shakti Peetha list | **You decide this.** Pick one source-attributed enumeration (for example, the 51 in a named text). It ships labelled with its source. | Per blueprint §10.4, I won't pick a tradition for you. |
+| Shakti Peetha list | **Changed 2026-12-27:** the Sacred tab became **Hot Lists**: curated lists users follow like tags (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, and more). Each list and site carries its source. | Your request; the 18-site Shakti list (Ashtadasha Shakti Peetha Stotram) can be swapped for another enumeration later. |
 
 ## Gaps in the blueprint's data model, and the fixes
 1. **System collections compared with per-user destinations.** `destinations.user_id` is per-user, but Jyotirlinga places are shared by everyone. Fix: add a read-only **`places`** catalogue (system sites with verified coordinates, `alternate_names`, `source_reference` and `verification_status`). `collection_places` points to `places`. A user's `destinations.place_id` (nullable) links to a place the first time they record or save it. Progress is the number of collection places the user has visited through a destination linked to that place. No place is duplicated and no personal notes are shared.
@@ -73,10 +73,10 @@ Each milestone ends with something usable. Don't start the next one until the cu
 - Gallery (thumbnails, lazy loading), lightbox (1600px image, original on demand), captions, favourites, an "Unassigned" view, memories with or without photos, and SHA-256 duplicate warnings.
 - *Done when:* a photo without EXIF data uploads fine, and a signed URL fails after logout and for user B.
 
-**M4: Sacred India**
+**M4: Hot Lists (was Sacred India)**
 - Seed `places` and `collections` with the 12 Jyotirlingas: coordinates checked against at least one primary or official source per site, with `source_reference` filled in.
 - Mark the contested sites as such, with alternatives recorded: Vaidyanath (Deoghar or Parli), Nageshwar (Dwarka or Aundha) and Bhimashankar (Maharashtra or Assam). **Don't publish coordinates I made up or copied without checking.**
-- Add your chosen Shakti Peetha enumeration the same way.
+- The other Hot Lists (Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, …) the same way; shared sites are one `places` row. Users follow lists (`collection_follows`).
 - Collection page with a map of its sites, visited and remaining lists, and progress computed by `domain/progress.ts` from visits.
 - *Done when:* the progress unit tests pass, including one site that belongs to two collections.
 
@@ -103,5 +103,5 @@ Each milestone ends with something usable. Don't start the next one until the cu
 - `npx playwright test`: the 10 end-to-end scenarios from blueprint §21.3, starting with: create destination → mark visited → second visit → add photo → wishlist another destination → trip → Jyotirlinga visit → progress updates → planned place excluded from statistics → export contents checked.
 - Manual: `npm run dev`, check the map against real coordinates, use the reduced-motion toggle, and test the installed PWA on a phone.
 
-## Needed from you before M4
-- Which Shakti Peetha enumeration to use, and its source text.
+## Needed from you
+- Run `supabase db push` for migrations 0002–0007 against the hosted project.

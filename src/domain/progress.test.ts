@@ -1,0 +1,49 @@
+import { expect, test } from 'vitest'
+import { distanceKm, listProgress, nearbyUnlinked, type LinkedDestination, type ListPlace } from './progress'
+
+const kedarnath: ListPlace = { id: 'kedarnath', name: 'Kedarnath', lat: 30.7352, lon: 79.0669 }
+const badrinath: ListPlace = { id: 'badrinath', name: 'Badrinath', lat: 30.7447, lon: 79.4912 }
+const gangotri: ListPlace = { id: 'gangotri', name: 'Gangotri', lat: 30.9944, lon: 78.9411 }
+const yamunotri: ListPlace = { id: 'yamunotri', name: 'Yamunotri', lat: 31.0, lon: 78.4629 }
+const tungnath: ListPlace = { id: 'tungnath', name: 'Tungnath', lat: 30.4883, lon: 79.2167 }
+
+const chotaCharDham = [yamunotri, gangotri, kedarnath, badrinath]
+const panchKedar = [kedarnath, tungnath]
+
+const dest = (id: string, placeId: string | null, status: LinkedDestination['status'], lat = 0, lon = 0): LinkedDestination => ({ id, name: id, lat, lon, placeId, status })
+const ids = (xs: ListPlace[]) => xs.map((x) => x.id)
+
+test('a site in two collections counts toward both', () => {
+  const mine = [dest('d1', 'kedarnath', 'visited')]
+  expect(ids(listProgress(chotaCharDham, mine).visited)).toEqual(['kedarnath'])
+  expect(ids(listProgress(panchKedar, mine).visited)).toEqual(['kedarnath'])
+  expect(listProgress(panchKedar, mine).remaining.map((p) => p.id)).toEqual(['tungnath'])
+})
+
+test('planned and wishlist never count as visited', () => {
+  const p = listProgress(chotaCharDham, [dest('d1', 'kedarnath', 'planned'), dest('d2', 'badrinath', 'wishlist'), dest('d3', 'gangotri', 'visited')])
+  expect(ids(p.visited)).toEqual(['gangotri'])
+  expect(ids(p.planned)).toEqual(['kedarnath'])
+  expect(ids(p.wishlist)).toEqual(['badrinath'])
+  expect(ids(p.remaining)).toEqual(['yamunotri', 'kedarnath', 'badrinath'])
+  expect(p.total).toBe(4)
+})
+
+test('unlinked destinations and places outside the list are ignored', () => {
+  const p = listProgress(panchKedar, [dest('d1', null, 'visited', 30.7352, 79.0669), dest('d2', 'badrinath', 'visited')])
+  expect(p.visited).toEqual([])
+  expect(p.remaining).toHaveLength(2)
+})
+
+test('distance is roughly right', () => {
+  expect(distanceKm(kedarnath, badrinath)).toBeGreaterThan(40)
+  expect(distanceKm(kedarnath, badrinath)).toBeLessThan(42)
+})
+
+test('nearby suggestion: only unlinked, within 2 km, nearest wins', () => {
+  const far = dest('far', null, 'visited', 30.76, 79.0669) // ~2.8 km north
+  const near = dest('near', null, 'visited', 30.7360, 79.0669) // ~90 m
+  const linked = dest('linked', 'badrinath', 'visited', 30.7352, 79.0669)
+  expect(nearbyUnlinked(kedarnath, [far, linked])).toBeNull()
+  expect(nearbyUnlinked(kedarnath, [far, near, linked])?.id).toBe('near')
+})

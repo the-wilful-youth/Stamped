@@ -1,35 +1,128 @@
 import { NavLink, Outlet } from 'react-router'
+import { Logo } from './Logo'
 
-const links = [
-  { to: '/', label: 'My Constellation', short: 'Map' },
-  { to: '/to-visit', label: 'To Visit', short: 'To Visit' },
-  { to: '/journeys', label: 'Journeys', short: 'Journeys' },
-  { to: '/memories', label: 'Memories', short: 'Memories' },
-  { to: '/sacred', label: 'Sacred India', short: 'Sacred' },
-  { to: '/stats', label: 'Statistics', short: 'Stats' },
-  { to: '/settings', label: 'Settings', short: 'Settings' },
+interface NavItem {
+  to: string
+  label: string
+  short: string
+  icon: React.ReactNode
+}
+
+const iconProps = {
+  'aria-hidden': true,
+  viewBox: '0 0 20 20',
+  className: 'size-4 shrink-0 fill-none stroke-current stroke-[1.5]',
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+}
+
+const links: NavItem[] = [
+  {
+    to: '/',
+    label: 'My Constellation',
+    short: 'Map',
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="10" cy="10" r="7" />
+        <circle cx="7.5" cy="8" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+        <path d="M8.3 8.6l3.4 2.3" opacity="0.55" />
+      </svg>
+    ),
+  },
+  {
+    to: '/to-visit',
+    label: 'To Visit',
+    short: 'To Visit',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M5 3.5h10a1 1 0 0 1 1 1v12l-6-3.5-6 3.5v-12a1 1 0 0 1 1-1Z" />
+      </svg>
+    ),
+  },
+  {
+    to: '/journeys',
+    label: 'Journeys',
+    short: 'Journeys',
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="5.5" cy="14.5" r="2" />
+        <circle cx="14.5" cy="5.5" r="2" />
+        <path d="M7.5 14.5h3a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5h3" />
+      </svg>
+    ),
+  },
+  {
+    to: '/memories',
+    label: 'Memories',
+    short: 'Memories',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="4" width="14" height="12" rx="2" />
+        <circle cx="7.5" cy="8.5" r="1.25" />
+        <path d="m4 14 3.5-3.5 3 3 2.5-2.5L16 14" />
+      </svg>
+    ),
+  },
+  {
+    to: '/hot-lists',
+    label: 'Hot Lists',
+    short: 'Lists',
+    icon: (
+      <svg {...iconProps}>
+        <path d="m10 3 6 7-6 7-6-7 6-7Z" />
+        <circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    to: '/stats',
+    label: 'Statistics',
+    short: 'Stats',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M4 16h12" />
+        <path d="M6.5 13.5v-4M10 13.5v-7M13.5 13.5v-2" />
+      </svg>
+    ),
+  },
+  {
+    to: '/settings',
+    label: 'Settings',
+    short: 'Settings',
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="10" cy="10" r="2.5" />
+        <path d="M10 3v1.8M10 15.2V17M3 10h1.8M15.2 10H17M5 5l1.3 1.3M13.7 13.7 15 15M15 5l-1.3 1.3M6.3 13.7 5 15" />
+      </svg>
+    ),
+  },
 ]
 
-// Active state = bold + bright text + an indicator bar, so it doesn't rely on colour alone.
+// Active state = medium + bright text + an indicator bar, so it doesn't rely on colour alone.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   [
-    'relative block rounded px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited',
+    'relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited',
+    'max-md:flex-col max-md:justify-center max-md:gap-1 max-md:px-2 max-md:py-2',
     'motion-safe:transition-colors',
     isActive
-      ? 'font-semibold text-text before:absolute before:bg-visited before:rounded-full max-md:before:inset-x-3 max-md:before:top-0 max-md:before:h-0.5 md:before:inset-y-2 md:before:left-0 md:before:w-0.5'
-      : 'text-muted hover:text-text',
+      ? 'font-medium text-text md:bg-white/[0.06] before:absolute before:bg-visited before:rounded-full max-md:before:inset-x-3 max-md:before:top-0 max-md:before:h-0.5 md:before:inset-y-2 md:before:left-0 md:before:w-0.5'
+      : 'text-muted hover:bg-white/[0.03] hover:text-text',
   ].join(' ')
 
 export default function Shell() {
   return (
     <div className="flex h-full flex-col-reverse md:flex-row">
-      <nav aria-label="Main" className="shrink-0 bg-surface md:w-52 md:py-6">
-        <p className="hidden px-6 pb-6 text-lg font-semibold tracking-wide md:block">Stamped</p>
-        <ul className="flex overflow-x-auto md:flex-col md:gap-1 md:px-3">
+      <nav aria-label="Main" className="shrink-0 border-line bg-surface max-md:border-t md:w-56 md:border-r md:py-6">
+        <div className="hidden px-5 pb-8 md:block">
+          <Logo />
+        </div>
+        <ul className="flex overflow-x-auto md:flex-col md:gap-0.5 md:px-3">
           {links.map((l) => (
             <li key={l.to} className="max-md:flex-1">
               <NavLink to={l.to} end={l.to === '/'} className={linkClass}>
-                <span className="md:hidden whitespace-nowrap text-center block text-xs">{l.short}</span>
+                {l.icon}
+                <span className="md:hidden whitespace-nowrap text-center block text-[11px]">{l.short}</span>
                 <span className="hidden md:inline">{l.label}</span>
               </NavLink>
             </li>

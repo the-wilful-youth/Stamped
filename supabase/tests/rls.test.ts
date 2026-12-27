@@ -1,35 +1,9 @@
-// Runs the real migrations on PGlite (Postgres in WASM) with a stub of Supabase's auth schema,
-// then checks that one user can never see or touch another user's rows.
-import { readdirSync, readFileSync } from 'node:fs'
-import { PGlite } from '@electric-sql/pglite'
+// Checks that one user can never see or touch another user's rows.
 import { beforeAll, describe, expect, it } from 'vitest'
+import { A, B, makeDb } from './harness'
 
-const A = '00000000-0000-0000-0000-00000000000a'
-const B = '00000000-0000-0000-0000-00000000000b'
-const db = new PGlite()
-
-// Minimal stand-in for what Supabase provides: roles, auth.users, auth.uid() from the JWT claims.
-const SUPABASE_STUB = `
-  create role anon nologin; create role authenticated nologin;
-  create schema auth;
-  create table auth.users (id uuid primary key);
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid $$;
-  grant usage on schema auth, public to anon, authenticated;
-  grant execute on function auth.uid() to anon, authenticated;
-  insert into auth.users values ('${A}'), ('${B}');
-`
-
-/** Runs sql as a signed-in user (or anon), the way PostgREST does: role + JWT claims, in a transaction. */
-async function as<T = Record<string, unknown>>(user: string | null, sql: string, params: unknown[] = []) {
-  return db.transaction(async (tx) => {
-    await tx.query(`select set_config('role', $1, true), set_config('request.jwt.claims', $2, true)`, [
-      user ? 'authenticated' : 'anon',
-      JSON.stringify(user ? { sub: user } : {}),
-    ])
-    return (await tx.query<T>(sql, params)).rows
-  })
-}
+let as: Awaited<ReturnType<typeof makeDb>>['as']
+let db: Awaited<ReturnType<typeof makeDb>>['db']
 
 const addPlace = (user: string, name: string, status: string, osm: string | null = null) =>
   as<{ id: string }>(user, `select public.add_place($1, 'Uttarakhand', 'in', 30.357, 78.016, $2, $3, '2026-10-02') as id`, [name, osm, status])
@@ -37,8 +11,7 @@ const addPlace = (user: string, name: string, status: string, osm: string | null
 let aDest: string
 
 beforeAll(async () => {
-  await db.exec(SUPABASE_STUB)
-  for (const f of readdirSync('supabase/migrations').sort()) await db.exec(readFileSync(`supabase/migrations/${f}`, 'utf8'))
+  ;({ as, db } = await makeDb())
   aDest = (await addPlace(A, 'Tapkeshwar Temple', 'visited', 'N123'))[0].id
 })
 
@@ -122,5 +95,42 @@ describe('editing your own places', () => {
 
   it('a rename still has to pass validation', async () => {
     await expect(as(A, `update destinations set name = '   ' where id = $1`, [aDest])).rejects.toThrow(/check constraint/)
+  })
+})
+
+describe('foundation tables (trips, photos, memories, hot lists)', () => {
+  it("B sees none of A's trips, photos, memories or follows", async () => {
+    const [t] = await as<{ id: string }>(A, `insert into trips (name) values ('Char Dham 2027') returning id`)
+    await as(A, `insert into trip_destinations (trip_id, destination_id) values ($1, $2)`, [t.id, aDest])
+    await as(A, `insert into photos (original_name) values ('a.jpg')`)
+    await as(A, `insert into memories (title) values ('Dawn at the ghat')`)
+    await as(A, `insert into profiles default values`)
+    for (const tb of ['trips', 'trip_destinations', 'photos', 'photo_links', 'memories', 'memory_photos', 'collection_follows', 'profiles']) {
+      expect(await as(B, `select * from ${tb}`)).toEqual([])
+    }
+  })
+
+  it("B can't attach A's trip to B's visit, or link A's photo", async () => {
+    const [t] = await as<{ id: string }>(A, `select id from trips limit 1`)
+    const [p] = await as<{ id: string }>(A, `select id from photos limit 1`)
+    const [bd] = await addPlace(B, 'Rishikesh', 'visited', 'N900')
+    await expect(as(B, `update visits set trip_id = $1 where destination_id = $2`, [t.id, bd.id])).rejects.toThrow(/foreign key/)
+    await expect(as(B, `insert into photo_links (photo_id, destination_id) values ($1, $2)`, [p.id, bd.id])).rejects.toThrow()
+  })
+
+  it('a planned trip stop shows as planned, never visited; a visit wins', async () => {
+    const [d] = await addPlace(A, 'Kedarnath', 'wishlist', 'N901')
+    const [t] = await as<{ id: string }>(A, `insert into trips (name, status) values ('Kedar trek', 'planned') returning id`)
+    await as(A, `insert into trip_destinations (trip_id, destination_id, planned_date) values ($1, $2, '2027-05-10')`, [t.id, d.id])
+    expect(await as(A, 'select status from destination_status where id = $1', [d.id])).toEqual([{ status: 'planned' }])
+    await as(A, `update trips set status = 'completed' where id = $1`, [t.id])
+    expect(await as(A, 'select status from destination_status where id = $1', [d.id])).toEqual([{ status: 'wishlist' }])
+  })
+
+  it('catalogue is readable by signed-in users and writable by no one', async () => {
+    await db.exec(`insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('test-site', 'Test', 'IN', 25, 80, 'verified', 'test')`)
+    expect((await as(B, `select slug from places where slug = 'test-site'`)).length).toBe(1)
+    await expect(as(A, `insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('x', 'x', 'IN', 0, 0, 'verified', 'x')`)).rejects.toThrow(/permission denied/)
+    await expect(as(null, 'select * from places')).rejects.toThrow(/permission denied/)
   })
 })

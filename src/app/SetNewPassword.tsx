@@ -31,11 +31,11 @@ export default function SetNewPassword({ onDone }: { onDone: () => void }) {
     }
   }
 
-  const field = 'mt-1 block w-full rounded-md bg-surface px-3 py-2.5 text-text outline-none focus-visible:ring-2 focus-visible:ring-visited'
+  const field = 'mt-1.5 block w-full rounded-lg bg-surface px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] text-text outline-none focus-visible:ring-2 focus-visible:ring-visited'
   return (
     <main className="grid h-full place-items-center p-6">
       <form onSubmit={submit} className="w-full max-w-sm" aria-labelledby="new-pw-title">
-        <h1 id="new-pw-title" className="text-2xl font-semibold">Choose a new password</h1>
+        <h1 id="new-pw-title" className="font-display text-3xl">Choose a new password</h1>
         <p className="mt-2 text-sm text-muted">You opened a password reset link. Set a new password to finish.</p>
         <label className="mt-6 block text-sm">
           <span className="text-muted">New password (at least 8 characters)</span>
@@ -48,7 +48,7 @@ export default function SetNewPassword({ onDone }: { onDone: () => void }) {
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 w-full rounded-md bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
+          className="mt-6 w-full rounded-lg bg-text px-4 py-3 font-medium text-bg outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-visited focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
         >
           {busy ? 'Saving…' : 'Save password'}
         </button>

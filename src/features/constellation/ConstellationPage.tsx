@@ -12,12 +12,14 @@ import AddPlacePanel from './AddPlacePanel'
 import PlaceSearch from './PlaceSearch'
 import { useDestinations } from './queries'
 import type { PlaceSuggestion } from '../../lib/geocode'
+import { useMapViewPref } from '../settings/queries'
 
 export default function ConstellationPage() {
   const { data: all = [], isPending, isError } = useDestinations()
-  // Follow the data (World if anything is abroad) until the user picks a view; places load after first render.
+  // Session pick, then the saved preference, then follow the data (World if anything is abroad); places load after first render.
   const [pickedView, setPickedView] = useState<MapView | null>(null)
-  const view = pickedView ?? defaultView(all)
+  const pref = useMapViewPref().data
+  const view = pickedView ?? (pref === 'india' || pref === 'world' ? pref : defaultView(all))
   const [filters, setFilters] = useState<MapFilters>({ statuses: new Set(), sacredOnly: false })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [showList, setShowList] = useState(false)
@@ -53,7 +55,7 @@ export default function ConstellationPage() {
       <div className={`pointer-events-none z-10 flex flex-col gap-2 ${showList ? 'order-first p-3 md:p-5' : 'absolute left-3 top-3 max-w-[calc(100%-1.5rem)] md:left-5 md:top-5'}`}>
         <div className="pointer-events-auto flex flex-wrap gap-2">
           {!showList && <ViewToggle value={view} onChange={setPickedView} />}
-          <div className="flex rounded-md bg-surface/90 p-1">
+          <div className="chrome flex rounded-lg p-1">
             <button type="button" aria-pressed={showList} onClick={() => setShowList(!showList)} className={segmentClass(showList)}>
               List
             </button>
@@ -65,9 +67,9 @@ export default function ConstellationPage() {
         <div className="pointer-events-auto">
           <FilterChips filters={filters} onChange={setFilters} />
         </div>
-        {isError && <p role="alert" className="pointer-events-auto rounded bg-surface/90 px-2 py-1 text-sm text-wishlist">Couldn't load your places. Try reloading.</p>}
+        {isError && <p role="alert" className="chrome pointer-events-auto rounded-lg px-3 py-2 text-sm text-wishlist">Couldn't load your places. Try reloading.</p>}
         {!isPending && !isError && all.length === 0 && !pending && (
-          <p className="rounded bg-surface/90 px-2 py-1 text-sm text-muted">Search for a place you've been to start your map.</p>
+          <p className="chrome w-80 max-w-full rounded-lg px-3 py-2 text-sm text-muted">Search for a place you've been to start your map.</p>
         )}
         <p className="sr-only" aria-live="polite">{visible.length} of {all.length} destinations shown</p>
       </div>
