@@ -48,3 +48,65 @@ describe('parseReverse', () => {
     expect(parseReverse(at({ name: 'Somewhere' }), 10, 70)).toBeNull()
   })
 })
+
+describe('India search upgrades', () => {
+  it('detects when the map center is near India', async () => {
+    const { isNearIndia } = await import('./geocode')
+    expect(isNearIndia([78.96, 20.59])).toBe(true)
+    expect(isNearIndia([-0.12, 51.5])).toBe(false)
+    expect(isNearIndia(undefined)).toBe(false)
+  })
+
+  it('validates proxy results with Zod and drops malformed items', async () => {
+    const { parseProxyResults } = await import('./geocode')
+    const out = parseProxyResults({
+      results: [
+        { name: 'Taj Mahal', region: 'Uttar Pradesh', context: 'Agra, India', countryCode: 'IN', lat: 27.1751, lon: 78.0421, osmRef: null },
+        { name: 'Bad coords', region: null, context: '', countryCode: 'IN', lat: 999, lon: 0, osmRef: null },
+        { name: 'Bad country', region: null, context: '', countryCode: 'ind', lat: 20, lon: 78, osmRef: null },
+      ],
+    })
+    expect(out).toHaveLength(1)
+    expect(out[0].name).toBe('Taj Mahal')
+    expect(parseProxyResults({ nope: true })).toEqual([])
+  })
+
+  it('matches curated Hot Lists catalogue places including alternate names', async () => {
+    const { searchCatalogPlaces } = await import('./geocode')
+    const hits = searchCatalogPlaces('kashi', [
+      {
+        id: 'p1',
+        name: 'Kashi Vishwanath Temple',
+        alternateNames: ['Vishweshwara'],
+        region: 'Uttar Pradesh',
+        countryCode: 'IN',
+        lat: 25.3108,
+        lon: 83.0106,
+        listName: '12 Jyotirlingas',
+        listSlug: '12-jyotirlingas',
+        sacred: true,
+      },
+      {
+        id: 'p2',
+        name: 'Varanasi',
+        alternateNames: ['Kashi', 'Banaras'],
+        region: 'Uttar Pradesh',
+        countryCode: 'IN',
+        lat: 25.3189,
+        lon: 83.0128,
+        listName: 'Sapta Puri',
+        listSlug: 'sapta-puri',
+        sacred: true,
+      },
+    ])
+    expect(hits.map((h) => h.name)).toEqual(['Kashi Vishwanath Temple', 'Varanasi'])
+  })
+
+  it('merges catalogue and geocoder results without duplicates', async () => {
+    const { mergeSuggestions } = await import('./geocode')
+    const a = { name: 'Kedarnath Temple', region: 'Uttarakhand', context: '12 Jyotirlingas', countryCode: 'IN', lat: 30.7352, lon: 79.0669, osmRef: null, catalogSlug: '12-jyotirlingas' }
+    const dup = { name: 'Kedarnath Temple', region: 'Uttarakhand', context: 'Rudraprayag, Uttarakhand, India', countryCode: 'IN', lat: 30.7354, lon: 79.0670, osmRef: 'W226843462' }
+    const other = { name: 'Gaurikund', region: 'Uttarakhand', context: 'Rudraprayag, Uttarakhand, India', countryCode: 'IN', lat: 30.6525, lon: 79.0258, osmRef: 'N99' }
+    expect(mergeSuggestions([a], [dup, other]).map((x) => x.name)).toEqual(['Kedarnath Temple', 'Gaurikund'])
+  })
+})
