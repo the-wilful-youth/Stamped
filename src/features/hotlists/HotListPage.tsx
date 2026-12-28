@@ -139,7 +139,7 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
             </button>
           </h3>
           <p className="mt-0.5 text-sm text-muted">
-            {[p.region, p.countryCode].filter(Boolean).join(', ')}
+            {[...new Set([p.city, p.region, p.countryCode].filter(Boolean))].join(', ')}
             {status && (
               <>
                 {' · '}
@@ -183,7 +183,7 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
           >
             {site.options.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.name}, {o.region}{o === site.slot ? ' (as listed)' : ''}
+                {[...new Set([o.name, o.city, o.region].filter(Boolean))].join(', ')}{o === site.slot ? ' (as listed)' : ''}
               </option>
             ))}
           </select>

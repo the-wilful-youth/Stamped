@@ -10,6 +10,7 @@ export interface CatalogPlace {
   slug: string
   name: string
   alternateNames: string[]
+  city: string | null // town or village from OpenStreetMap; null before migration 36 or where none was found
   region: string | null
   countryCode: string
   lat: number
@@ -44,6 +45,7 @@ const toPlace = (p: Record<string, unknown>): CatalogPlace => ({
   slug: p.slug as string,
   name: p.name as string,
   alternateNames: p.alternate_names as string[],
+  city: (p.city as string | null | undefined) ?? null,
   region: p.region as string | null,
   countryCode: p.country_code as string,
   lat: p.lat as number,

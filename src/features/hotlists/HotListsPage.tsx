@@ -76,6 +76,9 @@ export default function HotListsPage() {
           <section aria-labelledby="followed-lists">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 id="followed-lists" className="font-display text-2xl">Followed Hot Lists</h2>
+              <Link to="/seal-book" className="ml-auto rounded text-sm text-muted underline underline-offset-4 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-visited">
+                Seal Book
+              </Link>
               <button
                 type="button"
                 onClick={() => setParams({ tab: 'hot-lists' })}

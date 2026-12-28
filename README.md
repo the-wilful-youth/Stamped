@@ -154,6 +154,7 @@ docs/
 
 - Street-level tiles: [OpenFreeMap](https://openfreemap.org/) © OpenMapTiles, data © OpenStreetMap contributors.
 - Place search: [Photon](https://photon.komoot.io/) (OpenStreetMap).
+- Hot List site towns (`places.city`, migration 0036): reverse-geocoded once with [Nominatim](https://nominatim.org/), data © OpenStreetMap contributors (ODbL).
 - Country borders: tile borders are hidden and replaced with [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 0 Countries, **India point-of-view** edition (`ne_10m_admin_0_countries_ind`, v5.1.1, public domain), simplified with `mapshaper`:
 
 ```sh
@@ -161,6 +162,12 @@ mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 === "IND"' -dissolve
   -o format=topojson quantization=1e5 public/geo/india.topo.json
 mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 !== "ATA"' -simplify 2% keep-shapes -filter-fields ADM0_A3 \
   -o format=topojson quantization=1e5 public/geo/world.topo.json
+```
+- State/UT boundaries (Statistics → States and union territories): [DataMeet India community](http://datameet.org/) [`States/Admin2`](https://github.com/datameet/maps/tree/master/States) at commit `b3fbbde`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 28 states + 8 UTs as of Jan 2020 (Ladakh separate, DNH & DD merged), J&K/Ladakh per the Survey of India map; simplified with `mapshaper`:
+
+```sh
+mapshaper Admin2.shp -filter-fields ST_NM -rename-fields name=ST_NM -rename-layers states -simplify 0.8% keep-shapes \
+  -o format=topojson quantization=1e5 public/geo/india-states.topo.json
 ```
 
 - iPhone HEIC conversion: [`heic-to`](https://github.com/hoppergee/heic-to) (LGPL-3.0, bundling libheif). It's loaded only when a HEIC photo is uploaded, as a separate file; keep its licence notice when distributing the app.

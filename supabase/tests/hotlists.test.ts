@@ -13,6 +13,11 @@ beforeAll(async () => {
 })
 
 describe('seed', () => {
+  it('gives every catalogue site a town or district', async () => {
+    const rows = await as<{ n: number }>(A, `select count(*)::int as n from places where city is null`)
+    expect(rows[0].n).toBe(0)
+  })
+
   it('loads every list with the expected number of sites', async () => {
     const rows = await as<{ slug: string; n: number }>(A, `select c.slug, count(cp.place_id)::int as n from collections c left join collection_places cp on cp.collection_id = c.id group by c.slug order by c.slug`)
     expect(Object.fromEntries(rows.map((r) => [r.slug, r.n]))).toEqual({
@@ -26,8 +31,29 @@ describe('seed', () => {
       'panch-bhuta-sthalams': 5,
       'navagraha-temples': 9,
       'unesco-india': 45,
-      '51-shakti-peethas': 47,
+      '51-shakti-peethas': 48,
       '108-shakti-peethas': 29,
+      '108-divya-desams': 103,
+      'arupadai-veedu': 6,
+      'buddhist-circuit': 8,
+      'tiger-reserves-india': 58,
+      'maratha-military-landscapes': 12,
+      'pancharama-kshetras': 5,
+      'panch-badri': 5,
+      'panch-kailash': 5,
+      'pancha-sabhai': 5,
+      'kumbh-mela-cities': 4,
+      'navadevi-north-india': 9,
+      '64-yogini-temples': 6,
+      'jain-tirthas': 9,
+      'panj-takht': 5,
+      'famous-dargahs-india': 8,
+      'churches-basilicas-india': 8,
+      'sun-temples-india': 6,
+      'stepwells-india': 8,
+      'forts-of-rajasthan': 9,
+      'high-passes-india': 10,
+      'flagship-national-parks-india': 12,
     })
   })
 

@@ -4,6 +4,8 @@ import { computeStats, type FollowedList, type Stats } from '../../domain/stats'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
+import { visitedIndianStates, type IndiaState } from '../../domain/indiaStates'
+import { highestVisited, type Highest } from '../../domain/travelStats'
 
 async function count(table: string) {
   const { count, error } = await supabase.from(table).select('*', { count: 'exact', head: true })
@@ -11,7 +13,7 @@ async function count(table: string) {
   return count ?? 0
 }
 
-export type StatsData = Stats & { photos: number; memories: number }
+export type StatsData = Stats & { photos: number; memories: number; highest: Highest | null; states: IndiaState[] }
 
 // Computed in the browser from the user's rows (pure, unit-tested in domain/stats.ts) rather than SQL views:
 // the rows are small, RLS already scopes them, and no extra migration or view grants are needed.
@@ -40,7 +42,15 @@ export function useStats() {
         visits.map((r) => ({ destinationId: r.destination_id as string, startDate: r.start_date as string | null, precision: r.date_precision as DatePrecision })),
         lists.sort((a, b) => a.name.localeCompare(b.name)),
       )
-      return { ...stats, photos, memories }
+      // Catalogue elevations (migration 0026). Before it, the column is missing (42703): no highest place.
+      const elev = await supabase.from('places').select('id, name, elevation_m').not('elevation_m', 'is', null)
+      if (elev.error && elev.error.code !== '42703') throw elev.error
+      const highest = highestVisited(
+        dests.map((r) => ({ status: r.status as string, placeId: r.place_id as string | null })),
+        (elev.data ?? []).map((p) => ({ id: p.id as string, name: p.name as string, elevationM: p.elevation_m as number })),
+      )
+      const states = visitedIndianStates(dests.map((r) => ({ region: r.region as string | null, countryCode: r.country_code as string, status: r.status as string })))
+      return { ...stats, photos, memories, highest, states }
     },
   })
 }

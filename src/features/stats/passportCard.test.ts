@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Stats } from '../../domain/stats'
 import { cardContent } from './passportCard'
 
-const base: Stats = { uniqueVisited: 1, totalVisits: 1240, indianStates: 7, countries: 1, wishlist: 0, planned: 0, byYear: [], undated: 0, lists: [] }
+const base: Stats = { uniqueVisited: 1, totalVisits: 1240, indianStates: 7, countries: 1, wishlist: 0, planned: 0, byYear: [], byMonth: {}, undated: 0, lists: [] }
 
 describe('cardContent', () => {
   it('singular/plural labels and Indian digit grouping', () => {
@@ -23,5 +23,10 @@ describe('cardContent', () => {
       { id: 'e', name: 'Empty', visited: 0, total: 0 },
     ]
     expect(cardContent({ ...base, lists }).lists.map((l) => l.name)).toEqual(['Char Dham', '12 Jyotirlingas', 'Panch Kedar'])
+  })
+
+  it('names the highest place visited, when known', () => {
+    expect(cardContent(base).highest).toBeNull()
+    expect(cardContent({ ...base, highest: { name: 'Tungnath Temple', elevationM: 3680 } }).highest).toBe('Highest: Tungnath Temple · 3,680 m')
   })
 })

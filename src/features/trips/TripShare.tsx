@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../../lib/supabase'
+import { newToken } from '../../lib/shareToken'
 import { field, primaryBtn, quietBtn, sectionTitle } from './ui'
 
 const EXPIRY = { '7': '7 days', '30': '30 days', never: 'Never' } as const
@@ -8,13 +9,6 @@ type Expiry = keyof typeof EXPIRY
 interface Share { id: string; created_at: string; expires_at: string | null }
 
 const day = (iso: string) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
-
-/** 128 random bits, base64url. Only its SHA-256 is saved; the link itself is shown once and never stored. */
-async function newToken() {
-  const token = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))
-  return { token, hash: Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('') }
-}
 
 /** Opt-in, revocable read-only links to this one journey. */
 export default function TripShare({ tripId }: { tripId: string }) {

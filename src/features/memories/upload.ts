@@ -28,6 +28,7 @@ export interface Saved {
   id: string
   lat: number | null
   lon: number | null
+  takenAt: string | null
   hasPreview: boolean
   conversionFailed: boolean
 }
@@ -109,5 +110,5 @@ export async function savePhoto(file: File, buf: ArrayBuffer, sha256: string, on
     await supabase.from('photos').delete().eq('id', p.id)
     throw e
   }
-  return { id: p.id, lat: exif.lat, lon: exif.lon, hasPreview: thumbs !== null, conversionFailed }
+  return { id: p.id, lat: exif.lat, lon: exif.lon, takenAt: exif.takenAt, hasPreview: thumbs !== null, conversionFailed }
 }

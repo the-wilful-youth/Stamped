@@ -60,3 +60,24 @@ export function longestMonthStreak(visits: { startDate: string | null; precision
   }
   return { months: best.len, from: ym(best.start), to: ym(best.start + best.len - 1) }
 }
+
+export interface Highest {
+  name: string
+  elevationM: number
+}
+
+/** The highest visited place, from catalogue places with a known elevation (user-added places have none). */
+export function highestVisited(destinations: { status: string; placeId: string | null }[], places: { id: string; name: string; elevationM: number }[]): Highest | null {
+  const visited = new Set(destinations.filter((d) => d.status === 'visited').map((d) => d.placeId))
+  return places.filter((p) => visited.has(p.id)).reduce<Highest | null>((best, p) => (!best || p.elevationM > best.elevationM ? { name: p.name, elevationM: p.elevationM } : best), null)
+}
+
+/** The given place (pass visited ones) furthest from home in straight-line km, or null if none. */
+export function furthestFrom<P extends Point>(home: { lat: number; lon: number }, places: P[]): { place: P; km: number } | null {
+  let best: { place: P; km: number } | null = null
+  for (const p of places) {
+    const km = distanceKm(home, p)
+    if (!best || km > best.km) best = { place: p, km }
+  }
+  return best
+}

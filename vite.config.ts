@@ -48,7 +48,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // The HEIC converter (~3 MB) loads on demand when an iPhone photo is uploaded; never precache it.
-      workbox: { globIgnores: ['**/heic-to-*.js'] },
+      // share-target-sw.js catches the share sheet's POST (generateSW can't add a handler itself, so it's imported).
+      workbox: { globIgnores: ['**/heic-to-*.js', 'share-target-sw.js'], importScripts: ['/share-target-sw.js'] },
       manifest: {
         name: 'Stamped',
         short_name: 'Stamped',
@@ -56,6 +57,13 @@ export default defineConfig({
         theme_color: '#050508',
         background_color: '#050508',
         display: 'standalone',
+        // Android/Chrome only (iOS has no Web Share Target); the in-app picker covers everyone else.
+        share_target: {
+          action: '/share-target',
+          method: 'POST',
+          enctype: 'multipart/form-data',
+          params: { files: [{ name: 'photos', accept: ['image/*', '.heic', '.heif'] }] },
+        },
         icons: [
           { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
           { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },

@@ -11,6 +11,7 @@ const base: MilestoneInput = {
   photos: 0,
   memories: 0,
   byYear: [],
+  byMonth: {},
   undated: 0,
   lists: [],
 }

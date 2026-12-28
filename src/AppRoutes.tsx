@@ -14,6 +14,7 @@ const MemoriesPage = lazy(() => import('./features/memories/MemoriesPage'))
 const HotListsPage = lazy(() => import('./features/hotlists/HotListsPage'))
 const HotListPage = lazy(() => import('./features/hotlists/HotListPage'))
 const StatsPage = lazy(() => import('./features/stats/StatsPage'))
+const SealBookPage = lazy(() => import('./features/sealbook/SealBookPage'))
 
 const page = (el: ReactNode) => <Suspense fallback={<PageLoading />}>{el}</Suspense>
 
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: '/hot-lists', element: page(<HotListsPage />) },
       { path: '/hot-lists/:slug', element: page(<HotListPage />) },
       { path: '/stats', element: page(<StatsPage />) },
+      { path: '/seal-book', element: page(<SealBookPage />) },
       { path: '/settings', element: <SettingsPage /> },
       { path: '/sacred', element: <Navigate to="/hot-lists" replace /> }, // old tab name; keeps bookmarks working
       { path: '*', element: <NotFoundPage /> },

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type DragEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { matchPhoto, type MatchPlace } from '../../domain/photoMatch'
 import { useDestinations } from '../constellation/queries'
 import LinkControl from './LinkControl'
-import { photoPath, useLinkPhoto, usePhotos, useSignedUrls, type Photo } from './queries'
+import { photoPath, useLinkPhoto, usePhotos, useSignedUrls, useUnlinkPhoto, useVisitDates, type Photo } from './queries'
 import { findDuplicate, savePhoto, sha256Hex, type Saved } from './upload'
 import { photoDate, primary, quiet, secondary } from './ui'
 
@@ -16,6 +17,7 @@ interface Item {
   dupOf?: string // id of the earlier upload with the same bytes
   error?: string
   saved?: Saved
+  matched?: string // destination id it was auto-linked to
 }
 
 // supabase-js can't report bytes sent, so progress is by step, and the label says which step.
@@ -34,8 +36,11 @@ type Choice = 'skip' | 'upload'
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)
 
-/** Drop zone + picker. With destinationId (place page) each photo is linked there; otherwise the user is offered a link. */
-export default function Uploader({ destinationId }: { destinationId?: string }) {
+/**
+ * Drop zone + picker. With destinationId (place page) each photo is linked there; otherwise each is auto-linked to the visited
+ * place it clearly matches by GPS + date (domain/photoMatch), and the rest wait in the Inbox. `incoming` = files shared in.
+ */
+export default function Uploader({ destinationId, incoming }: { destinationId?: string; incoming?: File[] }) {
   const input = useRef<HTMLInputElement>(null)
   const [items, setItems] = useState<Item[]>([])
   const [dragging, setDragging] = useState(false)
@@ -44,10 +49,18 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
   const photos = usePhotos().data
   const places = useDestinations().data
   const placeName = (id: string) => places?.find((d) => d.id === id)?.name
+  const unlink = useUnlinkPhoto()
+  const visits = useVisitDates().data
+  const matchPlaces = useMemo<MatchPlace[]>(
+    () => (places ?? []).map((d) => ({ ...d, visits: (visits ?? []).filter((v) => v.destinationId === d.id) })),
+    [places, visits],
+  )
   // "Apply to all duplicates in this batch": also covers duplicates in the batch not yet checked.
   const batchChoice = useRef(new Map<string, Choice>())
 
   const patch = (key: string, p: Partial<Item>) => setItems((xs) => xs.map((x) => (x.key === key ? { ...x, ...p } : x)))
+
+  const remove = (key: string) => setItems((xs) => xs.filter((x) => x.key !== key))
 
   const run = async ({ key, file, batch }: Item, keepDuplicate: boolean) => {
     try {
@@ -62,18 +75,23 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
       }
       const saved = await savePhoto(file, buf, sha, (step) => patch(key, { step }))
       let error: string | undefined
+      let matched: string | undefined
       if (destinationId) {
         // Uploading from a place's page is the user's explicit choice of place: a confirmed manual link.
         await link.mutateAsync({ photoId: saved.id, destinationId, source: 'manual' }).catch((e: Error) => (error = `Uploaded, but couldn't link it here: ${e.message}`))
+      } else {
+        // Recorded as 'exif_confirmed' (no auto value in the enum): an EXIF match the user can undo right here.
+        const id = matchPhoto({ lat: saved.lat, lon: saved.lon, takenAt: saved.takenAt }, matchPlaces)
+        if (id) await link.mutateAsync({ photoId: saved.id, destinationId: id, source: 'exif_confirmed' }).then(() => (matched = id), () => undefined)
       }
-      patch(key, { step: 'done', saved, error })
+      patch(key, { step: 'done', saved, error, matched })
       await qc.invalidateQueries({ queryKey: ['photos'] })
     } catch (e) {
       patch(key, { step: 'error', error: e instanceof Error ? e.message : String(e) })
     }
   }
 
-  const add = async (files: FileList | null) => {
+  const add = async (files: FileList | File[] | null) => {
     if (!files?.length) return
     const batch = crypto.randomUUID()
     const added: Item[] = Array.from(files, (file) => ({ key: crypto.randomUUID(), file, batch, step: 'hashing' as Step }))
@@ -89,7 +107,13 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
     void add(e.dataTransfer.files)
   }
 
-  const remove = (key: string) => setItems((xs) => xs.filter((x) => x.key !== key))
+  // Shared files arrive once per array; the ref stops a re-render (or StrictMode) from uploading them twice.
+  const took = useRef<File[]>(undefined)
+  useEffect(() => {
+    if (!incoming?.length || took.current === incoming) return
+    took.current = incoming
+    void add(incoming)
+  })
 
   const choose = async (it: Item, choice: Choice, all: boolean) => {
     if (all) batchChoice.current.set(it.batch, choice)
@@ -178,9 +202,24 @@ export default function Uploader({ destinationId }: { destinationId?: string }) 
                       )}
                       {!destinationId && photo && (
                         photo.links.length > 0 ? (
-                          <p className="text-sm text-muted">
-                            Linked to {photo.links.map((l) => places?.find((d) => d.id === l.destinationId)?.name).filter(Boolean).join(', ')}.
-                          </p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm text-muted">
+                              {it.matched ? 'Matched by location and date to' : 'Linked to'} {photo.links.map((l) => places?.find((d) => d.id === l.destinationId)?.name).filter(Boolean).join(', ')}.
+                            </p>
+                            {it.matched && (
+                              <button
+                                type="button"
+                                disabled={unlink.isPending}
+                                onClick={() => {
+                                  const l = photo.links.find((x) => x.destinationId === it.matched)
+                                  if (l) unlink.mutate(l.id, { onSuccess: () => patch(it.key, { matched: undefined }) })
+                                }}
+                                className={quiet}
+                              >
+                                Undo
+                              </button>
+                            )}
+                          </div>
                         ) : (
                           <LinkControl photo={photo} />
                         )
