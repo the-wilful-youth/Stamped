@@ -40,12 +40,53 @@ export default function PrivacyPage() {
           this browser, and deleted when you sign out.
         </p>
 
+        <h2 className={h2}>Google User Data &amp; Limited Use</h2>
+        <p className={p}>
+          If you choose to sign in with Google, Stamped accesses only the basic profile information Google shares (your email address, name, and
+          profile picture) to create and authenticate your private account.
+        </p>
+        <p className={p}>
+          If you opt in to connecting Google Drive in Settings → Photo uploads, Stamped requests only the narrow non-sensitive{' '}
+          <code className="text-text">https://www.googleapis.com/auth/drive.file</code> scope. With this permission, Stamped can create and access
+          only the photo files it uploads to a dedicated <span className="text-text">Stamped Photos</span> folder in your own Drive. Stamped cannot
+          read, list, modify, or delete any other files in your Google Drive.
+        </p>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5">
+          <li className={li}>
+            <span className="text-text">How tokens are handled:</span> your Google Drive access token is held temporarily in memory and browser{' '}
+            <code className="text-text">sessionStorage</code> only (never saved to our database or <code className="text-text">localStorage</code>)
+            and is cleared immediately when you sign out or disconnect Drive.
+          </li>
+          <li className={li}>
+            <span className="text-text">No sharing or advertising:</span> Stamped never sells, rents, or transfers Google user data to third parties
+            except as strictly needed to provide the app (your own Supabase account storage), and never uses it for advertising, creditworthiness,
+            or training AI models.
+          </li>
+          <li className={li}>
+            <span className="text-text">Retention &amp; deletion:</span> Google profile data is kept only while your Stamped account exists and is
+            removed immediately when you delete your account in Settings. You can revoke Stamped's Google access at any time from your Google
+            Account Permissions page.
+          </li>
+        </ul>
+        <p className={p}>
+          Stamped's use and transfer to any other app of information received from Google APIs will adhere to the{' '}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer"
+            className="text-text underline underline-offset-2"
+          >
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
+
         <h2 className={h2}>Services that see some of your activity</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
           <li className={li}>Supabase: stores your data and handles sign-in.</li>
-          <li className={li}>Google: only if you choose “Continue with Google”.</li>
-          <li className={li}>Photon by Komoot (photon.komoot.io): receives the text you type into place search.</li>
-          <li className={li}>OpenFreeMap (tiles.openfreemap.org): serves the map, so it sees which areas you view.</li>
+          <li className={li}>Google: only if you choose “Continue with Google” or connect Google Drive for original photo storage.</li>
+          <li className={li}>Ola Maps, LocationIQ, and Photon by Komoot (photon.komoot.io): receive place-search text (via our server proxy or directly).</li>
+          <li className={li}>OpenFreeMap (tiles.openfreemap.org) and Esri / ArcGIS (server.arcgisonline.com): serve map and satellite tiles, so they see which areas you view.</li>
           <li className={li}>Vercel: hosts the website and keeps standard request logs, such as IP addresses.</li>
         </ul>
         <p className={p}>Each of these services, like any website you visit, can see your IP address.</p>
