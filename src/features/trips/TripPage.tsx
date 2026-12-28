@@ -76,7 +76,7 @@ function TripView({ trip }: { trip: Trip }) {
         <section aria-labelledby="replay-title" className="mt-10">
           <h2 id="replay-title" className={sectionTitle}>Replay</h2>
           <Suspense fallback={<div className="mt-3 aspect-[4/3] rounded-2xl bg-surface shadow-[inset_0_0_0_1px_var(--color-line)] sm:aspect-[16/9]" />}>
-            <TripReplay stops={mapStops} />
+            <TripReplay trip={trip} stops={mapStops} />
           </Suspense>
         </section>
       )}

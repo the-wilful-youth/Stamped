@@ -8,7 +8,9 @@ import StorageUsage from './StorageUsage'
 import PhotoStorageSettings from './PhotoStorageSettings'
 import ImportSection from '../features/import/ImportSection'
 import RemovedPlaces from '../features/restore/RemovedPlaces'
+import AtlasShare from '../features/share/AtlasShare'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
+import HomeBaseSettings from '../features/settings/HomeBaseSettings'
 
 const viewOptions: { value: MapViewPref; label: string; hint: string }[] = [
   { value: 'india', label: 'India', hint: 'Always open on India.' },
@@ -82,6 +84,10 @@ export default function SettingsPage() {
         {pref.isError && <p role="alert" className="mt-3 text-sm text-wishlist">Couldn't load your preference. Showing the default.</p>}
         {setPref.isError && <p role="alert" className="mt-3 text-sm text-wishlist">Couldn't save: {setPref.error.message}</p>}
       </section>
+
+      <AtlasShare />
+
+      <HomeBaseSettings />
 
       <StorageUsage />
 

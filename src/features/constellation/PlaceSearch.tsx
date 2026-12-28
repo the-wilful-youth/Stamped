@@ -12,9 +12,10 @@ interface Props {
   near?: [number, number] // [lon, lat] to rank results around; defaults to India
   onDropPin?: () => void // shows "Can't find it? Drop a pin" under the results
   inputRef?: RefObject<HTMLInputElement | null>
+  label?: string // accessible name; the placeholder adds an ellipsis
 }
 
-export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, inputRef }: Props) {
+export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, inputRef, label = 'Search a place to add' }: Props) {
   const [text, setText] = useState('')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -112,12 +113,12 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         ref={inputRef}
         type="search"
         role="combobox"
-        aria-label="Search for a place to add"
+        aria-label={label}
         aria-autocomplete="list"
         aria-expanded={showList}
         aria-controls="place-results"
         aria-activedescendant={showList && active >= 0 ? `place-${active}` : undefined}
-        placeholder="Search a place to add…"
+        placeholder={`${label}…`}
         value={text}
         onChange={(e) => {
           setText(e.target.value)

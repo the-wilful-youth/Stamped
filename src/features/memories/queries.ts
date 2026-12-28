@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { DatePrecision } from '../../domain/dates'
 import { clearDriveToken, saveDriveToken } from '../../lib/gdrive'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
@@ -207,3 +208,17 @@ export const useSaveMemory = () =>
   )
 
 export const useDeleteMemory = () => usePhotoWrite((id: string) => supabase.from('memories').delete().eq('id', id), [['memories']])
+
+/** Every visit's dates, for matching dropped photos. Under ['destinations'] so every visit write refreshes it. */
+export function useVisitDates() {
+  return useQuery({
+    queryKey: ['destinations', 'visit-dates'],
+    queryFn: async ({ signal }) =>
+      (await fetchAll('visits', 'destination_id, start_date, end_date, date_precision', 'id', signal)).map((r) => ({
+        destinationId: r.destination_id as string,
+        startDate: r.start_date as string | null,
+        endDate: r.end_date as string | null,
+        precision: r.date_precision as DatePrecision,
+      })),
+  })
+}

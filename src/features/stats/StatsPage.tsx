@@ -3,7 +3,9 @@ import { Link } from 'react-router'
 import { useStats, type StatsData } from './queries'
 import { drawPassportCard } from './passportCard'
 import TravelStats from './TravelStats'
+import DistanceStats from './DistanceStats'
 import TagStats from './TagStats'
+import StateMap from './StateMap'
 import Milestones from './Milestones'
 import PrintButton from '../../app/PrintButton'
 import CircuitNudges from '../discovery/CircuitNudges'
@@ -32,6 +34,51 @@ function Bar({ label, value, max, text, tone = 'bg-visited' }: { label: string; 
       </span>
       <span className="text-right tabular-nums text-muted">{text}</span>
     </li>
+  )
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** Month × year matrix. A real table, and every non-zero cell prints its count, so shade is never the only cue. */
+function CalendarHeatmap({ byMonth }: { byMonth: StatsData['byMonth'] }) {
+  const years = Object.keys(byMonth).map(Number).sort((a, b) => b - a)
+  const max = Math.max(0, ...years.flatMap((y) => byMonth[y]))
+  return (
+    <section aria-labelledby="calendar" className={`mt-6 ${card}`}>
+      <h2 id="calendar" className={heading}>When you travel</h2>
+      <p className="mt-1 text-xs text-muted">Visits dated to a day or month. Visits known only by year aren't shown here.</p>
+      {years.length === 0 ? (
+        <p className="mt-4 text-sm text-muted">No visits dated to a month yet.</p>
+      ) : (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-separate border-spacing-1 text-xs tabular-nums">
+            <thead>
+              <tr>
+                <th scope="col" className="sr-only">Year</th>
+                {MONTHS.map((m) => <th key={m} scope="col" className="font-normal text-muted">{m}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {years.map((y) => (
+                <tr key={y}>
+                  <th scope="row" className="pr-2 text-left font-normal text-muted">{y}</th>
+                  {byMonth[y].map((c, m) => (
+                    <td
+                      key={m}
+                      title={`${MONTHS[m]} ${y}: ${c} ${c === 1 ? 'visit' : 'visits'}`}
+                      className="h-8 min-w-8 rounded text-center text-text"
+                      style={{ background: c ? `color-mix(in oklab, var(--color-visited) ${25 + (75 * c) / max}%, transparent)` : 'var(--color-elevated)' }}
+                    >
+                      {c || <span className="sr-only">0</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   )
 }
 
@@ -65,6 +112,9 @@ function Body({ s }: { s: StatsData }) {
         {s.undated > 0 && <p className="mt-4 border-t border-line pt-3 text-sm text-muted">Undated: <span className="tabular-nums text-text">{n(s.undated)}</span></p>}
       </section>
 
+      <CalendarHeatmap byMonth={s.byMonth} />
+      <StateMap visited={s.states} card={card} heading={heading} />
+
       <section aria-labelledby="lists" className={`mt-6 ${card}`}>
         <h2 id="lists" className={heading}>Hot List progress</h2>
         <p className="mt-1 text-xs text-muted">Sites on each list you follow that match a place you've visited.</p>
@@ -83,6 +133,7 @@ function Body({ s }: { s: StatsData }) {
       <CircuitNudges />
       <Milestones s={s} />
       <TravelStats />
+      <DistanceStats highest={s.highest} />
       <TagStats />
     </>
   )

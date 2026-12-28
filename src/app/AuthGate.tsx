@@ -11,6 +11,7 @@ import PageLoading from './PageLoading'
 import PrivacyPage from './PrivacyPage'
 import TermsPage from './TermsPage'
 import SharedTripPage from '../features/share/SharedTripPage'
+import SharedAtlasPage from '../features/share/SharedAtlasPage'
 import { readConfirmLink, readUrlAuthError } from './authLinks'
 
 /** Shows the sign-in screen until there is a session, then the app. */
@@ -60,6 +61,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   if (window.location.pathname === '/terms') return <TermsPage />
   // Public read-only journey links (revocable tokens); never shows anything else of the owner's atlas.
   if (window.location.pathname.startsWith('/share/')) return <SharedTripPage />
+  if (window.location.pathname.startsWith('/atlas/')) return <SharedAtlasPage /> // opt-in public atlas link
   if (confirmLink) return <ConfirmLinkPage link={confirmLink} />
   if (session === undefined) return <PageLoading />
   if (!session) return <SignIn initialError={authError} />

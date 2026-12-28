@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   AttributionControl,
   Map as MapLibreMap,
@@ -15,11 +16,20 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { FeatureCollection, Point } from 'geojson'
+import { extendsByOne } from '../../domain/replay'
 import type { ConstellationMapProps } from '../../domain/types'
 import { CAMERA, loadBorders } from '../../lib/geo'
+import MapStyleToggle from './MapStyleToggle'
+import { loadMapStyle, saveMapStyle, type MapStyle } from './mapStyle'
 
 // OpenFreeMap: free OpenStreetMap vector tiles, no API key. Attribution is shown by MapLibre's control.
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark'
+const STYLE_URL: Record<MapStyle, string> = {
+  dark: 'https://tiles.openfreemap.org/styles/dark',
+  satellite: 'https://tiles.openfreemap.org/styles/dark', // imagery covers the base shapes; only its labels show
+  light: 'https://tiles.openfreemap.org/styles/positron',
+}
+// The theme's pale marker colours vanish on a light basemap; these are the print palette from index.css (>= 5:1 on white).
+const LIGHT = { bg: '#ffffff', text: '#15141a', muted: '#55525e', visited: '#2f6f9a', wishlist: '#5a4f8c', planned: '#1d7480', sacred: '#8a5d0c' }
 const ARCGIS_KEY = import.meta.env.VITE_ARCGIS_API_KEY as string | undefined
 const SATELLITE_TILES = ARCGIS_KEY
   ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(ARCGIS_KEY)}`
@@ -30,6 +40,7 @@ const HIT_PX = 8 // touch-friendly slop around markers
 const MARKER_LAYERS = ['clusters', 'places', 'places-sacred']
 const PHOTO_LAYERS = ['photo-clusters', 'photo-points']
 const PHOTO_CLUSTER_MAX = 16 // past this, photos taken at one spot stay merged; clicking opens the first
+const ROUTE_DRAW_MS = 1500 // a new route segment grows over about one camera flight
 
 // Vite pre-bundles MapLibre away from its worker file, so MapLibre can't find it on its own.
 setWorkerUrl(workerUrl)
@@ -76,7 +87,12 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
   const viewRef = useRef(view)
-  const [ready, setReady] = useState(false)
+  // Bumps on every style load: a style switch wipes our sources and layers, so data effects re-run on it.
+  const [styleGen, setStyleGen] = useState(0)
+  const ready = styleGen > 0
+  const [mapStyle, setMapStyle] = useState(loadMapStyle)
+  const modeRef = useRef(mapStyle) // the style currently loaded (or loading)
+  const [styleSlot, setStyleSlot] = useState<HTMLElement | null>(null)
   const [failed, setFailed] = useState(false)
   const [bordersFailed, setBordersFailed] = useState(false)
 
@@ -90,7 +106,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
 
   // Create the map once; props flow in through the effects below.
   useEffect(() => {
-    const c = {
+    const theme = {
       bg: cssVar('--color-bg'),
       text: cssVar('--color-text'),
       muted: cssVar('--color-muted'),
@@ -99,14 +115,14 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       planned: cssVar('--color-planned'),
       sacred: cssVar('--color-sacred'),
     }
-    const statusColor: ExpressionSpecification = ['match', ['get', 'status'], 'visited', c.visited, 'planned', c.planned, c.wishlist]
     const notCluster: ExpressionSpecification = ['!', ['has', 'point_count']]
     const isWishlist: ExpressionSpecification = ['==', ['get', 'status'], 'wishlist']
     const isSacred: ExpressionSpecification = ['==', ['get', 'sacred'], true]
+    let loads = 0
 
     const map = new MapLibreMap({
       container: containerRef.current!,
-      style: STYLE_URL,
+      style: STYLE_URL[modeRef.current],
       center: CAMERA[viewRef.current].center,
       zoom: CAMERA[viewRef.current].zoom,
       attributionControl: false,
@@ -132,12 +148,30 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
       },
       'bottom-left',
     )
+    // Basemap choice: a React radio group portalled into a control slot, stacked above zoom and reset.
+    map.addControl(
+      {
+        onAdd: () => {
+          const slot = document.createElement('div')
+          slot.className = 'maplibregl-ctrl'
+          setStyleSlot(slot)
+          return slot
+        },
+        onRemove: () => {},
+      },
+      'bottom-left',
+    )
     map.on('error', (e) => {
       console.error(e.error)
       if (!map.isStyleLoaded()) setFailed(true)
     })
 
     map.on('style.load', () => {
+      const gen = ++loads
+      const mode = modeRef.current
+      const c = mode === 'light' ? LIGHT : theme
+      const halo = mode === 'light' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)'
+      const statusColor: ExpressionSpecification = ['match', ['get', 'status'], 'visited', c.visited, 'planned', c.planned, c.wishlist]
       map.setProjection({ type: 'globe' })
 
       // Hide the tiles' de facto borders (India-POV borders are drawn below) and switch
@@ -157,32 +191,38 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         }
       }
 
-      // Satellite fades in towards street zoom (where a picked search result lands) and out as you zoom back.
+      // Dark Atlas: satellite fades in towards street zoom (where a picked search result lands) and out as you zoom back.
+      // Satellite: imagery at every zoom. Clean Light: no imagery.
       // Placed above every base road/building/land shape (they'd paint over the imagery), so only labels and markers stay on top.
-      const baseLayers = map.getStyle().layers
-      const lastShape = baseLayers.findLastIndex((l) => l.type !== 'symbol')
-      const aboveImagery = baseLayers[lastShape + 1]?.id
-      map.addSource('satellite', {
-        type: 'raster',
-        tiles: [SATELLITE_TILES],
-        tileSize: 256,
-        maxzoom: 19,
-        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
-      })
-      map.addLayer(
-        { id: 'satellite', type: 'raster', source: 'satellite', minzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 0, SAT_FADE[1], 1] } },
-        aboveImagery,
-      )
-      // Road and water names sit among the shapes in this style; lift them above the imagery too.
-      for (const l of baseLayers.slice(0, lastShape)) if (l.type === 'symbol') map.moveLayer(l.id, aboveImagery)
-      // The style's dim grey labels vanish on imagery: brighten them, with a firmer halo, as the imagery fades in.
-      for (const l of baseLayers) {
-        if (l.type !== 'symbol') continue
-        const color = map.getPaintProperty(l.id, 'text-color')
-        if (typeof color !== 'string') continue
-        map.setPaintProperty(l.id, 'text-color', ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], color, SAT_FADE[1], c.text])
-        map.setPaintProperty(l.id, 'text-halo-color', 'rgba(0,0,0,0.85)')
-        map.setPaintProperty(l.id, 'text-halo-width', ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 1, SAT_FADE[1], 1.6])
+      if (mode !== 'light') {
+        const always = mode === 'satellite'
+        const baseLayers = map.getStyle().layers
+        const lastShape = baseLayers.findLastIndex((l) => l.type !== 'symbol')
+        const aboveImagery = baseLayers[lastShape + 1]?.id
+        map.addSource('satellite', {
+          type: 'raster',
+          tiles: [SATELLITE_TILES],
+          tileSize: 256,
+          maxzoom: 19,
+          attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+        })
+        map.addLayer(
+          always
+            ? { id: 'satellite', type: 'raster', source: 'satellite' }
+            : { id: 'satellite', type: 'raster', source: 'satellite', minzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 0, SAT_FADE[1], 1] } },
+          aboveImagery,
+        )
+        // Road and water names sit among the shapes in this style; lift them above the imagery too.
+        for (const l of baseLayers.slice(0, lastShape)) if (l.type === 'symbol') map.moveLayer(l.id, aboveImagery)
+        // The style's dim grey labels vanish on imagery: brighten them, with a firmer halo, where the imagery shows.
+        for (const l of baseLayers) {
+          if (l.type !== 'symbol') continue
+          const color = map.getPaintProperty(l.id, 'text-color')
+          if (typeof color !== 'string') continue
+          map.setPaintProperty(l.id, 'text-color', always ? c.text : ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], color, SAT_FADE[1], c.text])
+          map.setPaintProperty(l.id, 'text-halo-color', halo)
+          map.setPaintProperty(l.id, 'text-halo-width', always ? 1.6 : ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 1, SAT_FADE[1], 1.6])
+        }
       }
 
       // The dark style has no points of interest; add temples, landmarks, shops etc. at street zoom.
@@ -202,7 +242,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         },
         paint: {
           'text-color': ['match', ['get', 'class'], 'place_of_worship', c.sacred, c.text],
-          'text-halo-color': 'rgba(0,0,0,0.85)',
+          'text-halo-color': halo,
           'text-halo-width': 1.6,
         },
       })
@@ -216,7 +256,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         filter: ['has', 'point_count'],
         paint: {
           'circle-color': c.visited,
-          'circle-opacity': ['interpolate', ['linear'], ['get', 'point_count'], 2, 0.35, 25, 0.85],
+          'circle-opacity': ['interpolate', ['linear'], ['get', 'point_count'], 2, mode === 'light' ? 0.7 : 0.35, 25, 0.85],
           'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 50, 24],
           'circle-stroke-color': c.visited,
           'circle-stroke-width': 1,
@@ -237,11 +277,11 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         type: 'line',
         source: 'route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': c.visited, 'line-opacity': 0.45, 'line-width': 1.5, 'line-dasharray': [2, 2] },
+        paint: { 'line-color': c.visited, 'line-opacity': mode === 'dark' ? 0.45 : 0.8, 'line-width': 1.5, 'line-dasharray': [2, 2] },
       })
       // Geotagged photos (main map, when toggled): grey squares with a light edge, under the places.
       map.addSource('photos', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 30, clusterMaxZoom: PHOTO_CLUSTER_MAX })
-      map.addImage('photo-square', squareImage(), { sdf: true, pixelRatio: 2 })
+      if (!map.hasImage('photo-square')) map.addImage('photo-square', squareImage(), { sdf: true, pixelRatio: 2 })
       map.addLayer({
         id: 'photo-clusters',
         type: 'symbol',
@@ -295,8 +335,8 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
           'circle-stroke-width': ['case', isWishlist, 1.5, 0],
         },
       })
-      map.addImage('diamond', diamondImage(false), { sdf: true, pixelRatio: 2 })
-      map.addImage('diamond-ring', diamondImage(true), { sdf: true, pixelRatio: 2 })
+      if (!map.hasImage('diamond')) map.addImage('diamond', diamondImage(false), { sdf: true, pixelRatio: 2 })
+      if (!map.hasImage('diamond-ring')) map.addImage('diamond-ring', diamondImage(true), { sdf: true, pixelRatio: 2 })
       map.addLayer({
         id: 'places-sacred',
         type: 'symbol',
@@ -310,7 +350,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         type: 'circle',
         source: 'places',
         filter: ['==', ['get', 'id'], ''],
-        paint: { 'circle-radius': 11, 'circle-opacity': 0, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5 },
+        paint: { 'circle-radius': 11, 'circle-opacity': 0, 'circle-stroke-color': c.text, 'circle-stroke-width': 1.5 },
       })
       map.addLayer({
         id: 'place-labels',
@@ -331,10 +371,11 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
 
       loadBorders().then(
         (borders) => {
-          if (mapRef.current !== map) return // unmounted meanwhile
+          if (mapRef.current !== map || gen !== loads) return // unmounted or restyled meanwhile
           map.addSource('borders', { type: 'geojson', data: borders })
+          const sat = mode === 'satellite'
           map.addLayer(
-            { id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': c.muted, 'line-opacity': 0.5, 'line-width': 0.8 } },
+            { id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': sat ? c.text : c.muted, 'line-opacity': sat ? 0.6 : 0.5, 'line-width': sat ? 1 : 0.8 } },
             'clusters',
           )
         },
@@ -343,7 +384,8 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
           if (mapRef.current === map) setBordersFailed(true) // tile borders stay hidden, so say why there are none
         },
       )
-      setReady(true)
+      setFailed(false)
+      setStyleGen(gen)
     })
 
     // Places win over photos when both are under the pointer.
@@ -404,8 +446,9 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     }
   }, [])
 
+  // Sources are missing while a new style loads; its style.load bumps styleGen and these run again.
   useEffect(() => {
-    if (!ready) return
+    if (!styleGen) return
     const data: FeatureCollection = {
       type: 'FeatureCollection',
       features: destinations.map((d) => ({
@@ -414,26 +457,49 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         properties: { id: d.id, name: d.name, status: d.status, sacred: d.sacred },
       })),
     }
-    ;(mapRef.current!.getSource('places') as GeoJSONSource).setData(data)
-  }, [destinations, ready])
+    ;(mapRef.current!.getSource('places') as GeoJSONSource | undefined)?.setData(data)
+  }, [destinations, styleGen])
 
   useEffect(() => {
-    if (!ready) return
-    ;(mapRef.current!.getSource('photos') as GeoJSONSource).setData({
+    if (!styleGen) return
+    ;(mapRef.current!.getSource('photos') as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection',
       features: (photos ?? []).map((p) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id } })),
     })
-  }, [photos, ready])
+  }, [photos, styleGen])
 
+  // A route that grows by one stop (trip replay) draws its new segment; any other change is shown at once.
   const routeKey = JSON.stringify(route ?? [])
+  const drawnRef = useRef<[number, number][]>([])
   useEffect(() => {
-    if (!ready) return
+    if (!styleGen) return
+    const map = mapRef.current!
     const coords = JSON.parse(routeKey) as [number, number][]
-    ;(mapRef.current!.getSource('route') as GeoJSONSource).setData({
-      type: 'FeatureCollection',
-      features: coords.length > 1 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: {} }] : [],
+    const prev = drawnRef.current
+    drawnRef.current = coords
+    const draw = (line: [number, number][]) =>
+      (map.getSource('route') as GeoJSONSource | undefined)?.setData({
+        type: 'FeatureCollection',
+        features: line.length > 1 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: {} }] : [],
+      })
+    if (!extendsByOne(prev, coords) || reducedMotion()) return void draw(coords)
+    const [from, to] = coords.slice(-2)
+    const t0 = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      const t = Math.min(1, (now - t0) / ROUTE_DRAW_MS)
+      draw([...prev, [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]])
+      if (t < 1) frame = requestAnimationFrame(tick)
     })
-  }, [routeKey, ready])
+    return () => cancelAnimationFrame(frame)
+  }, [routeKey, styleGen])
+
+  // Persist the basemap choice and reload the style; style.load re-adds our layers in the matching palette.
+  useEffect(() => {
+    if (!ready || modeRef.current === mapStyle) return
+    modeRef.current = mapStyle
+    saveMapStyle(mapStyle)
+    mapRef.current!.setStyle(STYLE_URL[mapStyle], { diff: false })
+  }, [mapStyle, ready])
 
   // Planned places pulse: a ring grows and fades every 2.2 s. Static under reduced motion, and no frame loop
   // (which repaints the map continuously) when nothing is planned.
@@ -443,16 +509,19 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     const map = mapRef.current!
     let frame = requestAnimationFrame(function tick(now) {
       const t = (now % 2200) / 2200
-      map.setPaintProperty('place-pulse', 'circle-radius', 6 + t * 10)
-      map.setPaintProperty('place-pulse', 'circle-stroke-opacity', 0.6 * (1 - t))
+      if (map.getLayer('place-pulse')) {
+        // absent while a new style loads
+        map.setPaintProperty('place-pulse', 'circle-radius', 6 + t * 10)
+        map.setPaintProperty('place-pulse', 'circle-stroke-opacity', 0.6 * (1 - t))
+      }
       frame = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(frame)
   }, [ready, hasPlanned])
 
   useEffect(() => {
-    if (ready) mapRef.current!.setFilter('place-selected', ['==', ['get', 'id'], selectedId ?? ''])
-  }, [selectedId, ready])
+    if (styleGen && mapRef.current!.getLayer('place-selected')) mapRef.current!.setFilter('place-selected', ['==', ['get', 'id'], selectedId ?? ''])
+  }, [selectedId, styleGen])
 
   // Only the id triggers a flight, so a refetch with new destination objects doesn't move the camera.
   const destsRef = useRef(destinations)
@@ -517,6 +586,7 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
           </button>
         </>
       )}
+      {styleSlot && createPortal(<MapStyleToggle value={mapStyle} onChange={setMapStyle} />, styleSlot)}
       {failed && <p className="absolute inset-x-0 top-28 text-center text-sm text-muted">Couldn't load the map. Check your connection.</p>}
       {bordersFailed && !failed && (
         <p role="status" className="absolute right-3 top-3 chrome rounded-lg px-3 py-1.5 text-xs text-muted">Country borders didn't load. Reload to try again.</p>

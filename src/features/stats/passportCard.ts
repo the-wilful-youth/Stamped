@@ -1,12 +1,16 @@
 import type { Stats } from '../../domain/stats'
+import type { Highest } from '../../domain/travelStats'
+
+type CardStats = Stats & { highest?: Highest | null }
 
 export interface CardContent {
   figures: { value: string; label: string }[]
   lists: { name: string; visited: number; total: number }[]
+  highest: string | null // "Highest: Tungnath Temple · 3,680 m"
 }
 
 /** What the card says. Pure, so it's testable without a canvas. Lists: the 3 furthest along (by share visited). */
-export function cardContent(s: Stats): CardContent {
+export function cardContent(s: CardStats): CardContent {
   const n = (x: number) => x.toLocaleString('en-IN')
   return {
     figures: [
@@ -20,13 +24,14 @@ export function cardContent(s: Stats): CardContent {
       .sort((a, b) => b.visited / b.total - a.visited / a.total || b.visited - a.visited)
       .slice(0, 3)
       .map(({ name, visited, total }) => ({ name, visited, total })),
+    highest: s.highest ? `Highest: ${s.highest.name} · ${n(s.highest.elevationM)} m` : null,
   }
 }
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 /** Draws the card (1200×630, the link-preview size) in the browser and resolves to a PNG. Nothing is uploaded. */
-export async function drawPassportCard(s: Stats): Promise<Blob> {
+export async function drawPassportCard(s: CardStats): Promise<Blob> {
   const W = 1200
   const H = 630
   const canvas = document.createElement('canvas')
@@ -36,7 +41,7 @@ export async function drawPassportCard(s: Stats): Promise<Blob> {
   const c = { bg: css('--color-bg'), surface: css('--color-surface'), text: css('--color-text'), muted: css('--color-muted'), visited: css('--color-visited'), sacred: css('--color-sacred') }
   const serif = css('--font-display') || 'Georgia, serif'
   const sans = css('--font-sans') || 'system-ui, sans-serif'
-  const { figures, lists } = cardContent(s)
+  const { figures, lists, highest } = cardContent(s)
 
   ctx.fillStyle = c.bg
   ctx.fillRect(0, 0, W, H)
@@ -59,6 +64,13 @@ export async function drawPassportCard(s: Stats): Promise<Blob> {
   ctx.font = `italic 44px ${serif}`
   ctx.textBaseline = 'middle'
   ctx.fillText('Stamped', 152, 92)
+  if (highest) {
+    ctx.fillStyle = c.muted
+    ctx.font = `26px ${sans}`
+    ctx.textAlign = 'right'
+    ctx.fillText(highest, W - 80, 92, W - 480) // max width keeps a long name clear of the wordmark
+    ctx.textAlign = 'left'
+  }
 
   // Four figures in a row.
   ctx.textBaseline = 'alphabetic'

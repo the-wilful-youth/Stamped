@@ -28,6 +28,11 @@ describe('seed', () => {
       'unesco-india': 45,
       '51-shakti-peethas': 47,
       '108-shakti-peethas': 29,
+      '108-divya-desams': 103,
+      'arupadai-veedu': 6,
+      'buddhist-circuit': 8,
+      'tiger-reserves-india': 58,
+      'maratha-military-landscapes': 12,
     })
   })
 

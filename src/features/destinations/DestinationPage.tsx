@@ -12,6 +12,7 @@ import { toStartDate } from './visitDate'
 import TagInput from './TagInput'
 import { useVisitMeta } from '../constellation/visitMeta'
 import NearbyHotListSites from '../discovery/NearbyHotListSites'
+import FromHome from './FromHome'
 
 const backLink = `${textLink} text-sm`
 
@@ -93,6 +94,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           </>
         )}
         {where && <p className="mt-2 text-sm text-muted">{where}</p>}
+        {row && <FromHome lat={row.lat} lon={row.lon} />}
         {row && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-elevated px-2.5 py-1 text-xs font-medium shadow-[inset_0_0_0_1px_var(--color-line)]">

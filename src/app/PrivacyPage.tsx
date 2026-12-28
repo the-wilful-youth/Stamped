@@ -19,8 +19,8 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-muted">Last updated {UPDATED}</p>
 
         <p className={p}>
-          Stamped is a private travel atlas. Your places, photos and notes are visible only to you, unless you choose to share a journey through a link
-          (see below). There are no ads, no analytics or tracking scripts, and nothing is sold.
+          Stamped is a private travel atlas. Your places, photos and notes are visible only to you, unless you choose to share a journey or your atlas
+          through a link (see below). There are no ads, no analytics or tracking scripts, and nothing is sold.
         </p>
 
         <h2 className={h2}>What is stored</h2>
@@ -95,7 +95,8 @@ export default function PrivacyPage() {
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
           <li className={li}>
             Journey links are off by default. If you create a read-only link to a journey, anyone who has the link can see that journey's name, dates and stops,
-            nothing else, until the link expires or you turn it off.
+            nothing else, until the link expires or you turn it off. A public atlas link, also off by default, shows only the name and location of the places you've visited and
+            your progress through the Hot Lists you follow (no dates, notes or photos), until you turn it off.
           </li>
           <li className={li}>Download everything (data, spreadsheets and original photos) from Settings → Download my data.</li>
           <li className={li}>

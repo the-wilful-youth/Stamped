@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { segmentClass } from '../constellation/labels'
+import Inbox from './Inbox'
 import Lightbox from './Lightbox'
 import MemoryList from './MemoryList'
 import OnThisDay from './OnThisDay'
 import PhotoGrid from './PhotoGrid'
 import Uploader from './Uploader'
 import { usePhotos, type Photo } from './queries'
+import { takeSharedFiles } from './shared'
 
 type Filter = 'all' | 'favourites' | 'unassigned'
 const filters: { value: Filter; label: string; test: (p: Photo) => boolean; empty: string }[] = [
@@ -20,12 +22,18 @@ export default function MemoriesPage() {
   const [open, setOpen] = useState<{ ids: string[]; id: string } | null>(null)
   const f = filters.find((x) => x.value === filter)!
   const shown = (photos.data ?? []).filter(f.test)
+  // Photos shared from the phone's share sheet (PWA share target) wait in the Cache API until this page picks them up.
+  const [shared, setShared] = useState<File[]>()
+  useEffect(() => {
+    takeSharedFiles().then((files) => files.length && setShared(files), () => undefined)
+  }, [])
 
   return (
     <div className="mx-auto max-w-6xl p-6 md:p-10">
       <h1 className="font-display text-4xl">Memories</h1>
       <p className="mt-2 text-sm text-muted">Your photos and the notes that go with them.</p>
       <OnThisDay />
+      {photos.data && <Inbox photos={photos.data} />}
 
       <section aria-labelledby="photos-title" className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
@@ -42,7 +50,7 @@ export default function MemoriesPage() {
         </div>
 
         <div className="mt-6">
-          <Uploader />
+          <Uploader incoming={shared} />
         </div>
 
         <div className="mt-6">

@@ -19,6 +19,7 @@ import { CAMERA } from '../../lib/geo'
 import { useMapViewPref } from '../settings/queries'
 import { usePhotos } from '../memories/queries'
 import Lightbox from '../memories/Lightbox'
+import Uploader from '../memories/Uploader'
 import { useVisitMeta } from './visitMeta'
 import YearScrubber from './YearScrubber'
 
@@ -58,6 +59,7 @@ export default function ConstellationPage() {
   const photoQuery = usePhotos()
   const [showPhotos, setShowPhotos] = useState(false)
   const [openPhoto, setOpenPhoto] = useState<string | null>(null)
+  const [dropping, setDropping] = useState(false)
   const geoPhotos = useMemo(
     () => (photoQuery.data ?? []).flatMap((p) => (p.lat !== null && p.lon !== null ? [{ id: p.id, lat: p.lat, lon: p.lon }] : [])),
     [photoQuery.data],
@@ -167,8 +169,25 @@ export default function ConstellationPage() {
               Photos
             </button>
           )}
+          <button
+            type="button"
+            aria-expanded={dropping}
+            onClick={() => setDropping(!dropping)}
+            className={`chrome rounded-full px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited motion-safe:transition-colors ${dropping ? 'font-medium text-text' : 'text-muted hover:text-text'}`}
+          >
+            Drop photos
+          </button>
           {visitMeta?.minYear != null && <YearScrubber min={visitMeta.minYear} value={filters.year ?? null} onChange={setYear} />}
         </div>
+        {dropping && (
+          <div className="chrome pointer-events-auto max-h-[60vh] w-96 max-w-full overflow-auto rounded-xl p-3">
+            <p className="mb-2 text-xs text-muted">
+              Photos are linked to the visit they match by location and date; the rest wait in your{' '}
+              <Link to="/memories#inbox" className="underline underline-offset-2 hover:text-text">Inbox</Link>.
+            </p>
+            <Uploader />
+          </div>
+        )}
         {showPhotos && !showList && photoQuery.isError && (
           <p role="alert" className="chrome pointer-events-auto w-80 max-w-full rounded-lg px-3 py-2 text-sm text-wishlist">Couldn't load your photos. Try reloading.</p>
         )}
