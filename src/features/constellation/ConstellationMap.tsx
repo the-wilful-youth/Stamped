@@ -20,6 +20,11 @@ import { CAMERA, loadBorders } from '../../lib/geo'
 
 // OpenFreeMap: free OpenStreetMap vector tiles, no API key. Attribution is shown by MapLibre's control.
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark'
+const ARCGIS_KEY = import.meta.env.VITE_ARCGIS_API_KEY as string | undefined
+const SATELLITE_TILES = ARCGIS_KEY
+  ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(ARCGIS_KEY)}`
+  : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+const SAT_FADE = [11, 14] // zoom where the dark map fades into imagery; labels brighten over the same range
 const FOCUS_ZOOM = 15 // street level: nearby temples and landmarks are labelled from z14
 const HIT_PX = 8 // touch-friendly slop around markers
 const MARKER_LAYERS = ['clusters', 'places', 'places-sacred']
@@ -66,7 +71,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, onPickPoint, route, photos, onOpenPhoto }: ConstellationMapProps) {
+export default function ConstellationMap({ destinations, view, selectedId, onSelect, pending, flyToSelected = false, homeSignal = 0, onPickPoint, route, photos, onOpenPhoto }: ConstellationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -152,6 +157,34 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
         }
       }
 
+      // Satellite fades in towards street zoom (where a picked search result lands) and out as you zoom back.
+      // Placed above every base road/building/land shape (they'd paint over the imagery), so only labels and markers stay on top.
+      const baseLayers = map.getStyle().layers
+      const lastShape = baseLayers.findLastIndex((l) => l.type !== 'symbol')
+      const aboveImagery = baseLayers[lastShape + 1]?.id
+      map.addSource('satellite', {
+        type: 'raster',
+        tiles: [SATELLITE_TILES],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      })
+      map.addLayer(
+        { id: 'satellite', type: 'raster', source: 'satellite', minzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 0, SAT_FADE[1], 1] } },
+        aboveImagery,
+      )
+      // Road and water names sit among the shapes in this style; lift them above the imagery too.
+      for (const l of baseLayers.slice(0, lastShape)) if (l.type === 'symbol') map.moveLayer(l.id, aboveImagery)
+      // The style's dim grey labels vanish on imagery: brighten them, with a firmer halo, as the imagery fades in.
+      for (const l of baseLayers) {
+        if (l.type !== 'symbol') continue
+        const color = map.getPaintProperty(l.id, 'text-color')
+        if (typeof color !== 'string') continue
+        map.setPaintProperty(l.id, 'text-color', ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], color, SAT_FADE[1], c.text])
+        map.setPaintProperty(l.id, 'text-halo-color', 'rgba(0,0,0,0.85)')
+        map.setPaintProperty(l.id, 'text-halo-width', ['interpolate', ['linear'], ['zoom'], SAT_FADE[0], 1, SAT_FADE[1], 1.6])
+      }
+
       // The dark style has no points of interest; add temples, landmarks, shops etc. at street zoom.
       map.addLayer({
         id: 'poi',
@@ -168,9 +201,9 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
           'symbol-sort-key': ['get', 'rank'],
         },
         paint: {
-          'text-color': ['match', ['get', 'class'], 'place_of_worship', c.sacred, c.muted],
-          'text-halo-color': c.bg,
-          'text-halo-width': 1.2,
+          'text-color': ['match', ['get', 'class'], 'place_of_worship', c.sacred, c.text],
+          'text-halo-color': 'rgba(0,0,0,0.85)',
+          'text-halo-width': 1.6,
         },
       })
 
@@ -437,6 +470,11 @@ export default function ConstellationMap({ destinations, view, selectedId, onSel
     viewRef.current = view
     mapRef.current!.flyTo(CAMERA[view])
   }, [view])
+
+  // Closing a panel (homeSignal bumps) flies back out to the globe.
+  useEffect(() => {
+    if (ready && homeSignal) mapRef.current!.flyTo(CAMERA[viewRef.current])
+  }, [homeSignal, ready])
 
   // A searched place: drop a pin and fly to street level so its neighbourhood is visible.
   useEffect(() => {
