@@ -1,7 +1,8 @@
-import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useMemo, useState, type KeyboardEvent, type RefObject } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { geocode, type PlaceSuggestion } from '../../lib/geocode'
+import { geocode, mergeSuggestions, searchCatalogPlaces, type PlaceSuggestion, type SearchableCatalogPlace } from '../../lib/geocode'
 import { CAMERA } from '../../lib/geo'
+import { useCatalogLists } from '../hotlists/queries'
 
 const MIN_CHARS = 3
 
@@ -18,8 +19,33 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
+  const catalog = useCatalogLists()
 
-  // 300 ms debounce keeps us inside Photon's fair-use limits.
+  const searchableCatalog = useMemo<SearchableCatalogPlace[]>(() => {
+    const out: SearchableCatalogPlace[] = []
+    for (const list of catalog.data ?? []) {
+      for (const p of list.places) {
+        out.push({
+          id: p.id,
+          name: p.name,
+          alternateNames: p.alternateNames,
+          region: p.region,
+          countryCode: p.countryCode,
+          lat: p.lat,
+          lon: p.lon,
+          listName: list.name,
+          listSlug: list.slug,
+          sacred: list.kind === 'sacred',
+        })
+      }
+    }
+    return out
+  }, [catalog.data])
+
+  // Instant local matches across all curated Hot Lists (including alternate names).
+  const localHits = useMemo(() => searchCatalogPlaces(text, searchableCatalog, 5), [text, searchableCatalog])
+
+  // 300 ms debounce keeps us inside Photon/Nominatim fair-use limits.
   useEffect(() => {
     const t = setTimeout(() => setQuery(text.trim()), 300)
     return () => clearTimeout(t)
@@ -32,7 +58,10 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     enabled,
     staleTime: Infinity,
   })
-  const results = enabled ? data : []
+  const results = useMemo(
+    () => mergeSuggestions(localHits, enabled ? data : [], 10),
+    [localHits, enabled, data],
+  )
   const showList = open && results.length > 0
 
   const pick = (p: PlaceSuggestion) => {
@@ -114,8 +143,16 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
               onMouseEnter={() => setActive(i)}
               className={`cursor-pointer rounded-md px-3 py-2 text-sm ${i === active ? 'bg-white/[0.06]' : ''}`}
             >
-              <span className="block text-text">{p.name}</span>
-              {p.context && <span className="block text-xs text-muted">{p.context}</span>}
+              <span className="flex items-center gap-2 text-text">
+                {p.catalogSlug && (
+                  <span
+                    aria-hidden
+                    className={`size-1.5 shrink-0 ${p.sacred ? 'rotate-45 bg-sacred' : 'rounded-full bg-visited'}`}
+                  />
+                )}
+                <span className="min-w-0 truncate">{p.name}</span>
+              </span>
+              {p.context && <span className={`block text-xs text-muted ${p.catalogSlug ? 'pl-3.5' : ''}`}>{p.context}</span>}
             </li>
           ))}
         </ul>
