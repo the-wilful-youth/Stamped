@@ -33,6 +33,22 @@ describe('seed', () => {
       'buddhist-circuit': 8,
       'tiger-reserves-india': 58,
       'maratha-military-landscapes': 12,
+      'pancharama-kshetras': 5,
+      'panch-badri': 5,
+      'panch-kailash': 5,
+      'pancha-sabhai': 5,
+      'kumbh-mela-cities': 4,
+      'navadevi-north-india': 9,
+      '64-yogini-temples': 6,
+      'jain-tirthas': 9,
+      'panj-takht': 5,
+      'famous-dargahs-india': 8,
+      'churches-basilicas-india': 8,
+      'sun-temples-india': 6,
+      'stepwells-india': 8,
+      'forts-of-rajasthan': 9,
+      'high-passes-india': 10,
+      'flagship-national-parks-india': 12,
     })
   })
 
