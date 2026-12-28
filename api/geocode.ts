@@ -14,6 +14,76 @@ export interface EdgePlaceSuggestion {
 }
 
 export const CACHE_CONTROL = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+export const RATE_LIMIT_MAX = 20
+export const RATE_LIMIT_WINDOW_SEC = 60
+const RATE_LIMIT_WINDOW_MS = RATE_LIMIT_WINDOW_SEC * 1000
+const MAX_BUCKETS = 1000 // bound memory per edge isolate
+
+const ipBuckets = new Map<string, number[]>()
+
+/** Extracts client IP from Vercel/proxy headers, falling back to 'local' in dev. */
+function clientIp(headers: Headers): string {
+  const fwd = headers.get('x-forwarded-for')
+  if (fwd) return fwd.split(',')[0].trim() || 'unknown'
+  return headers.get('x-real-ip')?.trim() || 'local'
+}
+
+/** Sliding-window in-memory limiter (best-effort per Edge isolate). */
+function checkMemoryLimit(key: string, now = Date.now()): { allowed: boolean; retryAfter: number } {
+  if (ipBuckets.size >= MAX_BUCKETS && !ipBuckets.has(key)) {
+    const oldest = ipBuckets.keys().next().value
+    if (oldest !== undefined) ipBuckets.delete(oldest)
+  }
+  const cutoff = now - RATE_LIMIT_WINDOW_MS
+  const hits = (ipBuckets.get(key) ?? []).filter((t) => t > cutoff)
+  if (hits.length >= RATE_LIMIT_MAX) {
+    ipBuckets.set(key, hits)
+    const retryAfter = Math.max(1, Math.ceil((hits[0] + RATE_LIMIT_WINDOW_MS - now) / 1000))
+    return { allowed: false, retryAfter }
+  }
+  hits.push(now)
+  ipBuckets.set(key, hits)
+  return { allowed: true, retryAfter: 0 }
+}
+
+/** Global distributed limiter via Upstash Redis REST pipeline when configured; falls back to memory. */
+async function checkRateLimit(
+  ip: string,
+  env: { upstashUrl?: string; upstashToken?: string },
+  fetchFn: typeof fetch,
+): Promise<{ allowed: boolean; retryAfter: number }> {
+  if (env.upstashUrl && env.upstashToken) {
+    const bucketKey = `rl:geocode:${ip}:${Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS)}`
+    try {
+      const base = env.upstashUrl.replace(/\/+$/, '')
+      const res = await fetchFn(`${base}/pipeline`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.upstashToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify([
+          ['INCR', bucketKey],
+          ['EXPIRE', bucketKey, RATE_LIMIT_WINDOW_SEC * 2],
+        ]),
+      })
+      if (res.ok) {
+        const json = (await res.json()) as { result?: number }[]
+        const count = Number(json?.[0]?.result ?? 0)
+        if (count > RATE_LIMIT_MAX) return { allowed: false, retryAfter: RATE_LIMIT_WINDOW_SEC }
+        return { allowed: true, retryAfter: 0 }
+      }
+    } catch {
+      // Upstash unreachable — fall through to in-memory limiter.
+    }
+  }
+  return checkMemoryLimit(ip)
+}
+
+/** Clears the in-memory rate-limit buckets (used by unit tests). */
+export function resetRateLimits(): void {
+  ipBuckets.clear()
+}
 
 // Ola gives a country name, not a code: keep only results it says are in India rather than guess.
 const isInIndia = (secondary: string) => secondary.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).at(-1) === 'india'
@@ -30,7 +100,8 @@ function parseOlaAutocomplete(json: unknown): EdgePlaceSuggestion[] {
     if (!name || typeof lat !== 'number' || typeof lon !== 'number') return []
     const secondary = typeof fmt?.secondary_text === 'string' ? fmt.secondary_text.trim() : ''
     if (!isInIndia(secondary)) return []
-    const parts = secondary.split(',').map((s) => s.trim()).filter(Boolean)
+    // Ola ends with "…, Uttarakhand, 249180, India": skip the PIN code so the state is the region.
+    const parts = secondary.split(',').map((s) => s.trim()).filter((s) => s && !/^\d+$/.test(s))
     const region = parts.length >= 2 ? parts[parts.length - 2].slice(0, 200) : null
     return [{ name: name.slice(0, 200), region, context: secondary, countryCode: 'IN', lat, lon, osmRef: null }]
   })
@@ -66,9 +137,16 @@ function isAllowedOrigin(reqUrl: string, headers: Headers): boolean {
   }
 }
 
+export interface GeocodeEnv {
+  olaKey?: string
+  locationIqKey?: string
+  upstashUrl?: string
+  upstashToken?: string
+}
+
 export async function handleGeocode(
   reqUrl: string,
-  env: { olaKey?: string; locationIqKey?: string },
+  env: GeocodeEnv,
   fetchFn: typeof fetch = fetch,
   headers: Headers = new Headers(),
 ): Promise<Response> {
@@ -80,6 +158,17 @@ export async function handleGeocode(
   const india = u.searchParams.get('india') === '1'
   if (q.length < 3 || q.length > 120) {
     return Response.json({ error: 'invalid query' }, { status: 400, headers: { 'Cache-Control': 'no-store' } })
+  }
+
+  // Only rate-limit when a provider key is configured so unconfigured 204s stay instant.
+  if (env.olaKey || env.locationIqKey) {
+    const rl = await checkRateLimit(clientIp(headers), env, fetchFn)
+    if (!rl.allowed) {
+      return Response.json(
+        { error: 'rate limit exceeded' },
+        { status: 429, headers: { 'Cache-Control': 'no-store', 'Retry-After': String(rl.retryAfter) } },
+      )
+    }
   }
 
   // Prefer Ola Maps for India-focused searches when configured.
@@ -128,6 +217,8 @@ export default function handler(req: Request) {
     {
       olaKey: process.env.OLA_MAPS_API_KEY,
       locationIqKey: process.env.LOCATIONIQ_API_KEY,
+      upstashUrl: process.env.UPSTASH_REDIS_REST_URL,
+      upstashToken: process.env.UPSTASH_REDIS_REST_TOKEN,
     },
     fetch,
     req.headers,

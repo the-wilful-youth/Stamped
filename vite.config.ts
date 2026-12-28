@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { loadEnv } from 'vite'
 import { configDefaults, defineConfig } from 'vitest/config'
 
 // Link previews need an absolute og:image URL. Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time;
@@ -21,6 +22,23 @@ export default defineConfig({
           this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` })
         }
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\n# Same signal as thewilfulyouth.dev: allow search and AI answers, not AI training.\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}` })
+      },
+    },
+    {
+      // Dev only: serve /api/geocode with the same handler Vercel runs, using keys from .env.local.
+      name: 'dev-geocode-api',
+      apply: 'serve',
+      configureServer(server) {
+        const env = loadEnv(server.config.mode, process.cwd(), '')
+        server.middlewares.use('/api/geocode', async (req, res) => {
+          const headers = new Headers()
+          for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v)
+          const { handleGeocode } = (await server.ssrLoadModule('/api/geocode.ts')) as typeof import('./api/geocode.ts')
+          const r: Response = await handleGeocode(`http://${req.headers.host}${req.originalUrl}`, { olaKey: env.OLA_MAPS_API_KEY, locationIqKey: env.LOCATIONIQ_API_KEY }, fetch, headers)
+          res.statusCode = r.status
+          r.headers.forEach((v, k) => res.setHeader(k, v))
+          res.end(Buffer.from(await r.arrayBuffer()))
+        })
       },
     },
     react(),
