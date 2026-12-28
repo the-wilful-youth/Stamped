@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
-import { CACHE_CONTROL, handleGeocode } from './geocode'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { CACHE_CONTROL, RATE_LIMIT_MAX, handleGeocode, resetRateLimits } from './geocode'
 
 const fakeFetch = (status: number, body: unknown) =>
   (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch
 
 describe('/api/geocode', () => {
+  beforeEach(() => resetRateLimits())
   it('returns 204 no-store when no provider keys are configured', async () => {
     const res = await handleGeocode('https://stamped.example/api/geocode?q=varanasi&india=1', {})
     expect(res.status).toBe(204)
@@ -31,7 +32,7 @@ describe('/api/geocode', () => {
       predictions: [
         {
           description: 'Kashi Vishwanath, Varanasi, Uttar Pradesh, India',
-          structured_formatting: { main_text: 'Kashi Vishwanath', secondary_text: 'Varanasi, Uttar Pradesh, India' },
+          structured_formatting: { main_text: 'Kashi Vishwanath', secondary_text: 'Varanasi, Uttar Pradesh, 221001, India' },
           geometry: { location: { lat: 25.3108, lng: 83.0106 } },
         },
         {
@@ -83,5 +84,33 @@ describe('/api/geocode', () => {
     expect(json.provider).toBe('locationiq')
     expect(json.results).toHaveLength(1)
     expect(json.results[0]).toMatchObject({ name: 'Taj Mahal', countryCode: 'IN', region: 'Uttar Pradesh' })
+  })
+
+  it('enforces the per-IP in-memory rate limit with 429 and Retry-After', async () => {
+    const hdrs = new Headers({ 'x-forwarded-for': '203.0.113.10' })
+    for (let i = 0; i < RATE_LIMIT_MAX; i++) {
+      const res = await handleGeocode('https://stamped.example/api/geocode?q=varanasi&india=1', { locationIqKey: 'k' }, fakeFetch(200, []), hdrs)
+      expect(res.status).toBe(200)
+    }
+    const blocked = await handleGeocode('https://stamped.example/api/geocode?q=varanasi&india=1', { locationIqKey: 'k' }, fakeFetch(200, []), hdrs)
+    expect(blocked.status).toBe(429)
+    expect(blocked.headers.get('Cache-Control')).toBe('no-store')
+    expect(Number(blocked.headers.get('Retry-After'))).toBeGreaterThan(0)
+  })
+
+  it('uses Upstash Redis REST pipeline when configured', async () => {
+    const mockFetch = (async (url: string) => {
+      if (url.includes('/pipeline')) return new Response(JSON.stringify([{ result: RATE_LIMIT_MAX + 1 }, { result: 1 }]), { status: 200 })
+      throw new Error('upstream should not be called when rate-limited')
+    }) as unknown as typeof fetch
+
+    const res = await handleGeocode(
+      'https://stamped.example/api/geocode?q=varanasi&india=1',
+      { locationIqKey: 'k', upstashUrl: 'https://redis.upstash.io', upstashToken: 'tok' },
+      mockFetch,
+      new Headers({ 'x-forwarded-for': '198.51.100.5' }),
+    )
+    expect(res.status).toBe(429)
+    expect(res.headers.get('Retry-After')).toBe('60')
   })
 })

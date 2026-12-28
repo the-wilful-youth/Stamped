@@ -205,16 +205,14 @@ async function fetchPhoton(query: string, signal: AbortSignal | undefined, near:
 export async function geocode(query: string, signal?: AbortSignal, near?: [number, number]): Promise<PlaceSuggestion[]> {
   const india = isNearIndia(near)
 
-  if (!import.meta.env.DEV) {
-    try {
-      const proxyRes = await fetch(`/api/geocode?${new URLSearchParams({ q: query, india: india ? '1' : '0' })}`, { signal })
-      if (proxyRes.ok && proxyRes.status !== 204) {
-        const validated = parseProxyResults(await proxyRes.json())
-        if (validated.length > 0) return validated
-      }
-    } catch {
-      // Edge proxy unconfigured or offline — fall through to Photon.
+  try {
+    const proxyRes = await fetch(`/api/geocode?${new URLSearchParams({ q: query, india: india ? '1' : '0' })}`, { signal })
+    if (proxyRes.ok && proxyRes.status !== 204) {
+      const validated = parseProxyResults(await proxyRes.json())
+      if (validated.length > 0) return validated
     }
+  } catch {
+    // Edge proxy unconfigured or offline — fall through to Photon.
   }
 
   const enResults = await fetchPhoton(query, signal, near, 'en')

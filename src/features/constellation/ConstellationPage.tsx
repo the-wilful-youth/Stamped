@@ -63,8 +63,16 @@ export default function ConstellationPage() {
     [photoQuery.data],
   )
   const selected = all.find((d) => d.id === selectedId)
-  const close = useCallback(() => setSelectedId(null), [])
-  const cancelAdd = useCallback(() => setPending(null), [])
+  // Closing a panel (✕ or Escape) zooms back out to the globe; saving or clicking the map doesn't.
+  const [homeSignal, setHomeSignal] = useState(0)
+  const close = useCallback(() => {
+    setSelectedId(null)
+    setHomeSignal((n) => n + 1)
+  }, [])
+  const cancelAdd = useCallback(() => {
+    setPending(null)
+    setHomeSignal((n) => n + 1)
+  }, [])
   const pick = (p: PlaceSuggestion) => {
     setSelectedId(null)
     setPending(p)
@@ -118,6 +126,7 @@ export default function ConstellationPage() {
             view={view}
             selectedId={selectedId}
             onSelect={setSelectedId}
+            homeSignal={homeSignal}
             pending={pending}
             onPickPoint={pinning ? pinAt : undefined}
             photos={showPhotos ? geoPhotos : undefined}
