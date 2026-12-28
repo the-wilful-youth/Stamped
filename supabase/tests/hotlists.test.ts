@@ -26,7 +26,7 @@ describe('seed', () => {
       'panch-bhuta-sthalams': 5,
       'navagraha-temples': 9,
       'unesco-india': 45,
-      '51-shakti-peethas': 47,
+      '51-shakti-peethas': 48,
       '108-shakti-peethas': 29,
       '108-divya-desams': 103,
       'arupadai-veedu': 6,
