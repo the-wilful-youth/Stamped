@@ -154,6 +154,7 @@ docs/
 
 - Street-level tiles: [OpenFreeMap](https://openfreemap.org/) © OpenMapTiles, data © OpenStreetMap contributors.
 - Place search: [Photon](https://photon.komoot.io/) (OpenStreetMap).
+- Hot List site towns (`places.city`, migration 0036): reverse-geocoded once with [Nominatim](https://nominatim.org/), data © OpenStreetMap contributors (ODbL).
 - Country borders: tile borders are hidden and replaced with [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 0 Countries, **India point-of-view** edition (`ne_10m_admin_0_countries_ind`, v5.1.1, public domain), simplified with `mapshaper`:
 
 ```sh

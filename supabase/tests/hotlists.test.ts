@@ -13,6 +13,11 @@ beforeAll(async () => {
 })
 
 describe('seed', () => {
+  it('gives every catalogue site a town or district', async () => {
+    const rows = await as<{ n: number }>(A, `select count(*)::int as n from places where city is null`)
+    expect(rows[0].n).toBe(0)
+  })
+
   it('loads every list with the expected number of sites', async () => {
     const rows = await as<{ slug: string; n: number }>(A, `select c.slug, count(cp.place_id)::int as n from collections c left join collection_places cp on cp.collection_id = c.id group by c.slug order by c.slug`)
     expect(Object.fromEntries(rows.map((r) => [r.slug, r.n]))).toEqual({
