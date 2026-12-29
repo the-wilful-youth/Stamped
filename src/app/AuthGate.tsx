@@ -61,7 +61,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   if (window.location.pathname === '/terms') return <TermsPage />
   // Public read-only journey links (revocable tokens); never shows anything else of the owner's atlas.
   if (window.location.pathname.startsWith('/share/')) return <SharedTripPage />
-  if (window.location.pathname.startsWith('/atlas/')) return <SharedAtlasPage /> // opt-in public atlas link
+  if (window.location.pathname.startsWith('/atlas/') || window.location.pathname.startsWith('/u/')) return <SharedAtlasPage /> // opt-in public atlas link
   if (confirmLink) return <ConfirmLinkPage link={confirmLink} />
   if (session === undefined) return <PageLoading />
   if (!session) return <SignIn initialError={authError} />

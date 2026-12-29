@@ -176,7 +176,8 @@ export function parseReverse(json: unknown, lat: number, lon: number): PlaceSugg
 }
 
 export async function reverseGeocode(lat: number, lon: number, signal?: AbortSignal): Promise<PlaceSuggestion | null> {
-  const url = `https://photon.komoot.io/reverse?${new URLSearchParams({ lat: String(lat), lon: String(lon), limit: '1', lang: 'en' })}`
+  // radius 10 km: the default finds nothing in rural India (e.g. 22°N 80°E), the very places pins are for; open sea still returns nothing.
+  const url = `https://photon.komoot.io/reverse?${new URLSearchParams({ lat: String(lat), lon: String(lon), limit: '1', lang: 'en', radius: '10' })}`
   const res = await fetch(url, { signal })
   if (!res.ok) throw new Error(`Lookup failed (${res.status})`)
   return parseReverse(await res.json(), lat, lon)

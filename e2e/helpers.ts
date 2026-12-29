@@ -2,6 +2,14 @@ import { test as base, expect, type Page } from '@playwright/test'
 
 export { expect }
 
+// Loaded here, not in playwright.config.ts: the config imports this file, so imports run before its own code,
+// and hasCredentials below is cached at first import. Shell variables still win.
+try {
+  process.loadEnvFile('.env.local')
+} catch {
+  // no .env.local (e.g. CI): use the shell environment only
+}
+
 export const AUTH_FILE = 'e2e/.auth/user.json'
 export const hasCredentials = Boolean(process.env.E2E_EMAIL && process.env.E2E_PASSWORD)
 export const NO_CREDENTIALS = 'Set E2E_EMAIL and E2E_PASSWORD (a dedicated test account) to run signed-in tests'

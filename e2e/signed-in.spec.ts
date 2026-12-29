@@ -28,7 +28,7 @@ test('add a place by pin drop, open it, then remove it', async ({ page }) => {
   const panel = page.getByRole('complementary', { name: 'New pin' })
   const lookupFailed = page.getByText(/Couldn't (identify a country|look up that spot)/)
   await expect(panel.or(lookupFailed)).toBeVisible({ timeout: 20_000 })
-  test.skip(await lookupFailed.isVisible(), `Pin reverse lookup (Photon) failed: ${await lookupFailed.textContent()}`)
+  if (await lookupFailed.isVisible()) test.skip(true, `Pin reverse lookup (Photon) failed: ${await lookupFailed.textContent()}`)
 
   await panel.getByLabel('Name').fill(name)
   await panel.getByRole('button', { name: "I've been here" }).click()
@@ -52,7 +52,7 @@ test('add a place by pin drop, open it, then remove it', async ({ page }) => {
 
 test('every nav item opens its page', async ({ page }) => {
   await page.goto('/')
-  for (const label of ['My Constellation', 'To Visit', 'Journeys', 'Memories', 'Hot Lists', 'Statistics', 'Settings']) {
+  for (const label of ['My Constellation', 'To Visit', 'Journeys', 'Memories', 'My Lists', 'Statistics', 'Settings']) {
     await mainNav(page).getByRole('link', { name: label }).click()
     await expect(page.getByRole('heading', { level: 1, name: label })).toBeAttached({ timeout: 15_000 })
     await expect(page.getByRole('heading', { name: 'Something went wrong' })).toHaveCount(0)
@@ -80,10 +80,10 @@ test('create a journey, open it, then archive it', async ({ page }) => {
 })
 
 test('hot lists render and a list opens with its progress', async ({ page }) => {
-  await page.goto('/hot-lists')
+  await page.goto('/hot-lists?tab=hot-lists') // the default tab is My Lists, empty for a fresh account
   const first = page.getByRole('main').getByRole('listitem').getByRole('heading', { level: 2 }).getByRole('link').first()
   await expect(first).toBeVisible({ timeout: 15_000 })
-  const listName = (await first.textContent())!.trim()
+  const listName = (await first.locator('span').first().textContent())!.trim() // the link also holds an aria-hidden arrow
   await first.click()
   await expect(page.getByRole('heading', { level: 1, name: listName })).toBeVisible()
   await expect(page.getByRole('progressbar', { name: `${listName} progress` })).toBeVisible()
@@ -96,4 +96,35 @@ test('settings shows storage and export sections', async ({ page }) => {
   await expect(page.getByRole('progressbar', { name: 'Photo storage used' }).or(page.getByText("Couldn't load storage use."))).toBeVisible({ timeout: 15_000 })
   await expect(page.getByText("Couldn't load storage use.")).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Your data' })).toBeVisible()
+})
+
+test('public atlas link and custom /u/ link work signed out, and stop when turned off', async ({ page, browser }) => {
+  const handle = `e2e-${Date.now().toString(36)}`
+  const section = page.getByRole('region', { name: 'Public atlas link' })
+  await page.goto('/settings')
+  await expect(section.getByRole('button', { name: /Create public link|Turn off/ })).toBeVisible({ timeout: 15_000 })
+  if (await section.getByRole('button', { name: 'Turn off' }).isVisible()) await section.getByRole('button', { name: 'Turn off' }).click()
+
+  await section.getByRole('button', { name: 'Create public link' }).click()
+  const tokenUrl = await section.getByLabel('Public atlas link').inputValue()
+  expect(tokenUrl).toMatch(/\/atlas\/[\w-]{16,}$/)
+  await section.getByLabel('Custom link (optional)').fill(handle.toUpperCase()) // saved lowercased
+  await section.getByRole('button', { name: 'Save' }).click()
+  await expect(section.getByRole('link', { name: new RegExp(`/u/${handle}$`) })).toBeVisible()
+
+  // A visitor with no session.
+  const visitor = await browser.newContext({ baseURL: 'http://localhost:5173', storageState: { cookies: [], origins: [] } })
+  const v = await visitor.newPage()
+  await v.goto(`/u/${handle}`)
+  await expect(v.getByRole('heading', { level: 1, name: `${handle}'s atlas` })).toBeVisible({ timeout: 15_000 })
+  await v.goto(tokenUrl)
+  await expect(v.getByRole('heading', { level: 1, name: 'A shared atlas' })).toBeVisible({ timeout: 15_000 })
+
+  await section.getByRole('button', { name: 'Turn off' }).click()
+  await expect(section.getByRole('button', { name: 'Create public link' })).toBeVisible()
+  for (const url of [`/u/${handle}`, tokenUrl]) {
+    await v.goto(url)
+    await expect(v.getByText("This link isn't valid or was turned off.")).toBeVisible({ timeout: 15_000 })
+  }
+  await visitor.close()
 })
