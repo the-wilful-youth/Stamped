@@ -14,6 +14,8 @@ export interface EdgePlaceSuggestion {
 }
 
 export const CACHE_CONTROL = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+/** Upstream calls give up after this, and the caller's existing fallback runs (memory limiter, Photon, a 502). */
+export const UPSTREAM_TIMEOUT_MS = 8000
 export const RATE_LIMIT_MAX = 20
 export const RATE_LIMIT_WINDOW_SEC = 60
 const RATE_LIMIT_WINDOW_MS = RATE_LIMIT_WINDOW_SEC * 1000
@@ -61,6 +63,7 @@ export async function checkRateLimit(
       const base = env.upstashUrl.replace(/\/+$/, '')
       const res = await fetchFn(`${base}/pipeline`, {
         method: 'POST',
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
         headers: {
           Authorization: `Bearer ${env.upstashToken}`,
           'Content-Type': 'application/json',
@@ -178,7 +181,7 @@ export async function handleGeocode(
   if (env.olaKey && india) {
     const apiUrl = `https://api.olamaps.io/places/v1/autocomplete?${new URLSearchParams({ input: q, api_key: env.olaKey })}`
     try {
-      const res = await fetchFn(apiUrl)
+      const res = await fetchFn(apiUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })
       const results = res.ok ? parseOlaAutocomplete(await res.json()) : []
       if (results.length > 0) {
         return Response.json({ provider: 'ola', results }, { headers: { 'Cache-Control': CACHE_CONTROL } })
@@ -198,7 +201,7 @@ export async function handleGeocode(
     }
     const apiUrl = `https://us1.locationiq.com/v1/search?${new URLSearchParams(params)}`
     try {
-      const res = await fetchFn(apiUrl)
+      const res = await fetchFn(apiUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })
       if (res.ok) {
         const results = parseLocationIq(await res.json())
         return Response.json({ provider: 'locationiq', results }, { headers: { 'Cache-Control': CACHE_CONTROL } })

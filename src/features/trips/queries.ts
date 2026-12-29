@@ -52,7 +52,8 @@ const toPlace = (d: Row): Place => ({
   lat: d.lat as number,
   lon: d.lon as number,
 })
-const toTrip = (r: Row): Trip => ({
+/** A trip row with its stops: stop count and route in stop order, skipping a stop whose place is gone. */
+export const toTrip = (r: Row): Trip => ({
   id: r.id as string,
   name: r.name as string,
   status: r.status as TripStatus,
@@ -64,7 +65,7 @@ const toTrip = (r: Row): Trip => ({
     return { stopCount: stops.length, route: stops.flatMap((s) => (s.destinations ? [s.destinations.name] : [])) }
   })(),
 })
-const toVisit = (r: Row): TripVisit => ({
+export const toVisit = (r: Row): TripVisit => ({
   id: r.id as string,
   startDate: r.start_date as string | null,
   precision: r.date_precision as DatePrecision,

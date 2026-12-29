@@ -10,7 +10,12 @@ export const CACHE_CONTROL = 'public, max-age=300, s-maxage=86400, stale-while-r
 
 export async function handle(url: string | undefined, key: string | undefined, fetchFn: typeof fetch = fetch): Promise<Response> {
   if (!url || !key) return Response.json({ error: 'not configured' }, { status: 500, headers: { 'Cache-Control': 'no-store' } })
-  const res = await fetchFn(`${url}/rest/v1/collections?select=${CATALOG_SELECT}&order=sort`, { headers: { apikey: key } })
+  let res: Response
+  try {
+    res = await fetchFn(`${url}/rest/v1/collections?select=${CATALOG_SELECT}&order=sort`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) })
+  } catch {
+    return Response.json({ error: 'upstream unreachable' }, { status: 502, headers: { 'Cache-Control': 'no-store' } })
+  }
   // Never cache a failure: the client falls back to querying Supabase directly.
   if (!res.ok) return Response.json({ error: `upstream ${res.status}` }, { status: 502, headers: { 'Cache-Control': 'no-store' } })
   return new Response(await res.text(), { headers: { 'Content-Type': 'application/json', 'Cache-Control': CACHE_CONTROL } })

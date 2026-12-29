@@ -5,8 +5,11 @@ import { supabase } from '../lib/supabase'
 import { useSession } from './session'
 import { shouldRemind } from './remindRule'
 
-async function count(table: string) {
-  const { count, error } = await supabase.from(table).select('*', { count: 'exact', head: true })
+async function count(table: 'destinations' | 'photos') {
+  let q = supabase.from(table).select('*', { count: 'exact', head: true })
+  // Removing a place archives it; only places still on the map count as something worth backing up.
+  if (table === 'destinations') q = q.is('archived_at', null)
+  const { count, error } = await q
   if (error) throw error
   return count ?? 0
 }

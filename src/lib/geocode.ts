@@ -175,10 +175,13 @@ export function parseReverse(json: unknown, lat: number, lon: number): PlaceSugg
   return null
 }
 
+/** A stalled lookup gives up after 8 s (patchy signal would otherwise leave "Looking up…" up forever), or when the caller cancels. */
+const withTimeout = (signal?: AbortSignal) => (signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000))
+
 export async function reverseGeocode(lat: number, lon: number, signal?: AbortSignal): Promise<PlaceSuggestion | null> {
   // radius 10 km: the default finds nothing in rural India (e.g. 22°N 80°E), the very places pins are for; open sea still returns nothing.
   const url = `https://photon.komoot.io/reverse?${new URLSearchParams({ lat: String(lat), lon: String(lon), limit: '1', lang: 'en', radius: '10' })}`
-  const res = await fetch(url, { signal })
+  const res = await fetch(url, { signal: withTimeout(signal) })
   if (!res.ok) throw new Error(`Lookup failed (${res.status})`)
   return parseReverse(await res.json(), lat, lon)
 }
@@ -192,7 +195,7 @@ async function fetchPhoton(query: string, signal: AbortSignal | undefined, near:
     params.lat = String(near[1])
     params.zoom = '5'
   }
-  const res = await fetch(`https://photon.komoot.io/api/?${new URLSearchParams(params)}`, { signal })
+  const res = await fetch(`https://photon.komoot.io/api/?${new URLSearchParams(params)}`, { signal: withTimeout(signal) })
   if (!res.ok) throw new Error(`Search failed (${res.status})`)
   return parsePhoton(await res.json())
 }
@@ -207,7 +210,7 @@ export async function geocode(query: string, signal?: AbortSignal, near?: [numbe
   const india = isNearIndia(near)
 
   try {
-    const proxyRes = await fetch(`/api/geocode?${new URLSearchParams({ q: query, india: india ? '1' : '0' })}`, { signal })
+    const proxyRes = await fetch(`/api/geocode?${new URLSearchParams({ q: query, india: india ? '1' : '0' })}`, { signal: withTimeout(signal) })
     if (proxyRes.ok && proxyRes.status !== 204) {
       const validated = parseProxyResults(await proxyRes.json())
       if (validated.length > 0) return validated

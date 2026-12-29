@@ -204,7 +204,7 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
         </p>
       )}
       {p.verification === 'verified' && p.notes && <p className="mt-3 text-xs leading-relaxed text-muted">{p.notes}</p>}
-      <p className="mt-1.5 text-xs text-muted/80">Location: {p.source}</p>
+      <p className="mt-1.5 text-xs text-muted">Location: {p.source}</p>
 
       {nearby && !dismissed && (
         <div role="group" aria-label={`Suggested match for ${p.name}`} className="mt-3 rounded-xl bg-elevated p-3 shadow-[inset_0_0_0_1px_var(--color-line)]">

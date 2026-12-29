@@ -36,7 +36,7 @@ const BUCKET = 'photos'
 export const bucket = () => supabase.storage.from(BUCKET)
 
 /** All photos, newest taken first (undated last). Place pages filter this same list, so every view shares one cache. */
-interface PhotoRow {
+export interface PhotoRow {
   id: string
   user_id: string
   original_name: string | null
@@ -60,26 +60,31 @@ export function usePhotos() {
     queryFn: async (): Promise<Photo[]> => {
       // Paged past PostgREST's 1,000-row cap by id, then put back in display order.
       const rows = await fetchAll('photos', 'id, user_id, original_name, original_ext, width, height, taken_at, created_at, lat, lon, caption, favourite, storage_provider, drive_file_id, photo_links(id, destination_id)', 'id')
-      const data = rows as unknown as PhotoRow[]
-      data.sort((a, b) => (b.taken_at ?? '').localeCompare(a.taken_at ?? '') || b.created_at.localeCompare(a.created_at))
-      return data.map((r) => ({
-        id: r.id,
-        userId: r.user_id,
-        originalName: r.original_name,
-        originalExt: r.original_ext,
-        width: r.width,
-        height: r.height,
-        takenAt: r.taken_at,
-        lat: r.lat,
-        lon: r.lon,
-        caption: r.caption,
-        favourite: r.favourite,
-        storageProvider: r.storage_provider ?? 'supabase',
-        driveFileId: r.drive_file_id ?? null,
-        links: r.photo_links.map((l) => ({ id: l.id, destinationId: l.destination_id })),
-      }))
+      return toPhotos(rows as unknown as PhotoRow[])
     },
   })
+}
+
+/** Newest taken first, undated last, then newest uploaded. */
+export function toPhotos(rows: PhotoRow[]): Photo[] {
+  return [...rows]
+    .sort((a, b) => (b.taken_at ?? '').localeCompare(a.taken_at ?? '') || b.created_at.localeCompare(a.created_at))
+    .map((r) => ({
+      id: r.id,
+      userId: r.user_id,
+      originalName: r.original_name,
+      originalExt: r.original_ext,
+      width: r.width,
+      height: r.height,
+      takenAt: r.taken_at,
+      lat: r.lat,
+      lon: r.lon,
+      caption: r.caption,
+      favourite: r.favourite,
+      storageProvider: r.storage_provider ?? 'supabase',
+      driveFileId: r.drive_file_id ?? null,
+      links: r.photo_links.map((l) => ({ id: l.id, destinationId: l.destination_id })),
+    }))
 }
 
 // Per-path cache, so adding one photo doesn't re-sign (and reload) every thumbnail on screen.
@@ -162,19 +167,31 @@ export function useMemories() {
     queryFn: async (): Promise<Memory[]> => {
       const { data, error } = await supabase.from('memories').select('id, title, body, memory_date, destination_id, created_at, memory_photos(photo_id)')
       if (error) throw error
-      const list = data.map((r) => ({
-        id: r.id,
-        title: r.title,
-        body: r.body,
-        date: r.memory_date,
-        destinationId: r.destination_id,
-        createdAt: r.created_at,
-        photoIds: (r.memory_photos as { photo_id: string }[]).map((m) => m.photo_id),
-      }))
-      const key = (m: Memory) => m.date ?? m.createdAt.slice(0, 10)
-      return list.sort((a, b) => key(b).localeCompare(key(a)) || b.createdAt.localeCompare(a.createdAt))
+      return toMemories(data)
     },
   })
+}
+
+export type MemoryRow = { id: string; title: string | null; body: string | null; memory_date: string | null; destination_id: string | null; created_at: string; memory_photos: unknown }
+
+/** Newest first by the memory's own date, or the day it was written when it has none. */
+export function toMemories(rows: MemoryRow[]): Memory[] {
+  const list = rows.map((r) => ({
+    id: r.id,
+    title: r.title,
+    body: r.body,
+    date: r.memory_date,
+    destinationId: r.destination_id,
+    createdAt: r.created_at,
+    photoIds: (r.memory_photos as { photo_id: string }[]).map((m) => m.photo_id),
+  }))
+  const key = (m: Memory) => m.date ?? m.createdAt.slice(0, 10)
+  return list.sort((a, b) => key(b).localeCompare(key(a)) || b.createdAt.localeCompare(a.createdAt))
+}
+
+/** Photos to link and unlink when a memory is saved: only what changed, so a failure midway never drops kept photos. */
+export function photoChanges(previous: string[], next: string[]) {
+  return { added: next.filter((id) => !previous.includes(id)), removed: previous.filter((id) => !next.includes(id)) }
 }
 
 export interface MemoryInput {
@@ -195,9 +212,7 @@ export const useSaveMemory = () =>
         ? await supabase.from('memories').update(row).eq('id', m.id).select('id').single()
         : await supabase.from('memories').insert(row).select('id').single()
       if (error) throw error
-      // Only touch what changed, so a failure midway never drops photos the user kept.
-      const added = m.photoIds.filter((id) => !m.previousPhotoIds.includes(id))
-      const removed = m.previousPhotoIds.filter((id) => !m.photoIds.includes(id))
+      const { added, removed } = photoChanges(m.previousPhotoIds, m.photoIds)
       if (removed.length) {
         const res = await supabase.from('memory_photos').delete().eq('memory_id', data.id).in('photo_id', removed)
         if (res.error) throw res.error

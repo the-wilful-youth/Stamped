@@ -35,7 +35,7 @@ export interface HotList {
   placeIds: { id: string }[]
 }
 
-type CatalogRow = {
+export type CatalogRow = {
   id: string
   slug: string
   name: string
@@ -45,7 +45,7 @@ type CatalogRow = {
   collection_places: { position: number; places: Record<string, unknown> }[]
 }
 
-const toPlace = (p: Record<string, unknown>): CatalogPlace => ({
+export const toPlace = (p: Record<string, unknown>): CatalogPlace => ({
   id: p.id as string,
   slug: p.slug as string,
   name: p.name as string,
@@ -83,46 +83,44 @@ const offline = { networkMode: 'always' as const, retry: (n: number, e: unknown)
 // One cached query feeds every catalogue hook; system data that changes only with a migration.
 const catalogQuery = (userId: string | undefined) => ({ queryKey: ['hot-lists'], queryFn: () => withOfflineCopy('hot-lists', userId, fetchCatalog), staleTime: Infinity, ...offline })
 
+export const selectHotLists = (rows: CatalogRow[]): HotList[] =>
+  rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    description: r.description,
+    source: r.source_reference,
+    kind: r.kind ?? 'sacred',
+    placeIds: r.collection_places.map((cp) => ({ id: cp.places.id as string })),
+  }))
+
+/** Each list with its sites in list order (`position`), not the order the rows arrived in. */
+export const selectCatalogLists = (rows: CatalogRow[]) =>
+  rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    kind: (r.kind ?? 'sacred') as 'sacred' | 'other',
+    places: [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places)),
+  }))
+
+export const selectHotList = (rows: CatalogRow[], slug: string) => {
+  const r = rows.find((x) => x.slug === slug)
+  if (!r) return null
+  const places = [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places))
+  return { id: r.id, name: r.name, description: r.description, source: r.source_reference, places }
+}
+
 export function useHotLists() {
-  return useQuery({
-    ...catalogQuery(useUserId()),
-    select: (rows): HotList[] =>
-      rows.map((r) => ({
-        id: r.id,
-        slug: r.slug,
-        name: r.name,
-        description: r.description,
-        source: r.source_reference,
-        kind: r.kind ?? 'sacred',
-        placeIds: r.collection_places.map((cp) => ({ id: cp.places.id as string })),
-      })),
-  })
+  return useQuery({ ...catalogQuery(useUserId()), select: selectHotLists })
 }
 
 export function useCatalogLists() {
-  return useQuery({
-    ...catalogQuery(useUserId()),
-    select: (rows) =>
-      rows.map((r) => ({
-        id: r.id,
-        slug: r.slug,
-        name: r.name,
-        kind: (r.kind ?? 'sacred') as 'sacred' | 'other',
-        places: [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places)),
-      })),
-  })
+  return useQuery({ ...catalogQuery(useUserId()), select: selectCatalogLists })
 }
 
 export function useHotList(slug: string) {
-  return useQuery({
-    ...catalogQuery(useUserId()),
-    select: (rows) => {
-      const r = rows.find((x) => x.slug === slug)
-      if (!r) return null
-      const places = [...r.collection_places].sort((a, b) => a.position - b.position).map((cp) => toPlace(cp.places))
-      return { id: r.id, name: r.name, description: r.description, source: r.source_reference, places }
-    },
-  })
+  return useQuery({ ...catalogQuery(useUserId()), select: (rows) => selectHotList(rows, slug) })
 }
 
 /** Your places linked to catalogue sites, plus visits queued offline (listed last, so they count over an older status). */
@@ -145,11 +143,14 @@ export function useLinkedDestinations() {
         }))
       }),
   })
-  const data = useMemo(
-    () => (q.data && queued.length ? [...q.data, ...queued.map((v): LinkedDestination => ({ id: `queued:${v.id}`, name: v.name, lat: v.lat, lon: v.lon, placeId: v.placeId, status: v.status }))] : q.data),
-    [q.data, queued],
-  )
+  const data = useMemo(() => (q.data ? withQueued(q.data, queued) : q.data), [q.data, queued])
   return { ...q, data }
+}
+
+/** Visits queued offline join the user's places last, so listProgress counts them over any older status for that site. */
+export function withQueued(linked: LinkedDestination[], queued: QueuedVisit[]): LinkedDestination[] {
+  if (!queued.length) return linked
+  return [...linked, ...queued.map((v): LinkedDestination => ({ id: `queued:${v.id}`, name: v.name, lat: v.lat, lon: v.lon, placeId: v.placeId, status: v.status }))]
 }
 
 export function useFollows() {
@@ -179,6 +180,28 @@ export function useToggleFollow() {
   })
 }
 
+export type CatalogPlaceWrite = { placeId: string; status: 'visited' | 'wishlist'; date: string | null; place?: { name: string; lat: number; lon: number } }
+
+/**
+ * Sends a visit or wish; with no connection, and when the site's details are known, saves it on this device instead.
+ * A server refusal (or no details to queue with, or no user) still throws, so the caller shows it.
+ */
+export async function recordCatalogPlace(
+  v: CatalogPlaceWrite,
+  userId: string | undefined,
+  send: (v: CatalogPlaceWrite) => Promise<void>,
+  queue: (userId: string, v: Omit<QueuedVisit, 'id' | 'queuedAt'>) => Promise<void>,
+): Promise<'saved' | 'queued'> {
+  try {
+    await send(v)
+    return 'saved'
+  } catch (err) {
+    if (!userId || !v.place || !isOfflineError(err)) throw err
+    await queue(userId, { placeId: v.placeId, status: v.status, date: v.date, ...v.place })
+    return 'queued'
+  }
+}
+
 /** Sends one catalogue visit or wish; also how queued offline visits are sent. */
 export async function sendCatalogPlace(v: Pick<QueuedVisit, 'placeId' | 'status' | 'date'>) {
   const { error } = await supabase.rpc('add_catalog_place', { p_place_id: v.placeId, p_status: v.status, p_visit_date: v.date })
@@ -195,16 +218,7 @@ export function useAddCatalogPlace() {
   const toast = useToast()
   return useMutation({
     networkMode: 'always', // never pause offline: the mutation itself decides to queue
-    mutationFn: async (v: { placeId: string; status: 'visited' | 'wishlist'; date: string | null; place?: { name: string; lat: number; lon: number } }): Promise<'saved' | 'queued'> => {
-      try {
-        await sendCatalogPlace(v)
-        return 'saved'
-      } catch (err) {
-        if (!userId || !v.place || !isOfflineError(err)) throw err
-        await enqueue(userId, { placeId: v.placeId, status: v.status, date: v.date, ...v.place })
-        return 'queued'
-      }
-    },
+    mutationFn: (v: CatalogPlaceWrite) => recordCatalogPlace(v, userId, sendCatalogPlace, enqueue),
     // Here, not in a caller's mutate() callback: a queued visit moves its row at once, unmounting that caller first.
     onSuccess: (r) => {
       if (r === 'saved') return qc.invalidateQueries({ queryKey: ['destinations'] })
@@ -273,18 +287,17 @@ export function useChooseSite() {
 }
 
 /** Every listed site once (deduplicated across lists), with the names of the lists it belongs to. */
+export function selectCatalogPlaces(rows: CatalogRow[]) {
+  const byId = new Map<string, CatalogPlace & { lists: string[] }>()
+  for (const r of rows)
+    for (const cp of r.collection_places) {
+      const p = byId.get(cp.places.id as string) ?? { ...toPlace(cp.places), lists: [] }
+      p.lists.push(r.name)
+      byId.set(p.id, p)
+    }
+  return [...byId.values()]
+}
+
 export function useCatalogPlaces() {
-  return useQuery({
-    ...catalogQuery(useUserId()),
-    select: (rows) => {
-      const byId = new Map<string, CatalogPlace & { lists: string[] }>()
-      for (const r of rows)
-        for (const cp of r.collection_places) {
-          const p = byId.get(cp.places.id as string) ?? { ...toPlace(cp.places), lists: [] }
-          p.lists.push(r.name)
-          byId.set(p.id, p)
-        }
-      return [...byId.values()]
-    },
-  })
+  return useQuery({ ...catalogQuery(useUserId()), select: selectCatalogPlaces })
 }

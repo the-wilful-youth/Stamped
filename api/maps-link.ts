@@ -2,7 +2,7 @@
 // (cross-origin redirects are opaque). Only Google's short-link hosts are fetched, and only redirects that stay on
 // Google are followed, so this can't be used to reach other servers. The client reads the coordinates from the result.
 import { isGoogleHost, isShortLink } from '../src/lib/mapsLink.ts'
-import { checkRateLimit, clientIp, isAllowedOrigin } from './geocode.ts'
+import { UPSTREAM_TIMEOUT_MS, checkRateLimit, clientIp, isAllowedOrigin } from './geocode.ts'
 
 export const config = { runtime: 'edge' }
 
@@ -42,7 +42,7 @@ export async function handleMapsLink(
   for (let hop = 0; hop < MAX_HOPS && isShortLink(url); hop++) {
     let res: Response
     try {
-      res = await fetchFn(url.href, { redirect: 'manual' })
+      res = await fetchFn(url.href, { redirect: 'manual', signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })
     } catch {
       return json({ error: 'upstream unreachable' }, 502)
     }

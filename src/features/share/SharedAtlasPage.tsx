@@ -55,9 +55,15 @@ export default function SharedAtlasPage() {
         {atlas.isPending ? (
           <p className="mt-10 text-sm text-muted">Loading…</p>
         ) : atlas.isError ? (
-          <p role="alert" className="mt-10 text-sm text-wishlist">Couldn't load this atlas. Check your connection and try again.</p>
+          <>
+            <h1 className="mt-10 font-display text-4xl">Couldn't load this atlas</h1>
+            <p role="alert" className="mt-3 text-sm text-wishlist">Check your connection and try again.</p>
+          </>
         ) : !atlas.data ? (
-          <p className="mt-10 text-sm text-muted">This link isn't valid or was turned off.</p>
+          <>
+            <h1 className="mt-10 font-display text-4xl">Link not available</h1>
+            <p className="mt-3 text-sm text-muted">This link isn't valid or was turned off.</p>
+          </>
         ) : (
           <>
             <header className="mt-10">
