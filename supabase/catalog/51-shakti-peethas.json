@@ -1,0 +1,697 @@
+{
+  "slug": "51-shakti-peethas",
+  "name": "51 Shakti Peethas",
+  "description": "The 48 located Shakti Peethas in exact sequence. Four historically unidentified entries (Panchasagara, Sriparvat, Karnat, Kalamadhav) are omitted rather than guessing coordinates.",
+  "source_reference": "Benimadhab Seal's Full Panjika, 1433 BE (2026–2027 CE); D.C. Sircar, The Śākta Pīṭhas (1948)",
+  "kind": "sacred",
+  "sort": 120,
+  "places": [
+    {
+      "slug": "hingula-hinglaj",
+      "name": "Hinglaj Mata Temple (Hingula)",
+      "alternate_names": [
+        "Hingula",
+        "Kottari",
+        "Nani Mandir"
+      ],
+      "city": "Kandrach",
+      "region": "Balochistan",
+      "country_code": "PK",
+      "lat": 25.5139,
+      "lon": 65.5153,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Hinglaj Mata mandir; Wikidata Q2722882",
+      "notes": "Body part: Brahmarandhra (crown of head). Shakti: Kottari. Bhairava: Bhimalochana."
+    },
+    {
+      "slug": "sharkarara-karavira",
+      "name": "Sharkarara / Karavira (Sukkur)",
+      "alternate_names": [
+        "Sharkarara",
+        "Karavira",
+        "Sadhu Bela"
+      ],
+      "city": "Sukkur",
+      "region": "Sindh",
+      "country_code": "PK",
+      "lat": 27.6938,
+      "lon": 68.8788,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Sadhu Bela (Sukkur); D.C. Sircar, The Sakta Pithas",
+      "notes": "Body part: Trinetra (three eyes). Shakti: Mahishamardini. Bhairava: Krodhisha. Bengali Panjika reads Sharkarara (Sukkur, Sindh; coordinate is Sadhu Bela). Variant MSS read Karavira (Mahalakshmi Temple, Kolhapur)."
+    },
+    "jwalamukhi",
+    {
+      "slug": "sugandha-shikarpur",
+      "name": "Sugandha Shakti Peetha, Shikarpur",
+      "alternate_names": [
+        "Sugandha",
+        "Sunanda",
+        "Ugratara Temple, Shikarpur"
+      ],
+      "city": "Shikarpur",
+      "region": "Barishal",
+      "country_code": "BD",
+      "lat": 22.8434,
+      "lon": 90.2593,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sugandha Shakta Pitha",
+      "notes": "Body part: Nasika (nose). Shakti: Sunanda. Bhairava: Tryambaka."
+    },
+    {
+      "slug": "bhairava-parvata-ujjain",
+      "name": "Bhairava-parvata (Bhairavgarh, Ujjain)",
+      "alternate_names": [
+        "Bhairava-parvata",
+        "Avanti",
+        "Harsiddhi Temple, Ujjain"
+      ],
+      "city": "Bhairagarh",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.2181,
+      "lon": 75.7686,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Kal Bhairav Temple, Ujjain (Bhairavgarh)",
+      "notes": "Body part: Urdhva oshtha (upper lip). Shakti: Avanti. Bhairava: Lambakarna. Also associated with Harsiddhi Temple near Mahakaleshwar."
+    },
+    {
+      "slug": "attahasa-fullara",
+      "name": "Fullara Temple, Labhpur (Attahasa)",
+      "alternate_names": [
+        "Attahasa",
+        "Fullara",
+        "Phullara"
+      ],
+      "city": "Labhpur",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.8169,
+      "lon": 87.8114,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Fullara (Wikidata Q14216088)",
+      "notes": "Body part: Oshtha (lower lip). Shakti: Phullara. Bhairava: Vishvesha. Contested between Fullara (Labhpur, Birbhum) and Attahas (Ketugram, Purba Bardhaman)."
+    },
+    "somnath",
+    {
+      "slug": "janasthana-nashik",
+      "name": "Saptashrungi / Janasthana (Nashik)",
+      "alternate_names": [
+        "Janasthana",
+        "Saptashrungi",
+        "Bhadrakali, Nashik"
+      ],
+      "city": "Nashik district",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.3903,
+      "lon": 73.9086,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Saptashrungi",
+      "notes": "Body part: Chibuka (chin). Shakti: Bhramari. Bhairava: Vikritaksha. Also identified with Bhadrakali/Panchavati in Nashik city."
+    },
+    "manikyamba-draksharamam",
+    {
+      "slug": "muktinath-shalagrama",
+      "name": "Muktinath Temple (Shalagrama Kshetra)",
+      "alternate_names": [
+        "Shalagrama",
+        "Mahadevi"
+      ],
+      "city": "Ranipauwa",
+      "region": "Mustang",
+      "country_code": "NP",
+      "lat": 28.8171,
+      "lon": 83.8717,
+      "elevation_m": 3762,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Muktinath; Devi Bhagavata Purana 7.30.63",
+      "notes": "Devi Bhagavata Purana 7.30.63: Shalagrama — Goddess Mahadevi. Refers to the Kali Gandaki / Muktinath region (main temple is Vaishnava/Buddhist, alongside Jwala Mai shrine)."
+    },
+    {
+      "slug": "shuchi-suchindram",
+      "name": "Thanumalayan Temple, Suchindram (Shuchi)",
+      "alternate_names": [
+        "Shuchi",
+        "Suchindram",
+        "Narayani"
+      ],
+      "city": "Suchindram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.1547,
+      "lon": 77.4653,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thanumalayan Temple",
+      "notes": "Body part: Urdhva danta (upper teeth). Shakti: Narayani. Bhairava: Samhara."
+    },
+    {
+      "slug": "karatoya-bhabanipur",
+      "name": "Bhabanipur Shakti Peeth (Karatoya-tata)",
+      "alternate_names": [
+        "Karatoya-tata",
+        "Bhabanipur",
+        "Aparna"
+      ],
+      "city": "Bogura district",
+      "region": "Rajshahi",
+      "country_code": "BD",
+      "lat": 24.557,
+      "lon": 89.434,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bhabanipur Shakta Pitha",
+      "notes": "Body part: Vama talpa / Vama karna (left anklet / left ear). Shakti: Aparna. Bhairava: Vamana."
+    },
+    {
+      "slug": "vrindavana-katyayani",
+      "name": "Katyayani Peeth, Vrindavan",
+      "alternate_names": [
+        "Vrindavana",
+        "Uma Temple, Vrindavan"
+      ],
+      "city": "Vrindavan",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.5833,
+      "lon": 77.7,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Vrindavan (town point)",
+      "notes": "Body part: Keshajala (ringlets of hair). Shakti: Uma (Katyayani). Bhairava: Bhutesha. Coordinate is Vrindavan town point."
+    },
+    {
+      "slug": "kiriteswari",
+      "name": "Kiriteswari Temple (Kirita)",
+      "alternate_names": [
+        "Kirita",
+        "Kiritkona"
+      ],
+      "city": "Murshidabad district",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 24.2,
+      "lon": 88.2186,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kiriteswari Temple",
+      "notes": "Body part: Kirita (crown / diadem). Shakti: Vimala (Bhuvaneshwari). Bhairava: Samvarta."
+    },
+    {
+      "slug": "shrishaila-sylhet",
+      "name": "Shri Shail Mahalakshmi Temple, Sylhet",
+      "alternate_names": [
+        "Shrishaila",
+        "Shri Shail",
+        "Griva Maha Peetha"
+      ],
+      "city": "Sylhet",
+      "region": "Sylhet",
+      "country_code": "BD",
+      "lat": 24.8211,
+      "lon": 91.8904,
+      "verification_status": "contested",
+      "source_reference": "GeoNames: Dakshin Surma Upazila; Wikipedia: Shri Shail",
+      "notes": "Body part: Griva (neck). Shakti: Mahalakshmi. Bhairava: Sambarananda. Bengali Panjika places it in Dakshin Surma, Sylhet; other traditions identify it with Srisailam, AP."
+    },
+    {
+      "slug": "nalahati-nalateshwari",
+      "name": "Nalateshwari Temple, Nalhati",
+      "alternate_names": [
+        "Nalahati",
+        "Nalhati",
+        "Nalateshwari"
+      ],
+      "city": "Nalhati",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 24.2939,
+      "lon": 87.8389,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nalateswari Temple / Nalhati",
+      "notes": "Body part: Nala (vocal cord / tubular bone). Shakti: Kalika (Nalateshwari). Bhairava: Yogisha."
+    },
+    {
+      "slug": "kashmira-amarnath",
+      "name": "Amarnath Cave (Kashmira)",
+      "alternate_names": [
+        "Kashmira",
+        "Mahamaya",
+        "Amarnath Temple"
+      ],
+      "city": "Anantnag district",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 34.215,
+      "lon": 75.5008,
+      "elevation_m": 3888,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Amarnath Temple",
+      "notes": "Body part: Kantha (throat). Shakti: Mahamaya. Bhairava: Trisandhyeshwara. Some traditions identify the Kashmir Shakti Peetha instead with Sharada Peeth or Khir Bhawani."
+    },
+    {
+      "slug": "ratnavali-khanakul",
+      "name": "Ratnavali (Khanakul)",
+      "alternate_names": [
+        "Ratnavali",
+        "Anandamayee Temple, Khanakul"
+      ],
+      "city": "Gopalnagar",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 22.7292,
+      "lon": 87.8667,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Khanakul (town/block coordinate)",
+      "notes": "Body part: Dakshina skandha (right shoulder). Shakti: Kumari. Bhairava: Shiva. Bengali tradition places it at Khanakul; original site uncertain per D.C. Sircar."
+    },
+    {
+      "slug": "mithila-janakpur",
+      "name": "Mithila (Janaki Mandir, Janakpur)",
+      "alternate_names": [
+        "Mithila",
+        "Uma Devi"
+      ],
+      "city": "Janakpur",
+      "region": "Madhesh Province",
+      "country_code": "NP",
+      "lat": 26.7306,
+      "lon": 85.9256,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Janaki Mandir",
+      "notes": "Body part: Vama skandha (left shoulder). Shakti: Uma. Bhairava: Mahodara. Identified with Janakpur (Nepal) or Uchchaith Bhagawati (Madhubani, Bihar)."
+    },
+    {
+      "slug": "chattala-chandranath",
+      "name": "Chandranath Temple, Sitakunda (Chattala)",
+      "alternate_names": [
+        "Chattala",
+        "Bhavani Temple, Sitakunda"
+      ],
+      "city": "Sitakunda",
+      "region": "Chattogram",
+      "country_code": "BD",
+      "lat": 22.6336,
+      "lon": 91.6843,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chandranath Temple",
+      "notes": "Body part: Dakshina bhuja (right arm). Shakti: Bhavani. Bhairava: Chandrashekhara."
+    },
+    {
+      "slug": "manasa-manasarovar",
+      "name": "Manasa (Lake Manasarovar)",
+      "alternate_names": [
+        "Manasa",
+        "Dakshayani Peetha"
+      ],
+      "city": "Hor town",
+      "region": "Tibet Autonomous Region",
+      "country_code": "CN",
+      "lat": 30.65,
+      "lon": 81.45,
+      "elevation_m": 4586,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Lake Manasarovar",
+      "notes": "Body part: Dakshina hasta (right hand). Shakti: Dakshayani. Bhairava: Amar. Coordinate is Lake Manasarovar."
+    },
+    {
+      "slug": "ujjayini-ujani",
+      "name": "Mangal Chandika Temple, Ujani (Ujjayini)",
+      "alternate_names": [
+        "Ujjayini",
+        "Ujani",
+        "Mangal Chandi, Kogram"
+      ],
+      "city": "Ujani",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.5389,
+      "lon": 87.8981,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Kogram (Ujani)",
+      "notes": "Body part: Kurpara (elbow). Shakti: Mangal Chandika. Bhairava: Kapilambara. Bengali Panjika identifies Ujjayini with Ujani (Kogram, Purba Bardhaman). Other traditions place it in Ujjain, MP."
+    },
+    {
+      "slug": "manibandha-pushkar",
+      "name": "Chamunda Mata Temple, Pushkar (Manibandha)",
+      "alternate_names": [
+        "Manibandha",
+        "Manivedika",
+        "Gayatri Shakti Peeth"
+      ],
+      "city": "Pushkar",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.4736,
+      "lon": 74.5514,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Manibandh Shaktipeeth / Chamunda Mata Temple, Pushkar",
+      "notes": "Body part: Manibandha (wrists). Shakti: Gayatri. Bhairava: Sarvananda."
+    },
+    "alopi-devi-prayagraj",
+    {
+      "slug": "bahula-ketugram",
+      "name": "Bahula Shakti Peeth, Ketugram",
+      "alternate_names": [
+        "Bahula",
+        "Bahula Temple"
+      ],
+      "city": "Ketugram",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.7003,
+      "lon": 88.0417,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bahula Shakti Pitha",
+      "notes": "Body part: Vama bhuja (left arm). Shakti: Bahula. Bhairava: Bhiruk."
+    },
+    {
+      "slug": "devi-talab-jalandhar",
+      "name": "Devi Talab Mandir, Jalandhar",
+      "alternate_names": [
+        "Jalandhara",
+        "Vishvamukhi",
+        "Tripurmalini"
+      ],
+      "city": "Jalandhar",
+      "region": "Punjab",
+      "country_code": "IN",
+      "lat": 31.3436,
+      "lon": 75.5831,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Devi Talab Mandir (Wikidata Q63161831); Devi Bhagavata Purana 7.30.76",
+      "notes": "Devi Bhagavata Purana 7.30.76: Jalandhara — Goddess Vishvamukhi (modern Tripurmalini / Devi Talab Mandir)."
+    },
+    {
+      "slug": "ramagiri",
+      "name": "Ramagiri (Chitrakoot)",
+      "alternate_names": [
+        "Ramgiri",
+        "Shivani"
+      ],
+      "city": "Chitrakoot Dham",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.2139,
+      "lon": 80.9175,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Chitrakoot; D.C. Sircar, The Sakta Pithas",
+      "notes": "Body part: Stana (right breast). Shakti: Shivani. Bhairava: Chanda. Disputed among Chitrakoot, Maihar Sharada Devi Temple, and Ramtek."
+    },
+    "vaidyanath",
+    {
+      "slug": "vimala-temple-puri",
+      "name": "Vimala Temple, Puri",
+      "alternate_names": [
+        "Purushottama",
+        "Bimala"
+      ],
+      "city": "Puri",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 19.8047,
+      "lon": 85.8183,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vimala Temple; Devi Bhagavata Purana 7.30.64",
+      "notes": "Devi Bhagavata Purana 7.30.64: Purushottama — Goddess Vimala (shrine inside the Jagannath Temple complex, Puri)."
+    },
+    {
+      "slug": "kankalitala-kanchi",
+      "name": "Kankalitala Temple (Kanchi)",
+      "alternate_names": [
+        "Kanchi",
+        "Devagarbha Temple"
+      ],
+      "city": "Bolpur",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.7147,
+      "lon": 87.7228,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Kankalitala",
+      "notes": "Body part: Kankala (pelvis / skeleton). Shakti: Devagarbha. Bhairava: Ruru. Bengali Panjika identifies Kanchi with Kankalitala, Birbhum; other traditions place it in Kanchipuram, TN."
+    },
+    {
+      "slug": "amarkantak-narmada-udgam",
+      "name": "Narmada Udgam Temple, Amarkantak",
+      "alternate_names": [
+        "Amarakantaka",
+        "Chandika"
+      ],
+      "city": "Amarkantak",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.6733,
+      "lon": 81.7595,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Amarkantak; Devi Bhagavata Purana 7.30.73",
+      "notes": "Devi Bhagavata Purana 7.30.73: Amarakantaka — Goddess Chandika (associated with Narmada Udgam / Kalmadhav Shakti Peetha shrines on the plateau)."
+    },
+    "kamakhya",
+    {
+      "slug": "nepala-guhyeshwari",
+      "name": "Guhyeshwari Temple (Nepala)",
+      "alternate_names": [
+        "Nepala",
+        "Guhyeshwari"
+      ],
+      "city": "Kathmandu Metropolitan City",
+      "region": "Bagmati Province",
+      "country_code": "NP",
+      "lat": 27.7111,
+      "lon": 85.3533,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Guhyeshwari Temple",
+      "notes": "Body part: Janu (both knees). Shakti: Mahashira (Mahamaya). Bhairava: Kapali."
+    },
+    {
+      "slug": "jayanti-nartiang",
+      "name": "Nartiang Durga Temple (Jayanti)",
+      "alternate_names": [
+        "Jayanti",
+        "Jayanteshwari"
+      ],
+      "city": "Nartiang",
+      "region": "Meghalaya",
+      "country_code": "IN",
+      "lat": 25.567,
+      "lon": 92.209,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Nartiang Durga Temple",
+      "notes": "Body part: Vama jangha (left thigh). Shakti: Jayanti. Bhairava: Kramadishwara. Also claimed by Faljur Kalibari, Sylhet, Bangladesh."
+    },
+    {
+      "slug": "magadha-patan-devi",
+      "name": "Badi Patan Devi Temple, Patna (Magadha)",
+      "alternate_names": [
+        "Magadha",
+        "Patan Devi",
+        "Sarvanandakarini"
+      ],
+      "city": "Patna",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.6053,
+      "lon": 85.2063,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Patan Devi (25°36′19″N 85°12′23″E)",
+      "notes": "Body part: Dakshina jangha (right thigh). Devi: Sarvanandakarini. Bhairava: Vyomkesh."
+    },
+    {
+      "slug": "tripura-sundari",
+      "name": "Tripura Sundari Temple, Udaipur",
+      "alternate_names": [
+        "Tripura",
+        "Matabari"
+      ],
+      "city": "Udaipur",
+      "region": "Tripura",
+      "country_code": "IN",
+      "lat": 23.5089,
+      "lon": 91.4981,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q7843873; Wikipedia: Tripura Sundari Temple",
+      "notes": "Body part: Dakshina pada (right foot). Shakti: Tripura Sundari. Bhairava: Tripuresha."
+    },
+    {
+      "slug": "yugadya-kshirgram",
+      "name": "Jogadya Temple, Kshirgram (Yugadya)",
+      "alternate_names": [
+        "Yugadya",
+        "Jugadya",
+        "Kshirgram"
+      ],
+      "city": "Kshirgram",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.5141,
+      "lon": 88.0273,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kshirgram",
+      "notes": "Body part: Dakshina angushtha (right great toe). Shakti: Yogadya (Bhutadhatri). Bhairava: Kshirikhandaka."
+    },
+    {
+      "slug": "kalighat",
+      "name": "Kalighat Kali Temple (Kalipitha)",
+      "alternate_names": [
+        "Kalipitha",
+        "Kalighata"
+      ],
+      "city": "Kolkata",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 22.52,
+      "lon": 88.3419,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kalighat Kali Temple",
+      "notes": "Body part: Dakshina padanguli (right toes). Shakti: Kalika. Bhairava: Nakulisha."
+    },
+    {
+      "slug": "kurukshetra-bhadrakali",
+      "name": "Devi Koop Bhadrakali Temple, Kurukshetra",
+      "alternate_names": [
+        "Kurukshetra",
+        "Savitri Peetha"
+      ],
+      "city": "Kurukshetra",
+      "region": "Haryana",
+      "country_code": "IN",
+      "lat": 29.9706,
+      "lon": 76.8277,
+      "verification_status": "unverified",
+      "source_reference": "Wikimapia: Shri Devikoop Bhadrakali Temple",
+      "notes": "Body part: Gulpha (ankle). Shakti: Savitri (Bhadrakali). Bhairava: Sthanu. Coordinate from Wikimapia near Kurukshetra."
+    },
+    {
+      "slug": "vakreshvara-bakreshwar",
+      "name": "Bakreshwar Temple (Vakreshvara)",
+      "alternate_names": [
+        "Vakreshvara",
+        "Bakreshwar",
+        "Mahishamardini"
+      ],
+      "city": "Jhapartala",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.8812,
+      "lon": 87.3764,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bakreshwar",
+      "notes": "Body part: Manas (mind / between eyebrows). Shakti: Mahishamardini. Bhairava: Vakranatha."
+    },
+    {
+      "slug": "yashora-jeshoreshwari",
+      "name": "Jeshoreshwari Kali Temple (Yashora)",
+      "alternate_names": [
+        "Yashora",
+        "Jeshoreshwari",
+        "Jessore"
+      ],
+      "city": "Shymnagar",
+      "region": "Khulna",
+      "country_code": "BD",
+      "lat": 22.3062,
+      "lon": 89.1128,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jeshoreshwari Kali Temple",
+      "notes": "Body part: Panipadma (palms of hands). Shakti: Yashoreshwari. Bhairava: Chanda."
+    },
+    {
+      "slug": "nandipura-sainthia",
+      "name": "Nandikeshwari Temple, Sainthia (Nandipura)",
+      "alternate_names": [
+        "Nandipura",
+        "Nandikeshwari"
+      ],
+      "city": "Sainthia",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.9492,
+      "lon": 87.6819,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nandikeshwari Temple",
+      "notes": "Body part: Hara (necklace). Shakti: Nandini. Bhairava: Nandikeshvara."
+    },
+    "vishalakshi-varanasi",
+    {
+      "slug": "kanyashrama-kanyakumari",
+      "name": "Devi Kanya Kumari Temple (Kanyashrama)",
+      "alternate_names": [
+        "Kanyashrama",
+        "Bhagavathy Temple, Kanyakumari",
+        "Kumari Amman Temple"
+      ],
+      "city": "Kanyakumari",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.0796,
+      "lon": 77.551,
+      "verification_status": "verified",
+      "source_reference": "Devi Kanya Kumari / Bhagavathy Amman Temple (8°04′46.5″N 77°33′03.5″E); corrected from Kanyakumari town centre",
+      "notes": "Body part: Prishtha (back). Shakti: Sarvani. Bhairava: Nimisha."
+    },
+    {
+      "slug": "lanka-nainativu",
+      "name": "Nainativu Nagapooshani Amman Temple (Lanka)",
+      "alternate_names": [
+        "Lanka",
+        "Indrakshi"
+      ],
+      "city": "Malaiyadi",
+      "region": "Northern Province",
+      "country_code": "LK",
+      "lat": 9.6191,
+      "lon": 79.7743,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Nainativu Nagapooshani Amman Temple",
+      "notes": "Body part: Nupura (anklet). Shakti: Indrakshi. Bhairava: Rakshaseshvara. Text names only Lanka; also identified with Koneswaram Temple, Trincomalee."
+    },
+    {
+      "slug": "virata-bairat",
+      "name": "Ambika Devi Temple, Viratnagar (Virata)",
+      "alternate_names": [
+        "Virata",
+        "Bairat",
+        "Viratnagar"
+      ],
+      "city": "Viratnagar",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 27.4332,
+      "lon": 76.1816,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Viratnagar (town coordinate)",
+      "notes": "Body part: Padanguli (toes). Shakti: Ambika. Bhairava: Amritaksha. Coordinate is Viratnagar town point."
+    },
+    {
+      "slug": "vibhasha-tamluk",
+      "name": "Bargabhima Temple, Tamluk (Vibhasha)",
+      "alternate_names": [
+        "Vibhasha",
+        "Bargabhima",
+        "Kapalini"
+      ],
+      "city": "Tamluk",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 22.29,
+      "lon": 87.9239,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bargabhima Temple",
+      "notes": "Body part: Vama gulpha (left ankle). Shakti: Kapalini (Bhimarupa). Bhairava: Sarvananda."
+    },
+    {
+      "slug": "trisrota-bodaganj",
+      "name": "Bhramari Devi Temple, Bodaganj (Trisrota)",
+      "alternate_names": [
+        "Trisrota",
+        "Bhramari Devi Temple"
+      ],
+      "city": "Bodaganj",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 26.6547,
+      "lon": 88.62,
+      "verification_status": "unverified",
+      "source_reference": "Wikimapia: Bhramari Devi Temple, Bodaganj",
+      "notes": "Body part: Vama pada (left leg). Shakti: Bhramari. Bhairava: Ishwara (Ambara). Coordinate from Wikimapia."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "char-dham",
+  "name": "Char Dham",
+  "description": "The four abodes at the four corners of India.",
+  "source_reference": "Char Dham as defined by Adi Shankara (Wikipedia: Char Dham)",
+  "kind": "sacred",
+  "sort": 20,
+  "places": [
+    {
+      "slug": "badrinath",
+      "name": "Badrinath Temple",
+      "alternate_names": [
+        "Badrinarayan Temple"
+      ],
+      "city": "Mana",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.7447,
+      "lon": 79.4912,
+      "elevation_m": 3133,
+      "verification_status": "verified",
+      "source_reference": "OSM way 186130667; Wikidata Q799695"
+    },
+    {
+      "slug": "dwarkadhish",
+      "name": "Dwarkadhish Temple",
+      "alternate_names": [
+        "Jagat Mandir",
+        "Dwarka"
+      ],
+      "city": "Vrujdham",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.2378,
+      "lon": 68.9675,
+      "verification_status": "verified",
+      "source_reference": "OSM way 91573157; Wikidata Q1268294"
+    },
+    {
+      "slug": "jagannath-puri",
+      "name": "Jagannath Temple, Puri",
+      "alternate_names": [
+        "Puri",
+        "Shree Jagannath Mandir"
+      ],
+      "city": "Puri",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 19.8048,
+      "lon": 85.8181,
+      "verification_status": "verified",
+      "source_reference": "OSM way 111810053; Wikidata Q1678260"
+    },
+    "rameswaram"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "flagship-national-parks-india",
+  "name": "Flagship National Parks of India",
+  "description": "Twelve iconic national parks and sanctuaries spanning India's major ecosystems.",
+  "source_reference": "Wikipedia / UNESCO",
+  "kind": "other",
+  "sort": 350,
+  "places": [
+    "kaziranga-national-park",
+    {
+      "slug": "gir-national-park",
+      "name": "Gir National Park",
+      "alternate_names": [
+        "Sasan Gir",
+        "Gir Forest National Park"
+      ],
+      "city": "Gir Somnath district",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 21.1356,
+      "lon": 70.7967,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Gir National Park",
+      "notes": "Only natural habitat of the Asiatic lion."
+    },
+    {
+      "slug": "hemis-national-park",
+      "name": "Hemis National Park",
+      "city": "Leh district",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 33.9833,
+      "lon": 77.4333,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Hemis National Park",
+      "notes": "High-altitude park famous for snow leopards; largest national park in India."
+    },
+    "nanda-devi-valley-of-flowers",
+    "great-himalayan-national-park",
+    {
+      "slug": "dachigam-national-park",
+      "name": "Dachigam National Park",
+      "city": "Srinagar district",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 34.1372,
+      "lon": 75.0378,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dachigam National Park",
+      "notes": "Habitat of the critically endangered Kashmir stag (Hangul)."
+    },
+    {
+      "slug": "silent-valley-national-park",
+      "name": "Silent Valley National Park",
+      "city": "Palakkad district",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 11.1333,
+      "lon": 76.4667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Silent Valley National Park",
+      "notes": "Nilgiri Hills evergreen rainforest in Palakkad district."
+    },
+    {
+      "slug": "keibul-lamjao-national-park",
+      "name": "Keibul Lamjao National Park",
+      "city": "Ngangkhalawai",
+      "region": "Manipur",
+      "country_code": "IN",
+      "lat": 24.5,
+      "lon": 93.7667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Keibul Lamjao National Park",
+      "notes": "Floating national park on Loktak Lake; home to the Sangai deer."
+    },
+    "keoladeo-national-park",
+    "khangchendzonga-national-park",
+    "sundarbans-national-park",
+    "manas-wildlife-sanctuary"
+  ]
+}

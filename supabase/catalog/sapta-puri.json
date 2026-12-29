@@ -1,0 +1,109 @@
+{
+  "slug": "sapta-puri",
+  "name": "Sapta Puri",
+  "description": "The seven holy cities said to grant moksha.",
+  "source_reference": "Sapta Puri verse: Ayodhya, Mathura, Maya, Kashi, Kanchi, Avantika, Dvaravati (Wikipedia: Sapta Puri)",
+  "kind": "sacred",
+  "sort": 70,
+  "places": [
+    {
+      "slug": "city-ayodhya",
+      "name": "Ayodhya",
+      "city": "Ayodhya",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 26.7992,
+      "lon": 82.2044,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ayodhya (Wikidata Q186040)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-mathura",
+      "name": "Mathura",
+      "city": "Mathura",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.4925,
+      "lon": 77.6736,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mathura (Wikidata Q200311)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-haridwar",
+      "name": "Haridwar",
+      "alternate_names": [
+        "Maya"
+      ],
+      "city": "Haridwar",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 29.945,
+      "lon": 78.163,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Haridwar (Wikidata Q273030)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-varanasi",
+      "name": "Varanasi",
+      "alternate_names": [
+        "Kashi"
+      ],
+      "city": "Varanasi",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.3189,
+      "lon": 83.0128,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Varanasi (Wikidata Q79980)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-kanchipuram",
+      "name": "Kanchipuram",
+      "alternate_names": [
+        "Kanchi"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.832,
+      "lon": 79.7037,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kanchipuram (Wikidata Q212332)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-ujjain",
+      "name": "Ujjain",
+      "alternate_names": [
+        "Avantika"
+      ],
+      "city": "Ujjain",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.17,
+      "lon": 75.79,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ujjain (Wikidata Q200119)",
+      "notes": "City; coordinate is the city point."
+    },
+    {
+      "slug": "city-dwarka",
+      "name": "Dwarka",
+      "alternate_names": [
+        "Dvaravati"
+      ],
+      "city": "Ghanshyam Nagar",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.2464,
+      "lon": 68.9667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dwarka (Wikidata Q817247)",
+      "notes": "City; coordinate is the city point."
+    }
+  ]
+}

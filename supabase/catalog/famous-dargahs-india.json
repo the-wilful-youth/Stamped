@@ -1,0 +1,138 @@
+{
+  "slug": "famous-dargahs-india",
+  "name": "Famous Dargahs of India",
+  "description": "Eight celebrated Sufi shrines across India.",
+  "source_reference": "Wikipedia / Wikidata",
+  "kind": "sacred",
+  "sort": 290,
+  "places": [
+    {
+      "slug": "ajmer-sharif-dargah",
+      "name": "Ajmer Sharif Dargah",
+      "alternate_names": [
+        "Shrine of Mu'in al-Din Chishti",
+        "Dargah Sharif Ajmer",
+        "Khwaja Garib Nawaz Dargah"
+      ],
+      "city": "Ajmer",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.4561,
+      "lon": 74.6282,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Shrine of Mu'in al-Din Chishti",
+      "notes": "Sufi shrine of Khwaja Moinuddin Chishti in Ajmer."
+    },
+    {
+      "slug": "hazrat-nizamuddin-dargah",
+      "name": "Hazrat Nizamuddin Dargah",
+      "alternate_names": [
+        "Nizamuddin Dargah",
+        "Dargah of Nizamuddin Auliya"
+      ],
+      "city": "Delhi",
+      "region": "Delhi",
+      "country_code": "IN",
+      "lat": 28.5913,
+      "lon": 77.2418,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia / Wikidata: Nizamuddin Dargah",
+      "notes": "Tomb of Sufi saint Nizamuddin Auliya in New Delhi."
+    },
+    {
+      "slug": "haji-ali-dargah",
+      "name": "Haji Ali Dargah",
+      "alternate_names": [
+        "Dargah of Pir Haji Ali Shah Bukhari"
+      ],
+      "city": "Mumbai",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.985,
+      "lon": 72.81,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Haji Ali Dargah",
+      "notes": "Mosque and dargah on an islet off Worli, Mumbai."
+    },
+    {
+      "slug": "tomb-of-salim-chishti",
+      "name": "Tomb of Salim Chishti",
+      "alternate_names": [
+        "Salim Chishti Dargah",
+        "Dargah of Shaikh Salim Chishti"
+      ],
+      "city": "Fatehpur Sikri",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.0951,
+      "lon": 77.6627,
+      "verification_status": "verified",
+      "source_reference": "Wikimedia Commons: Tomb of Salim Chishti",
+      "notes": "White marble mausoleum inside Fatehpur Sikri."
+    },
+    {
+      "slug": "charar-e-sharief",
+      "name": "Charar-e-Sharief",
+      "alternate_names": [
+        "Charar-i-Sharief Shrine",
+        "Shrine of Nund Rishi"
+      ],
+      "city": "Watkaloo",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 33.8664,
+      "lon": 74.7667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Charar-e-Sharief Shrine",
+      "notes": "Shrine of Kashmiri Sufi saint Nund Rishi in Budgam district."
+    },
+    {
+      "slug": "hazratbal-shrine",
+      "name": "Hazratbal Shrine",
+      "alternate_names": [
+        "Dargah Hazratbal",
+        "Assar-e-Sharief"
+      ],
+      "city": "Srinagar",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 34.1292,
+      "lon": 74.8422,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Hazratbal Shrine",
+      "notes": "Prominent shrine on the northern shore of Dal Lake, Srinagar."
+    },
+    {
+      "slug": "nagore-dargah",
+      "name": "Nagore Dargah",
+      "alternate_names": [
+        "Nagore-e-Sharif",
+        "Dargah of Shahul Hamid"
+      ],
+      "city": "Amirtha Nagar",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8181,
+      "lon": 79.8581,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nagore Dargah",
+      "notes": "16th-century shrine of Shahul Hamid in Nagapattinam district."
+    },
+    {
+      "slug": "dewa-sharif",
+      "name": "Dewa Sharif",
+      "alternate_names": [
+        "Dargah of Haji Waris Ali Shah",
+        "Waris Pak Dargah"
+      ],
+      "city": "Dewa",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.0303,
+      "lon": 81.17,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dewa, Uttar Pradesh",
+      "notes": "Shrine of Haji Waris Ali Shah in Barabanki district."
+    }
+  ]
+}

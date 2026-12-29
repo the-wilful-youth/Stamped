@@ -58,7 +58,7 @@ describe('seed', () => {
   })
 
   it('every listed site is in at least one list, and shared sites are one row', async () => {
-    // Alternatives for contested sites (migration 0010) belong to no list by design.
+    // Alternatives for contested sites belong to no list by design.
     expect(await as(A, 'select slug from places p where p.alternative_of is null and not exists (select 1 from collection_places cp where cp.place_id = p.id)')).toEqual([])
     const kedar = await as<{ n: number }>(A, `select count(*)::int as n from collection_places cp join places p on p.id = cp.place_id where p.slug = 'kedarnath'`)
     expect(kedar[0].n).toBe(4) // Jyotirlingas, Chota Char Dham, Panch Kedar, 108 Shakti Peethas
@@ -130,7 +130,7 @@ describe('link_destination_to_place', () => {
   })
 })
 
-describe('Ashtavinayak (migration 0012)', () => {
+describe('Ashtavinayak', () => {
   it('has all eight temples in their traditional order, each with a source', async () => {
     const rows = await as<{ slug: string; source_reference: string }>(A, `
       select p.slug, p.source_reference from collection_places cp

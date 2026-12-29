@@ -1,0 +1,86 @@
+{
+  "slug": "sun-temples-india",
+  "name": "Sun Temples of India",
+  "description": "Six major historic Surya temples across India (Dakshinarka omitted pending verified coordinate).",
+  "source_reference": "Wikipedia / UNESCO",
+  "kind": "sacred",
+  "sort": 310,
+  "places": [
+    "sun-temple-konark",
+    {
+      "slug": "modhera-sun-temple",
+      "name": "Modhera Sun Temple",
+      "alternate_names": [
+        "Surya Mandir, Modhera"
+      ],
+      "city": "Modhera",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.5838,
+      "lon": 72.1327,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sun Temple, Modhera",
+      "notes": "Chaulukya-era temple built c. 1026–27 CE in Mehsana district."
+    },
+    {
+      "slug": "martand-sun-temple",
+      "name": "Martand Sun Temple",
+      "alternate_names": [
+        "Pandou Laidan"
+      ],
+      "city": "Kehribal",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 33.7456,
+      "lon": 75.2203,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Martand Sun Temple",
+      "notes": "8th-century Karkota dynasty temple ruin near Anantnag."
+    },
+    {
+      "slug": "katarmal-sun-temple",
+      "name": "Katarmal Sun Temple",
+      "alternate_names": [
+        "Badaditya Temple"
+      ],
+      "city": "Katarmal",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 29.6325,
+      "lon": 79.6147,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Katarmal Sun Temple",
+      "notes": "9th-century Katyuri-era temple near Almora, Kumaon."
+    },
+    {
+      "slug": "arasavalli-sun-temple",
+      "name": "Arasavalli Sun Temple",
+      "alternate_names": [
+        "Sri Suryanarayana Swamy Temple"
+      ],
+      "city": "Srikakulam",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 18.2879,
+      "lon": 83.9136,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Arasavalli Sun Temple",
+      "notes": "7th-century Kalinga temple in Srikakulam district."
+    },
+    {
+      "slug": "deo-sun-temple",
+      "name": "Deo Sun Temple",
+      "alternate_names": [
+        "Deo Surya Mandir"
+      ],
+      "city": "Deo",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 24.6588,
+      "lon": 84.437,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Deo Surya Mandir",
+      "notes": "Major Chhath Puja pilgrimage site in Aurangabad district."
+    }
+  ]
+}

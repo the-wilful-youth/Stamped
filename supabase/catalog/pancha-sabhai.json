@@ -1,0 +1,80 @@
+{
+  "slug": "pancha-sabhai",
+  "name": "Pancha Sabhai",
+  "description": "The five cosmic dance halls of Shiva as Nataraja in Tamil Nadu.",
+  "source_reference": "Pancha Sabhai tradition (Wikipedia)",
+  "kind": "sacred",
+  "sort": 230,
+  "places": [
+    "nataraja-chidambaram",
+    {
+      "slug": "rajata-sabhai-madurai",
+      "name": "Rajata Sabhai (Meenakshi Amman Temple, Madurai)",
+      "alternate_names": [
+        "Velli Ambalam",
+        "Silver Hall",
+        "Meenakshi Sundareswarar Temple"
+      ],
+      "city": "Madurai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.9197,
+      "lon": 78.1194,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Meenakshi Temple, Madurai",
+      "notes": "Silver Hall (Velli Ambalam) within Meenakshi Sundareswarar Temple."
+    },
+    {
+      "slug": "ratna-sabhai-thiruvalangadu",
+      "name": "Ratna Sabhai (Vadaranyeswarar Temple, Thiruvalangadu)",
+      "alternate_names": [
+        "Vadaranyeswarar Temple",
+        "Rathna Sabhai",
+        "Ruby Hall"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.1303,
+      "lon": 79.7746,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vadaranyeswarar Temple, Thiruvalangadu",
+      "notes": "Located in Tiruvallur district, Tamil Nadu."
+    },
+    {
+      "slug": "tamra-sabhai-tirunelveli",
+      "name": "Tamra Sabhai (Nellaiappar Temple, Tirunelveli)",
+      "alternate_names": [
+        "Nellaiappar Temple",
+        "Thamira Sabhai",
+        "Copper Hall"
+      ],
+      "city": "Tirunelveli",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.7284,
+      "lon": 77.6887,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nellaiappar Temple",
+      "notes": "Copper Hall (Thamira Sabhai) in Tirunelveli."
+    },
+    {
+      "slug": "chitra-sabhai-courtallam",
+      "name": "Chitra Sabhai (Kutralanathar Temple, Courtallam)",
+      "alternate_names": [
+        "Chithira Sabhai",
+        "Kutralanathar Temple",
+        "Thirukutralam",
+        "Picture Hall"
+      ],
+      "city": "Courtallam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.9292,
+      "lon": 77.2692,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kutralanathar Temple, Courtallam",
+      "notes": "Located in Courtallam, Tenkasi district, Tamil Nadu."
+    }
+  ]
+}

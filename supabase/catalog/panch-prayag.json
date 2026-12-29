@@ -1,0 +1,90 @@
+{
+  "slug": "panch-prayag",
+  "name": "Panch Prayag",
+  "description": "Five confluences of the Alaknanda, upstream to down.",
+  "source_reference": "Panch Prayag, in downstream order (Wikipedia: Panch Prayag)",
+  "kind": "sacred",
+  "sort": 50,
+  "places": [
+    {
+      "slug": "vishnuprayag",
+      "name": "Vishnuprayag",
+      "alternate_names": [
+        "Alaknanda–Dhauliganga confluence"
+      ],
+      "city": "Joshimath",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.5626,
+      "lon": 79.5791,
+      "elevation_m": 1372,
+      "verification_status": "verified",
+      "source_reference": "OSM node 2376466294; Wikidata Q2773350",
+      "notes": "Alaknanda meets Dhauliganga. Coordinate is the settlement point."
+    },
+    {
+      "slug": "nandprayag",
+      "name": "Nandprayag",
+      "alternate_names": [
+        "Nandaprayag",
+        "Alaknanda–Nandakini confluence"
+      ],
+      "city": "Mason",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.3319,
+      "lon": 79.318,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q2450927",
+      "notes": "Alaknanda meets Nandakini. Coordinate is the town point."
+    },
+    {
+      "slug": "karnaprayag",
+      "name": "Karnaprayag",
+      "alternate_names": [
+        "Alaknanda–Pindar confluence"
+      ],
+      "city": "Karnaprayag",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.2646,
+      "lon": 79.2161,
+      "elevation_m": 1451,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q2314414",
+      "notes": "Alaknanda meets Pindar. Coordinate is the town point."
+    },
+    {
+      "slug": "rudraprayag",
+      "name": "Rudraprayag",
+      "alternate_names": [
+        "Alaknanda–Mandakini confluence"
+      ],
+      "city": "Rudraprayag",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.2861,
+      "lon": 78.9817,
+      "elevation_m": 895,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q2087566",
+      "notes": "Alaknanda meets Mandakini. Coordinate is the town point."
+    },
+    {
+      "slug": "devprayag",
+      "name": "Devprayag",
+      "alternate_names": [
+        "Alaknanda–Bhagirathi confluence"
+      ],
+      "city": "Devprayag",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.1458,
+      "lon": 78.5979,
+      "elevation_m": 813,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q27832; OSM node 342114339 (30.1461, 78.5986)",
+      "notes": "Alaknanda meets Bhagirathi to form the Ganga. Coordinate is the town point."
+    }
+  ]
+}

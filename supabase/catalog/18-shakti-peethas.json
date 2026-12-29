@@ -1,0 +1,261 @@
+{
+  "slug": "18-shakti-peethas",
+  "name": "18 Maha Shakti Peethas",
+  "description": "The eighteen great seats of the Goddess.",
+  "source_reference": "Ashtadasha Shakti Peetha Stotram, attributed to Adi Shankaracharya; identifications per Wikipedia: Shakta pithas",
+  "kind": "sacred",
+  "sort": 60,
+  "places": [
+    {
+      "slug": "shankari-trincomalee",
+      "name": "Koneswaram Temple, Trincomalee",
+      "alternate_names": [
+        "Shankari Devi",
+        "Thirukonamalai"
+      ],
+      "city": "Trincomalee",
+      "region": "Eastern Province",
+      "country_code": "LK",
+      "lat": 8.5826,
+      "lon": 81.2453,
+      "verification_status": "contested",
+      "source_reference": "OSM way 495792678; Wikidata Q840346",
+      "notes": "The stotra names only \"Lanka\". Historically undetermined; Koneswaram is a recent identification and has no separate Devi shrine (Wikipedia: Shakta pithas)."
+    },
+    {
+      "slug": "kamakshi-kanchipuram",
+      "name": "Kamakshi Amman Temple",
+      "alternate_names": [
+        "Kamakoti Peetham"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8406,
+      "lon": 79.7033,
+      "verification_status": "verified",
+      "source_reference": "OSM way 368576617; Wikidata Q2738610"
+    },
+    {
+      "slug": "shrinkhala-pandua",
+      "name": "Shrinkhala Devi, Pandua",
+      "alternate_names": [
+        "Pradyumna"
+      ],
+      "city": "Pandua",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.08,
+      "lon": 88.28,
+      "verification_status": "contested",
+      "source_reference": "Wikidata Q2227534 (Pandua town)",
+      "notes": "Identification is disputed and no source maps the shrine; coordinate is Pandua town in Hooghly district."
+    },
+    {
+      "slug": "chamundeshwari",
+      "name": "Chamundeshwari Temple",
+      "alternate_names": [
+        "Krouncha Peetham"
+      ],
+      "city": "Chamundipuram",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 12.2725,
+      "lon": 76.6707,
+      "verification_status": "verified",
+      "source_reference": "OSM relation 5422792; Wikidata Q1061529"
+    },
+    {
+      "slug": "jogulamba-alampur",
+      "name": "Jogulamba Temple, Alampur",
+      "alternate_names": [
+        "Yogamba"
+      ],
+      "city": "Alampur",
+      "region": "Telangana",
+      "country_code": "IN",
+      "lat": 15.877,
+      "lon": 78.1346,
+      "verification_status": "verified",
+      "source_reference": "OSM node 7088618471; Wikidata Q101314175 (15.877, 78.132)"
+    },
+    "srisailam",
+    {
+      "slug": "mahalakshmi-kolhapur",
+      "name": "Mahalakshmi Temple, Kolhapur",
+      "alternate_names": [
+        "Ambabai Temple"
+      ],
+      "city": "Kolhapur",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 16.6949,
+      "lon": 74.2229,
+      "verification_status": "verified",
+      "source_reference": "OSM way 153401923"
+    },
+    {
+      "slug": "renuka-mahur",
+      "name": "Renuka Mata Temple, Mahur",
+      "alternate_names": [
+        "Ekaveera Devi",
+        "Ekaveerika"
+      ],
+      "city": "Mahur",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.8329,
+      "lon": 77.9233,
+      "verification_status": "verified",
+      "source_reference": "OSM node 4507863165"
+    },
+    "mahakaleshwar",
+    {
+      "slug": "puruhutika-pithapuram",
+      "name": "Puruhutika Devi, Pithapuram",
+      "alternate_names": [
+        "Kukkuteswara Swamy Temple"
+      ],
+      "city": "Pithapuram",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 17.1067,
+      "lon": 82.2454,
+      "verification_status": "verified",
+      "source_reference": "OSM way 1525661557; Wikidata Q24929198"
+    },
+    {
+      "slug": "biraja-jajpur",
+      "name": "Biraja Temple, Jajpur",
+      "alternate_names": [
+        "Girija Devi",
+        "Viraja"
+      ],
+      "city": "Jajpur",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 20.8337,
+      "lon": 86.3382,
+      "verification_status": "verified",
+      "source_reference": "OSM way 672943946; Wikidata Q4915588"
+    },
+    {
+      "slug": "manikyamba-draksharamam",
+      "name": "Bhimeswara Temple, Draksharamam",
+      "alternate_names": [
+        "Manikyamba Devi",
+        "Daksharamam"
+      ],
+      "city": "Draksharamam",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.792,
+      "lon": 82.0633,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Daksharamam (Wikidata Q85757626)"
+    },
+    {
+      "slug": "kamakhya",
+      "name": "Kamakhya Temple",
+      "alternate_names": [
+        "Kamarupa Peetham"
+      ],
+      "city": "Maligaon",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 26.1664,
+      "lon": 91.7055,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kamakhya Temple (Wikidata Q3629418)"
+    },
+    {
+      "slug": "alopi-devi-prayagraj",
+      "name": "Alopi Devi Mandir, Prayagraj",
+      "alternate_names": [
+        "Alop Shankari",
+        "Madhaveshwari"
+      ],
+      "city": "Prayagraj",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.4442,
+      "lon": 81.8709,
+      "verification_status": "unverified",
+      "source_reference": "bhaktibharat.com/en/mandir/alopi-devi-mandir",
+      "notes": "Only a temple directory gives a point; it agrees with Wikipedia's Alopibagh locality (25.45, 81.8667) to under 1 km."
+    },
+    {
+      "slug": "jwalamukhi",
+      "name": "Jwalamukhi Temple",
+      "alternate_names": [
+        "Jwala Ji",
+        "Jwala Devi"
+      ],
+      "city": "Jwalamukhi",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.8752,
+      "lon": 76.3243,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Jwalamukhi temple, Himachal Pradesh",
+      "notes": "The stotra's \"Vaishnavi at Jwala\" is usually read as Jwalamukhi; some identify it with Vaishno Devi, Jammu and Kashmir.",
+      "alternatives": [
+        {
+          "slug": "vaishno-devi-bhawan",
+          "name": "Vaishno Devi Temple (Bhawan), Reasi",
+          "alternate_names": [
+            "Mata Vaishno Devi"
+          ],
+          "city": "Reasi",
+          "region": "Jammu and Kashmir",
+          "country_code": "IN",
+          "lat": 33.0301,
+          "lon": 74.9481,
+          "verification_status": "verified",
+          "source_reference": "OSM way 166322199 (linked to Wikidata Q611371, which agrees)",
+          "notes": "Some identify the stotra's \"Vaishnavi at Jwala\" with Vaishno Devi."
+        }
+      ]
+    },
+    {
+      "slug": "mangla-gauri-gaya",
+      "name": "Mangla Gauri Temple, Gaya",
+      "alternate_names": [
+        "Sarvamangala"
+      ],
+      "city": "Gaya",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 24.7749,
+      "lon": 85.0025,
+      "verification_status": "verified",
+      "source_reference": "OSM node 7045718085; Wikidata Q6749050"
+    },
+    {
+      "slug": "vishalakshi-varanasi",
+      "name": "Vishalakshi Temple, Varanasi",
+      "city": "Varanasi",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.31,
+      "lon": 83.012,
+      "verification_status": "verified",
+      "source_reference": "OSM node 7107002877; Wikidata Q7935940"
+    },
+    {
+      "slug": "sharada-peeth",
+      "name": "Sharada Peeth",
+      "alternate_names": [
+        "Sharada Devi"
+      ],
+      "city": "Sharda Tehsil",
+      "region": "Kashmir",
+      "country_code": "IN",
+      "lat": 34.7922,
+      "lon": 74.19,
+      "verification_status": "verified",
+      "source_reference": "OSM way 459389602; Wikidata Q3765487",
+      "notes": "Ruins in the Neelum valley, in Pakistan-administered Kashmir across the Line of Control. Country follows the app's India-POV boundaries."
+    }
+  ]
+}

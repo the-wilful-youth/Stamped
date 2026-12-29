@@ -131,15 +131,22 @@ describe('foundation tables (trips, photos, memories, hot lists)', () => {
     await db.exec(`insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('test-site', 'Test', 'IN', 25, 80, 'verified', 'test')`)
     expect((await as(B, `select slug from places where slug = 'test-site'`)).length).toBe(1)
     await expect(as(A, `insert into places (slug, name, country_code, lat, lon, verification_status, source_reference) values ('x', 'x', 'IN', 0, 0, 'verified', 'x')`)).rejects.toThrow(/permission denied/)
-    expect((await as(null, `select slug from places where slug = 'test-site'`)).length).toBe(1) // public catalogue (migration 0009)
+    expect((await as(null, `select slug from places where slug = 'test-site'`)).length).toBe(1) // public catalogue, readable signed out
   })
 })
 
-describe('photo links (migration 0013)', () => {
+describe('photo links', () => {
   it('link a photo to the same trip only once', async () => {
     const [t] = await as<{ id: string }>(A, `insert into trips (name) values ('Link test') returning id`)
     const [p] = await as<{ id: string }>(A, `insert into photos (original_name) values ('dup.jpg') returning id`)
     await as(A, 'insert into photo_links (photo_id, trip_id) values ($1, $2)', [p.id, t.id])
     await expect(as(A, 'insert into photo_links (photo_id, trip_id) values ($1, $2)', [p.id, t.id])).rejects.toThrow(/duplicate key/)
   })
+})
+
+describe('grants beyond RLS (0041)', () => {
+  it("signed-in users can't truncate, even their own tables (TRUNCATE ignores RLS)", async () => {
+    const { as } = await makeDb()
+    for (const table of ['visits', 'destinations', 'trips', 'places']) await expect(as(A, `truncate public.${table}`)).rejects.toThrow(/permission denied/)
+  }, 30_000) // builds its own database
 })

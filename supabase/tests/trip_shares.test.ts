@@ -1,4 +1,4 @@
-// Revocable journey links (0017): owner-only rows, anon sees one trip's public fields only through get_shared_trip.
+// Revocable journey links: owner-only rows, anon sees one trip's public fields only through get_shared_trip.
 import { createHash, randomBytes } from 'node:crypto'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { A, B, makeDb } from './harness'

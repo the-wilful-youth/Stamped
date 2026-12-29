@@ -1,0 +1,134 @@
+{
+  "slug": "churches-basilicas-india",
+  "name": "Churches & Basilicas of India",
+  "description": "Eight historic cathedrals and basilicas across India.",
+  "source_reference": "Wikipedia / Wikidata",
+  "kind": "sacred",
+  "sort": 300,
+  "places": [
+    {
+      "slug": "basilica-of-bom-jesus",
+      "name": "Basilica of Bom Jesus",
+      "alternate_names": [
+        "Basílica do Bom Jesus"
+      ],
+      "city": "North Goa district",
+      "region": "Goa",
+      "country_code": "IN",
+      "lat": 15.5009,
+      "lon": 73.9115,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Basilica of Bom Jesus",
+      "notes": "UNESCO World Heritage Site in Old Goa."
+    },
+    {
+      "slug": "se-cathedral-goa",
+      "name": "Se Cathedral",
+      "alternate_names": [
+        "Sé Catedral de Santa Catarina",
+        "Cathedral of Santa Catarina"
+      ],
+      "city": "North Goa district",
+      "region": "Goa",
+      "country_code": "IN",
+      "lat": 15.5038,
+      "lon": 73.9123,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Se Cathedral",
+      "notes": "Seat of the Archdiocese of Goa and Daman in Old Goa."
+    },
+    {
+      "slug": "basilica-of-our-lady-of-good-health",
+      "name": "Basilica of Our Lady of Good Health",
+      "alternate_names": [
+        "Sanctuary of Our Lady of Velankanni",
+        "Velankanni Church"
+      ],
+      "city": "Velankanni Special Grade Town Panchayath",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.68,
+      "lon": 79.8497,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Basilica of Our Lady of Good Health",
+      "notes": "Marian shrine in Velankanni, Nagapattinam district."
+    },
+    {
+      "slug": "san-thome-basilica",
+      "name": "San Thome Basilica",
+      "alternate_names": [
+        "St. Thomas Cathedral Basilica",
+        "National Shrine of St. Thomas Basilica"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.0336,
+      "lon": 80.2778,
+      "verification_status": "verified",
+      "source_reference": "Wikidata / OSM: San Thome Basilica",
+      "notes": "Neo-Gothic minor basilica in Mylapore, Chennai."
+    },
+    {
+      "slug": "st-pauls-cathedral-kolkata",
+      "name": "St. Paul's Cathedral",
+      "alternate_names": [
+        "St. Paul's Cathedral, Kolkata"
+      ],
+      "city": "Kolkata",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 22.5442,
+      "lon": 88.3467,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: St. Paul's Cathedral, Kolkata",
+      "notes": "19th-century Gothic Revival cathedral in Kolkata."
+    },
+    {
+      "slug": "mount-mary-basilica",
+      "name": "Mount Mary Basilica",
+      "alternate_names": [
+        "Basilica of Our Lady of the Mount",
+        "Mount Mary Church, Bandra"
+      ],
+      "city": "Mumbai",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.0467,
+      "lon": 72.8225,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Basilica of Our Lady of the Mount, Bandra",
+      "notes": "Minor basilica overlooking the Arabian Sea in Bandra, Mumbai."
+    },
+    {
+      "slug": "santa-cruz-cathedral-basilica",
+      "name": "Santa Cruz Cathedral Basilica",
+      "alternate_names": [
+        "Santa Cruz Basilica Fort Kochi"
+      ],
+      "city": "Kochi",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.965,
+      "lon": 76.2431,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Santa Cruz Cathedral Basilica, Kochi",
+      "notes": "Fort Kochi, Ernakulam district."
+    },
+    {
+      "slug": "medak-cathedral",
+      "name": "Medak Cathedral",
+      "alternate_names": [
+        "CSI Medak Cathedral"
+      ],
+      "city": "Ausulpalle",
+      "region": "Telangana",
+      "country_code": "IN",
+      "lat": 18.0537,
+      "lon": 78.2671,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Medak Cathedral",
+      "notes": "Largest church in Telangana, Medak."
+    }
+  ]
+}

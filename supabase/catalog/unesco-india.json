@@ -1,0 +1,611 @@
+{
+  "slug": "unesco-india",
+  "name": "UNESCO World Heritage Sites (India)",
+  "description": "All 45 official UNESCO World Heritage Sites in India (37 Cultural, 7 Natural, 1 Mixed).",
+  "source_reference": "UNESCO World Heritage Centre (whc.unesco.org, as of July 2026)",
+  "kind": "other",
+  "sort": 110,
+  "places": [
+    {
+      "slug": "agra-fort",
+      "name": "Agra Fort",
+      "city": "Agra",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.1798,
+      "lon": 78.0215,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #251",
+      "notes": "Cultural (1983)"
+    },
+    {
+      "slug": "ajanta-caves",
+      "name": "Ajanta Caves",
+      "city": "Pandhari",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.5531,
+      "lon": 75.7003,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #242",
+      "notes": "Cultural (1983)"
+    },
+    {
+      "slug": "ellora-caves",
+      "name": "Ellora Caves",
+      "city": "Ellora",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.0264,
+      "lon": 75.1792,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #243",
+      "notes": "Cultural (1983)"
+    },
+    {
+      "slug": "taj-mahal",
+      "name": "Taj Mahal",
+      "city": "Agra",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.1742,
+      "lon": 78.0422,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #252",
+      "notes": "Cultural (1983)"
+    },
+    {
+      "slug": "mahabalipuram-monuments",
+      "name": "Group of Monuments at Mahabalipuram",
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.6175,
+      "lon": 80.1989,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #249",
+      "notes": "Cultural (1984); primary coordinate for main complex"
+    },
+    {
+      "slug": "sun-temple-konark",
+      "name": "Sun Temple, Konârak",
+      "alternate_names": [
+        "Konark Sun Temple"
+      ],
+      "city": "Konârak",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 19.8875,
+      "lon": 86.0947,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #246",
+      "notes": "Cultural (1984)"
+    },
+    {
+      "slug": "kaziranga-national-park",
+      "name": "Kaziranga National Park",
+      "city": "Golaghat district",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 26.6667,
+      "lon": 93.4167,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #337",
+      "notes": "Natural (1985)"
+    },
+    {
+      "slug": "keoladeo-national-park",
+      "name": "Keoladeo National Park",
+      "city": "Aghapur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 27.1589,
+      "lon": 77.5086,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #340",
+      "notes": "Natural (1985)"
+    },
+    {
+      "slug": "manas-wildlife-sanctuary",
+      "name": "Manas Wildlife Sanctuary",
+      "city": "Baksa district",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 26.725,
+      "lon": 91.0306,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #338",
+      "notes": "Natural (1985)"
+    },
+    {
+      "slug": "churches-and-convents-of-goa",
+      "name": "Churches and Convents of Goa",
+      "city": "North Goa district",
+      "region": "Goa",
+      "country_code": "IN",
+      "lat": 15.5022,
+      "lon": 73.9117,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #234",
+      "notes": "Cultural (1986)"
+    },
+    {
+      "slug": "fatehpur-sikri",
+      "name": "Fatehpur Sikri",
+      "city": "Fatehpur Sikri",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.0975,
+      "lon": 77.6665,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #255",
+      "notes": "Cultural (1986)"
+    },
+    {
+      "slug": "hampi-monuments",
+      "name": "Group of Monuments at Hampi",
+      "alternate_names": [
+        "Hampi"
+      ],
+      "city": "Kaddiramapura",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 15.3144,
+      "lon": 76.4717,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #241",
+      "notes": "Cultural (1986)"
+    },
+    {
+      "slug": "khajuraho-monuments",
+      "name": "Khajuraho Group of Monuments",
+      "alternate_names": [
+        "Khajuraho"
+      ],
+      "city": "Khajuraho",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 24.8525,
+      "lon": 79.9208,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #240",
+      "notes": "Cultural (1986); coordinate for Western Group"
+    },
+    {
+      "slug": "elephanta-caves",
+      "name": "Elephanta Caves",
+      "city": "Nhava",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.9667,
+      "lon": 72.9358,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #244",
+      "notes": "Cultural (1987)"
+    },
+    {
+      "slug": "great-living-chola-temples",
+      "name": "Great Living Chola Temples",
+      "city": "Thanjavur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.7831,
+      "lon": 79.1325,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #250bis",
+      "notes": "Cultural (1987, extended 2004); coordinate for Thanjavur Brihadisvara Temple"
+    },
+    {
+      "slug": "pattadakal-monuments",
+      "name": "Group of Monuments at Pattadakal",
+      "alternate_names": [
+        "Pattadakal"
+      ],
+      "city": "Pattadakallu",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 15.9514,
+      "lon": 75.8147,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #239rev",
+      "notes": "Cultural (1987)"
+    },
+    {
+      "slug": "sundarbans-national-park",
+      "name": "Sundarbans National Park",
+      "city": "South 24 Parganas district",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 21.945,
+      "lon": 88.8958,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #452",
+      "notes": "Natural (1987)"
+    },
+    {
+      "slug": "nanda-devi-valley-of-flowers",
+      "name": "Nanda Devi and Valley of Flowers National Parks",
+      "city": "Chamoli district",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.7167,
+      "lon": 79.6667,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #335bis",
+      "notes": "Natural (1988, extended 2005)"
+    },
+    {
+      "slug": "buddhist-monuments-sanchi",
+      "name": "Buddhist Monuments at Sanchi",
+      "alternate_names": [
+        "Sanchi Stupa"
+      ],
+      "city": "Raisen district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.4794,
+      "lon": 77.7397,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #524",
+      "notes": "Cultural (1989)"
+    },
+    {
+      "slug": "humayuns-tomb-delhi",
+      "name": "Humayun's Tomb, Delhi",
+      "alternate_names": [
+        "Humayun's Tomb"
+      ],
+      "city": "Delhi",
+      "region": "Delhi",
+      "country_code": "IN",
+      "lat": 28.5931,
+      "lon": 77.2506,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #232bis",
+      "notes": "Cultural (1993)"
+    },
+    {
+      "slug": "qutb-minar-delhi",
+      "name": "Qutb Minar and its Monuments, Delhi",
+      "alternate_names": [
+        "Qutb Minar"
+      ],
+      "city": "Delhi",
+      "region": "Delhi",
+      "country_code": "IN",
+      "lat": 28.5244,
+      "lon": 77.1853,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #233",
+      "notes": "Cultural (1993)"
+    },
+    {
+      "slug": "mountain-railways-of-india",
+      "name": "Mountain Railways of India",
+      "city": "Siliguri",
+      "country_code": "IN",
+      "lat": 26.68,
+      "lon": 88.46,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #944",
+      "notes": "Cultural (1999, extended 2005, 2008); serial across WB, TN, HR/HP; coordinate for Darjeeling Himalayan Railway"
+    },
+    {
+      "slug": "mahabodhi-temple-bodh-gaya",
+      "name": "Mahabodhi Temple Complex at Bodh Gaya",
+      "alternate_names": [
+        "Bodh Gaya"
+      ],
+      "city": "Bodhgaya",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 24.6961,
+      "lon": 84.9914,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1056",
+      "notes": "Cultural (2002)"
+    },
+    {
+      "slug": "rock-shelters-of-bhimbetka",
+      "name": "Rock Shelters of Bhimbetka",
+      "alternate_names": [
+        "Bhimbetka"
+      ],
+      "city": "Obaidullaganj",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.9383,
+      "lon": 77.6131,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #925",
+      "notes": "Cultural (2003)"
+    },
+    {
+      "slug": "champaner-pavagadh-archaeological-park",
+      "name": "Champaner-Pavagadh Archaeological Park",
+      "city": "Manchi Haveli, Pavagadh",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.4833,
+      "lon": 73.5333,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1101",
+      "notes": "Cultural (2004)"
+    },
+    {
+      "slug": "chhatrapati-shivaji-terminus",
+      "name": "Chhatrapati Shivaji Terminus (formerly Victoria Terminus)",
+      "alternate_names": [
+        "CSMT"
+      ],
+      "city": "Mumbai",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.9397,
+      "lon": 72.8356,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #945",
+      "notes": "Cultural (2004)"
+    },
+    {
+      "slug": "red-fort-complex",
+      "name": "Red Fort Complex",
+      "alternate_names": [
+        "Red Fort",
+        "Lal Qila"
+      ],
+      "city": "Delhi",
+      "region": "Delhi",
+      "country_code": "IN",
+      "lat": 28.6558,
+      "lon": 77.2403,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #231rev",
+      "notes": "Cultural (2007)"
+    },
+    {
+      "slug": "jantar-mantar-jaipur",
+      "name": "The Jantar Mantar, Jaipur",
+      "alternate_names": [
+        "Jantar Mantar"
+      ],
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9247,
+      "lon": 75.8244,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1338",
+      "notes": "Cultural (2010)"
+    },
+    {
+      "slug": "western-ghats",
+      "name": "Western Ghats",
+      "city": "Thiruvananthapuram district",
+      "country_code": "IN",
+      "lat": 8.5297,
+      "lon": 77.2497,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1342",
+      "notes": "Natural (2012); serial of 39 components across MH, GA, KA, KL, TN; primary UNESCO coordinate"
+    },
+    {
+      "slug": "hill-forts-of-rajasthan",
+      "name": "Hill Forts of Rajasthan",
+      "city": "Surajpol",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 24.8833,
+      "lon": 74.6461,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #247rev",
+      "notes": "Cultural (2013); serial of 6 forts; coordinate for Chittorgarh Fort"
+    },
+    {
+      "slug": "great-himalayan-national-park",
+      "name": "Great Himalayan National Park Conservation Area",
+      "city": "Kullu district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.8333,
+      "lon": 77.5833,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1406rev",
+      "notes": "Natural (2014)"
+    },
+    {
+      "slug": "rani-ki-vav-patan",
+      "name": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+      "alternate_names": [
+        "Rani ki Vav"
+      ],
+      "city": "Anavada",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.8583,
+      "lon": 72.1003,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #922",
+      "notes": "Cultural (2014)"
+    },
+    {
+      "slug": "nalanda-mahavihara",
+      "name": "Archaeological Site of Nalanda Mahavihara at Nalanda, Bihar",
+      "alternate_names": [
+        "Nalanda"
+      ],
+      "city": "Kapatia",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.1367,
+      "lon": 85.4439,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1502",
+      "notes": "Cultural (2016)"
+    },
+    {
+      "slug": "khangchendzonga-national-park",
+      "name": "Khangchendzonga National Park",
+      "city": "Mangan district",
+      "region": "Sikkim",
+      "country_code": "IN",
+      "lat": 27.7647,
+      "lon": 88.3772,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1513",
+      "notes": "Mixed (2016)"
+    },
+    {
+      "slug": "le-corbusier-chandigarh-capitol",
+      "name": "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+      "alternate_names": [
+        "Chandigarh Capitol Complex"
+      ],
+      "city": "Chandigarh",
+      "region": "Chandigarh",
+      "country_code": "IN",
+      "lat": 30.7575,
+      "lon": 76.8056,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1321rev",
+      "notes": "Cultural (2016); transnational serial site; coordinate for Complexe du Capitole, Chandigarh"
+    },
+    {
+      "slug": "historic-city-of-ahmadabad",
+      "name": "Historic City of Ahmadabad",
+      "alternate_names": [
+        "Ahmedabad"
+      ],
+      "city": "Ahmedabad",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.0264,
+      "lon": 72.5881,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1551",
+      "notes": "Cultural (2017)"
+    },
+    {
+      "slug": "victorian-gothic-art-deco-mumbai",
+      "name": "Victorian Gothic and Art Deco Ensembles of Mumbai",
+      "city": "Mumbai",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.9297,
+      "lon": 72.83,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1480",
+      "notes": "Cultural (2018)"
+    },
+    {
+      "slug": "jaipur-city",
+      "name": "Jaipur City, Rajasthan",
+      "alternate_names": [
+        "Pink City"
+      ],
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9242,
+      "lon": 75.8217,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1605",
+      "notes": "Cultural (2019)"
+    },
+    {
+      "slug": "dholavira-harappan-city",
+      "name": "Dholavira: a Harappan City",
+      "alternate_names": [
+        "Dholavira"
+      ],
+      "city": "Dholavira",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.8883,
+      "lon": 70.2131,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1645",
+      "notes": "Cultural (2021)"
+    },
+    {
+      "slug": "kakatiya-rudreshwara-ramappa-temple",
+      "name": "Kakatiya Rudreshwara (Ramappa) Temple, Telangana",
+      "alternate_names": [
+        "Ramappa Temple"
+      ],
+      "city": "Palampet",
+      "region": "Telangana",
+      "country_code": "IN",
+      "lat": 18.2592,
+      "lon": 79.9433,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1570",
+      "notes": "Cultural (2021)"
+    },
+    {
+      "slug": "sacred-ensembles-of-the-hoysalas",
+      "name": "Sacred Ensembles of the Hoysalas",
+      "city": "Shankaradevarapete",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 13.1628,
+      "lon": 75.8604,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1670",
+      "notes": "Cultural (2023); serial of 3 temples (Belur, Halebidu, Somanathapura); coordinate for Belur"
+    },
+    {
+      "slug": "santiniketan",
+      "name": "Santiniketan",
+      "city": "Bolpur",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 23.6803,
+      "lon": 87.6847,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1375",
+      "notes": "Cultural (2023)"
+    },
+    {
+      "slug": "moidams-ahom-dynasty",
+      "name": "Moidams – the Mound-Burial System of the Ahom Dynasty",
+      "alternate_names": [
+        "Moidams"
+      ],
+      "city": "Sivasagar district",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 26.9412,
+      "lon": 94.8764,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1711",
+      "notes": "Cultural (2024)"
+    },
+    {
+      "slug": "maratha-military-landscapes",
+      "name": "Maratha Military Landscapes of India",
+      "city": "Salher",
+      "country_code": "IN",
+      "lat": 20.7225,
+      "lon": 73.9425,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #1739",
+      "notes": "Cultural (2025); serial of 12 forts across Maharashtra (11) and Tamil Nadu (Gingee); coordinate for Salher Fort"
+    },
+    {
+      "slug": "ancient-buddhist-site-sarnath",
+      "name": "Ancient Buddhist Site of Sarnath",
+      "alternate_names": [
+        "Sarnath"
+      ],
+      "city": "Varanasi",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.3808,
+      "lon": 83.0244,
+      "verification_status": "verified",
+      "source_reference": "UNESCO World Heritage Centre ref #927",
+      "notes": "Cultural (2026); serial of 2 components; coordinate for Archaeological Remains of Sarnath"
+    }
+  ]
+}

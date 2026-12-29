@@ -58,7 +58,7 @@ flowchart LR
 
   subgraph Backend["Supabase (ap-south-1)"]
     Auth["Auth (Google OAuth / Email)"]
-    DB["Postgres + RLS<br/>(39 migrations)"]
+    DB["Postgres + RLS<br/>(baseline + catalogue JSON)"]
     Store["Private Storage<br/>(thumbnails & photos)"]
   end
 
@@ -103,8 +103,10 @@ src/
   features/     constellation, destinations, wishlist, trips, memories, hotlists,
                 mylists, sealbook, share, stats, discovery, import, settings
   lib/          Supabase client, geo, geocoding, EXIF, thumbnails, Google Drive, offline cache
+scripts/        Hot Lists catalogue sync (check, SQL, apply)
 supabase/
-  migrations/   Ordered Postgres schema, RLS policies, RPCs, views, and seed data
+  catalog/      Hot Lists, one JSON file per list: the source of truth, edited in place
+  migrations/   Schema: one squashed baseline plus later changes (RLS, RPCs, views, grants)
   tests/        PGlite RLS & database behaviour tests
 ```
 
@@ -126,14 +128,19 @@ VITE_SUPABASE_URL=https://<your-ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<your-publishable-key>
 ```
 
-Apply migrations and start the app:
+Apply migrations, load the Hot Lists catalogue, and start the app:
 
 ```sh
 npx supabase login
 npx supabase link --project-ref <your-ref>
 npx supabase db push --remote
+npm run catalog:apply -- --yes   # needs DATABASE_URL in .env.local (see supabase/catalog/README.md)
 npm run dev
 ```
+
+Catalogue changes (a site's coordinates, a new list) go in `supabase/catalog/*.json`, never a migration. Schema changes
+are hand-written migrations. Supabase grants `ALL` on new tables to `anon` and `authenticated` by default, so a new table
+must `revoke all ... from anon, authenticated` before granting what it needs.
 
 ### Scripts
 
@@ -143,6 +150,8 @@ npm run dev
 | `npm test` | Run unit tests and PGlite Postgres RLS/migration tests |
 | `npm run test:e2e` | Playwright E2E tests (signed-in tests run when `E2E_EMAIL` and `E2E_PASSWORD` are set) |
 | `npm run lint` | Lint with `oxlint` |
+| `npm run catalog:check` | Validate the Hot Lists JSON files (no database) |
+| `npm run catalog:apply` | Dry run of syncing the catalogue to `DATABASE_URL`; add `-- --yes` to apply |
 | `npm run build` | Type-check (`tsc -b`) and build production bundle + PWA assets |
 
 ### Optional environment variables

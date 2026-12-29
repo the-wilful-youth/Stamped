@@ -1,4 +1,4 @@
-// Public atlas links (0025): owner-only rows; anon sees visited pins + followed list counts only through get_shared_atlas.
+// Public atlas links: owner-only rows; anon sees visited pins + followed list counts only through get_shared_atlas.
 import { createHash, randomBytes } from 'node:crypto'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { A, B, makeDb } from './harness'
@@ -83,7 +83,7 @@ describe('get_shared_atlas', () => {
   })
 })
 
-describe('custom handle (0039)', () => {
+describe('custom handle', () => {
   const setHandle = (user: string, id: string, handle: string | null) => as(user, 'update atlas_shares set handle = $2 where id = $1 returning id', [id, handle])
   const byHandle = async (user: string | null, h: string) => (await as<{ j: unknown }>(user, 'select public.get_public_atlas($1) as j', [h]))[0].j
 

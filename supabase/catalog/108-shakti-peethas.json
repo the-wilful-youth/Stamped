@@ -1,0 +1,244 @@
+{
+  "slug": "108-shakti-peethas",
+  "name": "108 Shakti Peethas (Identified Sites)",
+  "description": "The 29 confirmed earthly sites from the Devi Bhagavata Purana 7.30 litany of 108 pithas. Broad rivers/mountains, disputed, unidentified, and cosmic entries (~79) are omitted rather than guessed.",
+  "source_reference": "Devi Bhagavata Purana 7.30.55–83 (Srimad Devi Bhagavatam); cross-checked with D.C. Sircar, The Śākta Pīṭhas (1948)",
+  "kind": "sacred",
+  "sort": 130,
+  "places": [
+    "vishalakshi-varanasi",
+    {
+      "slug": "lalita-devi-naimisharanya",
+      "name": "Lalita Devi Temple, Naimisharanya",
+      "alternate_names": [
+        "Lingadharini"
+      ],
+      "city": "Naimisharanya",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.3486,
+      "lon": 80.4864,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Naimisharanya (Shri Naimishnath coordinate); Devi Bhagavata Purana 7.30.55",
+      "notes": "Devi Bhagavata Purana 7.30.55: Naimisharanya — Goddess Lingadharini (modern Shakti Peetha is Lalita Devi Temple; coordinate is Naimisharanya tirtha center)."
+    },
+    "alopi-devi-prayagraj",
+    {
+      "slug": "lingaraja-ekamra-bhubaneswar",
+      "name": "Lingaraja Temple (Ekamra Kshetra), Bhubaneswar",
+      "alternate_names": [
+        "Kirtimati",
+        "Ekamrapitha"
+      ],
+      "city": "Bhubaneswar",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 20.2383,
+      "lon": 85.8336,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Lingaraja Temple; Devi Bhagavata Purana 7.30.59",
+      "notes": "Devi Bhagavata Purana 7.30.59: Ekamrapitha — Goddess Kirtimati. Ekamra Kshetra is old Bhubaneswar, centered on Lingaraja Temple."
+    },
+    {
+      "slug": "brahma-temple-pushkar",
+      "name": "Pushkar (Brahma & Savitri Temple Complex)",
+      "alternate_names": [
+        "Puruhuta",
+        "Pushkara"
+      ],
+      "city": "Ganahera",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.4872,
+      "lon": 74.5542,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Brahma Temple, Pushkar; Devi Bhagavata Purana 7.30.59",
+      "notes": "Devi Bhagavata Purana 7.30.59: Pushkara — Goddess Puruhuta. Pushkar is identified, though Puruhuta has no standalone major shrine distinct from Savitri/Gayatri/Brahma temples."
+    },
+    "kedarnath",
+    {
+      "slug": "bhadrakali-gokarna",
+      "name": "Bhadrakali Temple, Gokarna",
+      "alternate_names": [
+        "Bhadrakarnika"
+      ],
+      "city": "Gokarna",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 14.55,
+      "lon": 74.3167,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Gokarna, Karnataka; Devi Bhagavata Purana 7.30.60",
+      "notes": "Devi Bhagavata Purana 7.30.60: Gokarna — Goddess Bhadrakarnika (coordinate is Gokarna town point)."
+    },
+    {
+      "slug": "sthaneshwar-kurukshetra",
+      "name": "Sthaneshwar Mahadev / Bhadrakali Temple, Kurukshetra",
+      "alternate_names": [
+        "Sthaneshvara",
+        "Bhavani"
+      ],
+      "city": "Kurukshetra",
+      "region": "Haryana",
+      "country_code": "IN",
+      "lat": 29.9667,
+      "lon": 76.8167,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Sthaneshwar Mahadev Temple; Devi Bhagavata Purana 7.30.61",
+      "notes": "Devi Bhagavata Purana 7.30.61: Sthaneshvara — Goddess Bhavani. Sthaneshvara is Thanesar/Kurukshetra; modern tradition also centers on nearby Devikoop Bhadrakali Temple."
+    },
+    "srisailam",
+    {
+      "slug": "kalinjar-fort",
+      "name": "Kalinjar Fort (Kalika / Neelkanth Shrine)",
+      "alternate_names": [
+        "Kalanjara"
+      ],
+      "city": "Kalinjar",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 24.9997,
+      "lon": 80.4852,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Kalinjar Fort; Devi Bhagavata Purana 7.30.62",
+      "notes": "Devi Bhagavata Purana 7.30.62: Kalanjara — Goddess Kali (hilltop fort complex point)."
+    },
+    "muktinath-shalagrama",
+    {
+      "slug": "maya-devi-haridwar",
+      "name": "Maya Devi Temple, Haridwar",
+      "alternate_names": [
+        "Mayapuri",
+        "Kumari"
+      ],
+      "city": "Haridwar",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 29.95,
+      "lon": 78.1619,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Maya Devi Temple, Haridwar (Wikidata Q6796681); Devi Bhagavata Purana 7.30.64",
+      "notes": "Devi Bhagavata Purana 7.30.64: Mayapuri — Goddess Kumari (overlaps with 7.30.68 Gangadvara — Ratipriya)."
+    },
+    "mangla-gauri-gaya",
+    "vimala-temple-puri",
+    {
+      "slug": "ekvira-karla",
+      "name": "Ekvira Aai Temple, Karla",
+      "alternate_names": [
+        "Ekavira",
+        "Sahyadri"
+      ],
+      "city": "Karla",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.7833,
+      "lon": 73.4706,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Karla Caves; Devi Bhagavata Purana 7.30.67",
+      "notes": "Devi Bhagavata Purana 7.30.67: Sahyadri — Goddess Ekavira. Contested between Ekvira Aai Temple at Karla Caves and Renuka/Ekaveerika Temple at Mahur."
+    },
+    {
+      "slug": "rukmini-devi-dwarka",
+      "name": "Rukmini Devi Temple, Dwarka",
+      "alternate_names": [
+        "Dvaravati"
+      ],
+      "city": "Dwarka",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.2575,
+      "lon": 68.9644,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Rukmini Devi Temple (Wikidata Q24931006); Devi Bhagavata Purana 7.30.69",
+      "notes": "Devi Bhagavata Purana 7.30.69: Dvaravati — Goddess Rukmini (~2 km north of Dwarkadhish Temple)."
+    },
+    {
+      "slug": "radha-vallabh-vrindavan",
+      "name": "Shri Radha Vallabh Temple, Vrindavan",
+      "alternate_names": [
+        "Vrindavana",
+        "Radha"
+      ],
+      "city": "Vrindavan",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.5812,
+      "lon": 77.692,
+      "verification_status": "contested",
+      "source_reference": "Wikipedia: Radha Vallabh Temple, Vrindavan; Devi Bhagavata Purana 7.30.69",
+      "notes": "Devi Bhagavata Purana 7.30.69: Vrindavana — Goddess Radha. Multiple major Vrindavan temples represent Radha worship."
+    },
+    {
+      "slug": "krishna-janmasthan-mathura",
+      "name": "Krishna Janmasthan Temple Complex, Mathura",
+      "alternate_names": [
+        "Devaki"
+      ],
+      "city": "Mathura",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.5047,
+      "lon": 77.6698,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Krishna Janmasthan Temple Complex; Devi Bhagavata Purana 7.30.70",
+      "notes": "Devi Bhagavata Purana 7.30.70: Mathura — Goddess Devaki."
+    },
+    {
+      "slug": "vindhyavasini-vindhyachal",
+      "name": "Vindhyavasini Temple, Vindhyachal",
+      "alternate_names": [
+        "Vindhyachala",
+        "Vindhyadhivasini"
+      ],
+      "city": "Vindhyachal",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.1614,
+      "lon": 82.5008,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vindhyachal; Devi Bhagavata Purana 7.30.70",
+      "notes": "Devi Bhagavata Purana 7.30.70: Vindhyachala — Goddess Vindhyadhivasini (Vindhyavasini)."
+    },
+    "mahalakshmi-kolhapur",
+    "vaidyanath",
+    "mahakaleshwar",
+    "amarkantak-narmada-udgam",
+    "somnath",
+    "devi-talab-jalandhar",
+    "kashi-vishwanath",
+    {
+      "slug": "shankhodhara-bet-dwarka",
+      "name": "Bet Dwarka (Shankhodhara)",
+      "alternate_names": [
+        "Shankhodhara",
+        "Dhara"
+      ],
+      "city": "Aramda",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.4494,
+      "lon": 69.1172,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Bet Dwarka; Devi Bhagavata Purana 7.30.78",
+      "notes": "Devi Bhagavata Purana 7.30.78: Shankhodhara — Goddess Dhara (coordinate is Bet Dwarka island point)."
+    },
+    {
+      "slug": "pindaraka-pindara",
+      "name": "Pindara Group of Temples (Pindaraka)",
+      "alternate_names": [
+        "Pindaraka",
+        "Dhriti"
+      ],
+      "city": "Pindtarak",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.2644,
+      "lon": 69.2528,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pindara, Gujarat; Devi Bhagavata Purana 7.30.78",
+      "notes": "Devi Bhagavata Purana 7.30.78: Pindaraka — Goddess Dhriti (historic coastal pilgrimage site near Dwarka)."
+    },
+    "badrinath"
+  ]
+}

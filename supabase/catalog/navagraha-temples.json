@@ -1,0 +1,139 @@
+{
+  "slug": "navagraha-temples",
+  "name": "Navagraha Temples",
+  "description": "Nine planetary temples around Kumbakonam and Thanjavur in Tamil Nadu.",
+  "source_reference": "Navagraha temples of Tamil Nadu (Wikipedia: Navagraha temples)",
+  "kind": "sacred",
+  "sort": 100,
+  "places": [
+    {
+      "slug": "suryanar-kovil",
+      "name": "Suryanar Kovil",
+      "city": "Sooriyanarkoil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.0297,
+      "lon": 79.4778,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Suriyanar Temple (11°1′47″N 79°28′40″E); corrected from 11.0165, 79.4793 (~1.5 km south)",
+      "notes": "Dedicated to Surya (Sun)."
+    },
+    {
+      "slug": "thingalur-kailasanathar",
+      "name": "Kailasanathar Temple, Thingalur",
+      "alternate_names": [
+        "Thingalur"
+      ],
+      "city": "Thingalur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9001,
+      "lon": 79.1376,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Kailasanathar Temple, Thingalur",
+      "notes": "Dedicated to Chandra (Moon)."
+    },
+    {
+      "slug": "vaitheeswaran-kovil",
+      "name": "Vaitheeswaran Kovil",
+      "city": "Vaitheeshwaran Koil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1999,
+      "lon": 79.7118,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Vaitheeswaran Koil",
+      "notes": "Dedicated to Mangala (Mars)."
+    },
+    {
+      "slug": "thiruvenkadu-swetharanyeswarar",
+      "name": "Swetharanyeswarar Temple, Thiruvenkadu",
+      "alternate_names": [
+        "Thiruvenkadu"
+      ],
+      "city": "Thiruvenkadu",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1743,
+      "lon": 79.8054,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Swetharanyeswarar Temple",
+      "notes": "Dedicated to Budha (Mercury)."
+    },
+    {
+      "slug": "alangudi-apatsahayeswarar",
+      "name": "Apatsahayeswarar Temple, Alangudi",
+      "alternate_names": [
+        "Alangudi"
+      ],
+      "city": "Alangudi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8186,
+      "lon": 79.4139,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Apatsahayeswarar Temple, Alangudi",
+      "notes": "Dedicated to Guru / Brihaspati (Jupiter)."
+    },
+    {
+      "slug": "kanjanur-agneeswarar",
+      "name": "Agneeswarar Temple, Kanjanur",
+      "alternate_names": [
+        "Kanjanur"
+      ],
+      "city": "Kanjanur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.0558,
+      "lon": 79.4836,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Agniswarar Temple, Kanjanur",
+      "notes": "Dedicated to Shukra (Venus)."
+    },
+    {
+      "slug": "thirunallar-dharbaranyeswarar",
+      "name": "Dharbaranyeswarar Temple, Thirunallar",
+      "alternate_names": [
+        "Thirunallar"
+      ],
+      "city": "Thirunallar",
+      "region": "Puducherry",
+      "country_code": "IN",
+      "lat": 10.9255,
+      "lon": 79.7866,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Thirunallar Saniswaran Temple",
+      "notes": "Dedicated to Shani (Saturn)."
+    },
+    {
+      "slug": "thirunageswaram-naganathaswamy",
+      "name": "Naganathaswamy Temple, Thirunageswaram",
+      "alternate_names": [
+        "Thirunageswaram"
+      ],
+      "city": "Thirunageswaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9615,
+      "lon": 79.4307,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Naganathaswamy Temple, Thirunageswaram",
+      "notes": "Dedicated to Rahu."
+    },
+    {
+      "slug": "keezhaperumpallam-naganathaswamy",
+      "name": "Naganathaswamy Temple, Keezhaperumpallam",
+      "alternate_names": [
+        "Keezhaperumpallam"
+      ],
+      "city": "Keezhaperumpallam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1506,
+      "lon": 79.8548,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Navagraha temples / Keezhaperumpallam",
+      "notes": "Dedicated to Ketu."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "slug": "high-passes-india",
+  "name": "High Mountain Passes of India",
+  "description": "Ten iconic Himalayan motorable passes across Ladakh, Himachal, Sikkim, and Arunachal.",
+  "source_reference": "Wikipedia",
+  "kind": "other",
+  "sort": 340,
+  "places": [
+    {
+      "slug": "umling-la",
+      "name": "Umling La",
+      "alternate_names": [
+        "Umlingla Pass"
+      ],
+      "city": "Leh district",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 32.6931,
+      "lon": 79.2714,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Umling La",
+      "notes": "High-altitude motorable pass in eastern Ladakh (c. 5,798 m)."
+    },
+    {
+      "slug": "khardung-la",
+      "name": "Khardung La",
+      "alternate_names": [
+        "Khardzong La"
+      ],
+      "city": "Leh",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 34.2783,
+      "lon": 77.6042,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Khardung La",
+      "notes": "Gateway between Leh and Nubra/Shyok valleys."
+    },
+    {
+      "slug": "chang-la",
+      "name": "Chang La",
+      "alternate_names": [
+        "Changla Pass"
+      ],
+      "city": "Leh district",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 34.0469,
+      "lon": 77.9306,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chang La",
+      "notes": "Pass on route between Leh and Pangong Tso."
+    },
+    {
+      "slug": "tanglang-la",
+      "name": "Tanglang La",
+      "alternate_names": [
+        "Taglang La"
+      ],
+      "city": "Leh district",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 33.5078,
+      "lon": 77.77,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Taglang La",
+      "notes": "High pass on Leh–Manali Highway (NH 3)."
+    },
+    {
+      "slug": "rohtang-pass",
+      "name": "Rohtang Pass",
+      "alternate_names": [
+        "Rohtang La"
+      ],
+      "city": "Lahaul and Spiti district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 32.3714,
+      "lon": 77.2464,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Rohtang Pass",
+      "notes": "Connects Kullu Valley with Lahaul and Spiti valleys."
+    },
+    {
+      "slug": "zoji-la",
+      "name": "Zoji La",
+      "alternate_names": [
+        "Zojila Pass"
+      ],
+      "city": "Gumri",
+      "region": "Ladakh",
+      "country_code": "IN",
+      "lat": 34.2789,
+      "lon": 75.4719,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Zoji La",
+      "notes": "Connects Srinagar/Kashmir Valley with Dras/Ladakh."
+    },
+    {
+      "slug": "nathu-la",
+      "name": "Nathu La",
+      "alternate_names": [
+        "Nathula Pass"
+      ],
+      "city": "Sherathang",
+      "region": "Sikkim",
+      "country_code": "IN",
+      "lat": 27.3869,
+      "lon": 88.8308,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nathu La",
+      "notes": "Border pass in East Sikkim on the Dongkya Range."
+    },
+    {
+      "slug": "sela-pass",
+      "name": "Sela Pass",
+      "alternate_names": [
+        "Se La"
+      ],
+      "city": "Tawang district",
+      "region": "Arunachal Pradesh",
+      "country_code": "IN",
+      "lat": 27.5047,
+      "lon": 92.1047,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sela Pass",
+      "notes": "Connects Tawang district with West Kameng."
+    },
+    {
+      "slug": "kunzum-pass",
+      "name": "Kunzum Pass",
+      "alternate_names": [
+        "Kunzum La"
+      ],
+      "city": "Lahaul and Spiti district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 32.4158,
+      "lon": 77.6486,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kunzum Pass",
+      "notes": "Connects Lahaul Valley and Spiti Valley."
+    },
+    {
+      "slug": "baralacha-la",
+      "name": "Baralacha La",
+      "alternate_names": [
+        "Bara-lacha la"
+      ],
+      "city": "Lahaul and Spiti district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 32.7586,
+      "lon": 77.4203,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bara-lacha la",
+      "notes": "Zanskar range pass on Leh–Manali Highway."
+    }
+  ]
+}

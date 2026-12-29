@@ -1,0 +1,75 @@
+{
+  "slug": "panch-badri",
+  "name": "Panch Badri",
+  "description": "Five Vishnu shrines of Garhwal, Uttarakhand (Vridha & Bhavishya Badri marked unverified).",
+  "source_reference": "Panch Badri / Sapta Badri tradition",
+  "kind": "sacred",
+  "sort": 210,
+  "places": [
+    "badrinath",
+    {
+      "slug": "adi-badri-uttarakhand",
+      "name": "Adi Badri",
+      "alternate_names": [
+        "Adi Badri Temple Complex",
+        "Adibadri"
+      ],
+      "city": "Bhalsaun",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.1561,
+      "lon": 79.2266,
+      "verification_status": "verified",
+      "source_reference": "Wikidata / Mapcarta: Adi Badri Temple Complex, Chamoli",
+      "notes": "Ancient temple complex near Karnaprayag, Chamoli district."
+    },
+    {
+      "slug": "vridha-badri",
+      "name": "Vridha Badri (Vriddha Badri)",
+      "alternate_names": [
+        "Vriddha Badri",
+        "Animath Badri"
+      ],
+      "city": "Joshimath",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.5505,
+      "lon": 79.5648,
+      "verification_status": "unverified",
+      "source_reference": "Secondary map listings for Animath, Chamoli",
+      "notes": "Located in Animath village near Joshimath. Sapta Badri tradition also adds Dhyan Badri and Ardha Badri."
+    },
+    {
+      "slug": "yogdhyan-badri",
+      "name": "Yogdhyan Badri",
+      "alternate_names": [
+        "Yogadhyan Badri",
+        "Pandukeshwar Badri"
+      ],
+      "city": "Nayachutti",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.6339,
+      "lon": 79.5475,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pandukeshwar / Yogdhyan Badri",
+      "notes": "Winter seat of the Utsava murti of Badrinath in Pandukeshwar."
+    },
+    {
+      "slug": "bhavishya-badri",
+      "name": "Bhavishya Badri",
+      "alternate_names": [
+        "Bhavishya Badri Temple",
+        "Subain Badri"
+      ],
+      "city": "Rini",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.4825,
+      "lon": 79.6417,
+      "verification_status": "unverified",
+      "source_reference": "Secondary listings for Subain near Tapovan, Chamoli",
+      "notes": "Alternate Sapta Badri lists also include Dhyan Badri, Ardha Badri, and Narasingh Badri."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "64-yogini-temples",
+  "name": "Surviving 64 Yogini Temples",
+  "description": "Six major surviving Chausath Yogini temples across Odisha, Madhya Pradesh, and Uttar Pradesh.",
+  "source_reference": "UNESCO Tentative List & Wikipedia",
+  "kind": "other",
+  "sort": 260,
+  "places": [
+    {
+      "slug": "chausath-yogini-hirapur",
+      "name": "Chausath Yogini Temple, Hirapur",
+      "alternate_names": [
+        "Mahamaya Temple",
+        "64 Yogini Temple Hirapur"
+      ],
+      "city": "Hirapur",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 20.2265,
+      "lon": 85.8756,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chausath Yogini Temple, Hirapur",
+      "notes": "9th-century hypaethral circular temple near Bhubaneswar."
+    },
+    {
+      "slug": "chausath-yogini-ranipur-jharial",
+      "name": "Chausath Yogini Temple, Ranipur-Jharial",
+      "alternate_names": [
+        "64 Yogini Temple Ranipur-Jharial",
+        "Soma Tirtha"
+      ],
+      "city": "Ranipur-Jharial",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 20.2829,
+      "lon": 82.9641,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia / ASI: Chausath Yogini Temple, Ranipur-Jharial",
+      "notes": "Balangir district, Odisha."
+    },
+    {
+      "slug": "chausath-yogini-bhedaghat",
+      "name": "Chausath Yogini Temple, Bhedaghat",
+      "alternate_names": [
+        "64 Yogini Temple Jabalpur",
+        "Bhedaghat Yogini Temple"
+      ],
+      "city": "Bhedaghat",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.1314,
+      "lon": 79.7978,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q17883316 / OpenStreetMap",
+      "notes": "10th-century Kalachuri temple overlooking the Narmada at Bhedaghat."
+    },
+    {
+      "slug": "chausath-yogini-mitaoli",
+      "name": "Chausath Yogini Temple, Mitaoli",
+      "alternate_names": [
+        "Ekattarso Mahadeva Temple",
+        "Morena Chausath Yogini"
+      ],
+      "city": "Mitaoli",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 26.4368,
+      "lon": 78.2352,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chausath Yogini Temple, Morena",
+      "notes": "Morena district, Madhya Pradesh."
+    },
+    {
+      "slug": "chausath-yogini-khajuraho",
+      "name": "Chausath Yogini Temple, Khajuraho",
+      "alternate_names": [
+        "Khajuraho 64 Yogini Temple"
+      ],
+      "city": "Khajuraho",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 24.8495,
+      "lon": 79.9181,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia / UNESCO: Chausath Yogini Temple, Khajuraho",
+      "notes": "Oldest surviving temple in the Khajuraho Group of Monuments."
+    },
+    {
+      "slug": "chausath-yogini-dudhai",
+      "name": "Chausath Yogini Temple, Dudhai",
+      "alternate_names": [
+        "Akhara Chausath Yogini",
+        "Dudhai Yogini Temple"
+      ],
+      "city": "Dudhai",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 24.4365,
+      "lon": 78.3923,
+      "verification_status": "verified",
+      "source_reference": "UNESCO Tentative List: Serial Nomination of Chausath Yogini Temples",
+      "notes": "Lalitpur district, Uttar Pradesh."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "forts-of-rajasthan",
+  "name": "Forts of Rajasthan",
+  "description": "Nine iconic hill, desert, and water forts of Rajasthan.",
+  "source_reference": "Wikipedia / UNESCO / OSM",
+  "kind": "other",
+  "sort": 330,
+  "places": [
+    {
+      "slug": "amber-fort",
+      "name": "Amber Fort",
+      "alternate_names": [
+        "Amer Fort"
+      ],
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9859,
+      "lon": 75.8507,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Amber Fort",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan."
+    },
+    {
+      "slug": "mehrangarh-fort",
+      "name": "Mehrangarh Fort",
+      "alternate_names": [
+        "Mehrangarh"
+      ],
+      "city": "Jodhpur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.2981,
+      "lon": 73.0189,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mehrangarh",
+      "notes": "Hilltop citadel in Jodhpur."
+    },
+    {
+      "slug": "chittorgarh-fort",
+      "name": "Chittorgarh Fort",
+      "alternate_names": [
+        "Chittor Fort"
+      ],
+      "city": "Surajpol",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 24.8863,
+      "lon": 74.647,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chittor Fort",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan."
+    },
+    {
+      "slug": "kumbhalgarh-fort",
+      "name": "Kumbhalgarh Fort",
+      "alternate_names": [
+        "Kumbhalgarh"
+      ],
+      "city": "Kumbhalgarh",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 25.1492,
+      "lon": 73.5811,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kumbhalgarh",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan; Rajsamand district."
+    },
+    {
+      "slug": "jaisalmer-fort",
+      "name": "Jaisalmer Fort",
+      "alternate_names": [
+        "Sonar Quila",
+        "Golden Fort"
+      ],
+      "city": "Jaisalmer",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9127,
+      "lon": 70.9126,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jaisalmer Fort",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan; living fort."
+    },
+    {
+      "slug": "ranthambore-fort",
+      "name": "Ranthambore Fort",
+      "alternate_names": [
+        "Ranthambhor Fort"
+      ],
+      "city": "Sawai Madhopur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.0203,
+      "lon": 76.455,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ranthambore Fort",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan; inside Ranthambore National Park."
+    },
+    {
+      "slug": "gagron-fort",
+      "name": "Gagron Fort",
+      "alternate_names": [
+        "Gagron"
+      ],
+      "city": "Jhalawar",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 24.6281,
+      "lon": 76.1831,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Gagron Fort",
+      "notes": "Component of UNESCO Hill Forts of Rajasthan; hill and water fort in Jhalawar district."
+    },
+    {
+      "slug": "nahargarh-fort",
+      "name": "Nahargarh Fort",
+      "alternate_names": [
+        "Sudarshangarh Fort"
+      ],
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9372,
+      "lon": 75.8156,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nahargarh Fort",
+      "notes": "Aravalli ridge overlooking Jaipur."
+    },
+    {
+      "slug": "jaigarh-fort",
+      "name": "Jaigarh Fort",
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9847,
+      "lon": 75.8454,
+      "verification_status": "verified",
+      "source_reference": "OpenStreetMap / Mapcarta: Jaigarh Fort",
+      "notes": "Distinct ridge coordinate overlooking Amber."
+    }
+  ]
+}

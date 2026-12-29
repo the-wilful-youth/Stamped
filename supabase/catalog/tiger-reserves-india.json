@@ -1,0 +1,814 @@
+{
+  "slug": "tiger-reserves-india",
+  "name": "Tiger Reserves of India",
+  "description": "All 58 tiger reserves on the National Tiger Conservation Authority list, from Bandipur (2007) to Madhav (2025). Pins are representative points inside large reserves.",
+  "source_reference": "National Tiger Conservation Authority, ntca.gov.in/tiger-reserves (read 2026-12-29)",
+  "kind": "other",
+  "sort": 170,
+  "places": [
+    {
+      "slug": "bandipur-tiger-reserve",
+      "name": "Bandipur Tiger Reserve",
+      "alternate_names": [
+        "Bandipur National Park"
+      ],
+      "city": "Bandipura",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 11.6617,
+      "lon": 76.6272,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bandipur National Park (Wikidata Q665110 agrees); point lies inside the OSM boundary way 159049291",
+      "notes": "NTCA tiger reserve #1, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "corbett-tiger-reserve",
+      "name": "Corbett Tiger Reserve",
+      "alternate_names": [
+        "Jim Corbett National Park"
+      ],
+      "city": "Sapdull FRH",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 29.5486,
+      "lon": 78.9353,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jim Corbett National Park (Wikidata Q949297 agrees); point lies inside the OSM boundary way 682980216",
+      "notes": "NTCA tiger reserve #2, notified 2010. Pin is one representative point in a large reserve. NTCA also lists the Amanagarh buffer in Uttar Pradesh under Corbett."
+    },
+    {
+      "slug": "kanha-tiger-reserve",
+      "name": "Kanha Tiger Reserve",
+      "alternate_names": [
+        "Kanha National Park"
+      ],
+      "city": "Mandla district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.2275,
+      "lon": 80.645,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Kanha Tiger Reserve (Wikidata Q1480481, same point)",
+      "notes": "NTCA tiger reserve #3, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    "manas-wildlife-sanctuary",
+    {
+      "slug": "melghat-tiger-reserve",
+      "name": "Melghat Tiger Reserve",
+      "city": "Kund",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 21.4458,
+      "lon": 77.1972,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Melghat (Wikidata Q2429161, same point); point lies inside the OSM boundary way 682767837",
+      "notes": "NTCA tiger reserve #5, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "palamau-tiger-reserve",
+      "name": "Palamau Tiger Reserve",
+      "alternate_names": [
+        "Betla National Park"
+      ],
+      "city": "Latehar district",
+      "region": "Jharkhand",
+      "country_code": "IN",
+      "lat": 23.7,
+      "lon": 84.19,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Palamau Tiger Reserve (Wikidata Q7126657 agrees); point lies inside the OSM boundary way 667675149",
+      "notes": "NTCA tiger reserve #6, notified 2012. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "ranthambore-tiger-reserve",
+      "name": "Ranthambore Tiger Reserve",
+      "alternate_names": [
+        "Ranthambore National Park"
+      ],
+      "city": "Sawai Madhopur district",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.0173,
+      "lon": 76.5026,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Ranthambore National Park (Wikidata Q1466242, same point)",
+      "notes": "NTCA tiger reserve #7, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "similipal-tiger-reserve",
+      "name": "Similipal Tiger Reserve",
+      "alternate_names": [
+        "Simlipal National Park"
+      ],
+      "city": "Mayurbhanj district",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 21.8333,
+      "lon": 86.3333,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Simlipal National Park (Wikidata Q61529); point lies inside the OSM boundary way 71890925",
+      "notes": "NTCA tiger reserve #8, notified 2007. Pin is one representative point in a large reserve."
+    },
+    "sundarbans-national-park",
+    {
+      "slug": "periyar-tiger-reserve",
+      "name": "Periyar Tiger Reserve",
+      "alternate_names": [
+        "Periyar National Park",
+        "Thekkady"
+      ],
+      "city": "Thekkady",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.5775,
+      "lon": 77.18,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Periyar National Park (Wikidata Q548153, same point)",
+      "notes": "NTCA tiger reserve #10, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "sariska-tiger-reserve",
+      "name": "Sariska Tiger Reserve",
+      "city": "Alwar district",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 27.3175,
+      "lon": 76.4369,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sariska Tiger Reserve (Wikidata Q2572177, same point); point lies inside the OSM boundary way 159294905",
+      "notes": "NTCA tiger reserve #11, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "city": "Alipurduar district",
+      "region": "West Bengal",
+      "country_code": "IN",
+      "lat": 26.65,
+      "lon": 89.58,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Buxa Tiger Reserve (Wikidata Q2340037, same point); point lies inside the OSM boundary way 134485840",
+      "notes": "NTCA tiger reserve #12, notified 2009. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "indravati-tiger-reserve",
+      "name": "Indravati Tiger Reserve",
+      "alternate_names": [
+        "Indravati National Park"
+      ],
+      "city": "Bijapur",
+      "region": "Chhattisgarh",
+      "country_code": "IN",
+      "lat": 19.205,
+      "lon": 81.0314,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Indravati National Park (Wikidata Q1427976 is 15 km away)",
+      "notes": "NTCA tiger reserve #13, notified 2009. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "namdapha-tiger-reserve",
+      "name": "Namdapha Tiger Reserve",
+      "alternate_names": [
+        "Namdapha National Park"
+      ],
+      "city": "Deban",
+      "region": "Arunachal Pradesh",
+      "country_code": "IN",
+      "lat": 27.4833,
+      "lon": 96.3833,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Namdapha National Park; point lies inside the OSM boundary way 126752611 (Wikidata Q1815612 point is outside it)",
+      "notes": "NTCA tiger reserve #14, notified 1987. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "nagarjunsagar-srisailam-tiger-reserve",
+      "name": "Nagarjunsagar-Srisailam Tiger Reserve",
+      "alternate_names": [
+        "NSTR"
+      ],
+      "city": "China Arutla",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.0358,
+      "lon": 78.9314,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q3895706; point lies inside the OSM boundary way 683363598",
+      "notes": "NTCA tiger reserve #15, notified 2007. Pin is one representative point in a large reserve. The Wikipedia point falls in Telangana (the Amrabad side), so the Wikidata point in Andhra Pradesh is used."
+    },
+    {
+      "slug": "dudhwa-tiger-reserve",
+      "name": "Dudhwa Tiger Reserve",
+      "alternate_names": [
+        "Dudhwa National Park"
+      ],
+      "city": "Dudwa",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 28.5167,
+      "lon": 80.6833,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dudhwa Tiger Reserve (Wikidata Q5311756 agrees); point lies inside the OSM boundary way 136086033",
+      "notes": "NTCA tiger reserve #16, notified 2010. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "kalakad-mundanthurai-tiger-reserve",
+      "name": "Kalakad Mundanthurai Tiger Reserve",
+      "alternate_names": [
+        "KMTR"
+      ],
+      "city": "Tirunelveli district",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6833,
+      "lon": 77.3167,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Kalakkad Mundanthurai Tiger Reserve (Wikidata Q3936889, same point)",
+      "notes": "NTCA tiger reserve #17, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "valmiki-tiger-reserve",
+      "name": "Valmiki Tiger Reserve",
+      "alternate_names": [
+        "Valmiki National Park"
+      ],
+      "city": "West Champaran district",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 27.3317,
+      "lon": 84.1625,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Valmiki National Park (Wikidata Q2428291 is 30 km south)",
+      "notes": "NTCA tiger reserve #18, notified 2012. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "pench-tiger-reserve-mp",
+      "name": "Pench Tiger Reserve (Madhya Pradesh)",
+      "alternate_names": [
+        "Indira Priyadarshini Pench National Park"
+      ],
+      "city": "Turiya",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 21.7391,
+      "lon": 79.3368,
+      "verification_status": "unverified",
+      "source_reference": "OSM node 1721577312 (Pench National Park Turia Gate, Seoni)",
+      "notes": "NTCA tiger reserve #19, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary. Pin is the Turia entry gate: the Wikipedia/Wikidata points for Pench fall on the Maharashtra side."
+    },
+    {
+      "slug": "tadoba-andhari-tiger-reserve",
+      "name": "Tadoba-Andhari Tiger Reserve",
+      "alternate_names": [
+        "Tadoba National Park"
+      ],
+      "city": "Chandrapur district",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.2667,
+      "lon": 79.4,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Tadoba Andhari Tiger Reserve; point lies inside the OSM boundary way 679249389",
+      "notes": "NTCA tiger reserve #20, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "bandhavgarh-tiger-reserve",
+      "name": "Bandhavgarh Tiger Reserve",
+      "alternate_names": [
+        "Bandhavgarh National Park"
+      ],
+      "city": "Umaria district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.6994,
+      "lon": 80.9619,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Bandhavgarh National Park (Wikidata Q806310, same point)",
+      "notes": "NTCA tiger reserve #21, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "panna-tiger-reserve",
+      "name": "Panna Tiger Reserve",
+      "alternate_names": [
+        "Panna National Park"
+      ],
+      "city": "Madla",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 24.7304,
+      "lon": 80.0102,
+      "verification_status": "unverified",
+      "source_reference": "Wikidata Q1858071 (Panna National Park)",
+      "notes": "NTCA tiger reserve #22, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "dampa-tiger-reserve",
+      "name": "Dampa Tiger Reserve",
+      "city": "Mamit district",
+      "region": "Mizoram",
+      "country_code": "IN",
+      "lat": 23.5667,
+      "lon": 92.3667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dampa Tiger Reserve; point lies inside the OSM boundary way 680067509 (Wikidata Q3457187 point is in Bangladesh)",
+      "notes": "NTCA tiger reserve #23, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "bhadra-tiger-reserve",
+      "name": "Bhadra Tiger Reserve",
+      "alternate_names": [
+        "Bhadra Wildlife Sanctuary"
+      ],
+      "city": "Kenchikoppa",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 13.6955,
+      "lon": 75.6368,
+      "verification_status": "unverified",
+      "source_reference": "Wikidata Q4900541 (Bhadra Wildlife Sanctuary)",
+      "notes": "NTCA tiger reserve #24, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "pench-tiger-reserve-maharashtra",
+      "name": "Pench Tiger Reserve (Maharashtra)",
+      "alternate_names": [
+        "Pench National Park, Maharashtra"
+      ],
+      "city": "Nagpur district",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 21.6931,
+      "lon": 79.2483,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pench Tiger Reserve; point lies inside the OSM boundary way 155466998 (Pench National Park, Nagpur)",
+      "notes": "NTCA tiger reserve #25, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "pakke-tiger-reserve",
+      "name": "Pakke Tiger Reserve",
+      "alternate_names": [
+        "Pakhui Tiger Reserve"
+      ],
+      "city": "Pakke-Kessang district",
+      "region": "Arunachal Pradesh",
+      "country_code": "IN",
+      "lat": 27.0833,
+      "lon": 92.8583,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pakke Tiger Reserve (Wikidata Q7125480, same point); point lies inside the OSM boundary way 677462582",
+      "notes": "NTCA tiger reserve #26, notified 2012. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "nameri-tiger-reserve",
+      "name": "Nameri Tiger Reserve",
+      "alternate_names": [
+        "Nameri National Park"
+      ],
+      "city": "Sonitpur district",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 27.01,
+      "lon": 92.79,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nameri National Park (Wikidata Q2989157, same point); point lies inside the OSM boundary way 679536244",
+      "notes": "NTCA tiger reserve #27, notified 2000. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "satpura-tiger-reserve",
+      "name": "Satpura Tiger Reserve",
+      "alternate_names": [
+        "Satpura National Park"
+      ],
+      "city": "Narmadapuram district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.495,
+      "lon": 78.231,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Satpura Tiger Reserve (Wikidata Q733659, same point); point lies inside the OSM boundary way 669356834",
+      "notes": "NTCA tiger reserve #28, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "anamalai-tiger-reserve",
+      "name": "Anamalai Tiger Reserve",
+      "alternate_names": [
+        "Indira Gandhi Wildlife Sanctuary"
+      ],
+      "city": "Tiruppur district",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.417,
+      "lon": 77.0567,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Anamalai Tiger Reserve (Wikidata Q1661434 agrees)",
+      "notes": "NTCA tiger reserve #29, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "udanti-sitanadi-tiger-reserve",
+      "name": "Udanti-Sitanadi Tiger Reserve",
+      "city": "Gariaband district",
+      "region": "Chhattisgarh",
+      "country_code": "IN",
+      "lat": 20.12,
+      "lon": 82.37,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Udanti Wildlife Sanctuary; point lies inside the OSM boundary way 669642430",
+      "notes": "NTCA tiger reserve #30, notified 2009. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "satkosia-tiger-reserve",
+      "name": "Satkosia Tiger Reserve",
+      "alternate_names": [
+        "Satkosia Gorge"
+      ],
+      "city": "Nayagarh district",
+      "region": "Odisha",
+      "country_code": "IN",
+      "lat": 20.5401,
+      "lon": 84.8316,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q7426314; point lies inside the OSM boundary way 682775618",
+      "notes": "NTCA tiger reserve #31, notified 2007. Pin is one representative point in a large reserve."
+    },
+    "kaziranga-national-park",
+    {
+      "slug": "achanakmar-tiger-reserve",
+      "name": "Achanakmar Tiger Reserve",
+      "alternate_names": [
+        "Achanakmar Wildlife Sanctuary"
+      ],
+      "city": "Mungeli",
+      "region": "Chhattisgarh",
+      "country_code": "IN",
+      "lat": 22.55,
+      "lon": 81.73,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Achanakmar Wildlife Sanctuary (Wikidata Q4673468 agrees); point lies inside the OSM boundary way 669648404",
+      "notes": "NTCA tiger reserve #33, notified 2009. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "kali-tiger-reserve",
+      "name": "Kali Tiger Reserve",
+      "alternate_names": [
+        "Dandeli-Anshi Tiger Reserve"
+      ],
+      "city": "Anshi",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 15.0167,
+      "lon": 74.3833,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Kali Tiger Reserve (Wikidata Q2373398, same point)",
+      "notes": "NTCA tiger reserve #34, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "sanjay-dubri-tiger-reserve",
+      "name": "Sanjay-Dubri Tiger Reserve",
+      "alternate_names": [
+        "Sanjay National Park"
+      ],
+      "city": "Sidhi district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.9686,
+      "lon": 81.6553,
+      "verification_status": "unverified",
+      "source_reference": "Wikidata Q3092341 (Sanjay National Park)",
+      "notes": "NTCA tiger reserve #35, notified 2011. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "mudumalai-tiger-reserve",
+      "name": "Mudumalai Tiger Reserve",
+      "alternate_names": [
+        "Mudumalai National Park"
+      ],
+      "city": "Nilgiris district",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.6,
+      "lon": 76.5,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mudumalai National Park (Wikidata Q2372700, same point); point lies inside the OSM boundary way 159049306",
+      "notes": "NTCA tiger reserve #36, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "nagarhole-tiger-reserve",
+      "name": "Nagarhole Tiger Reserve",
+      "alternate_names": [
+        "Nagarhole National Park",
+        "Rajiv Gandhi National Park"
+      ],
+      "city": "Coorg district",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 12.06,
+      "lon": 76.1511,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Nagarhole National Park (Wikidata Q1520200, same point)",
+      "notes": "NTCA tiger reserve #37, notified 2007. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "parambikulam-tiger-reserve",
+      "name": "Parambikulam Tiger Reserve",
+      "city": "Palakkad district",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 10.3833,
+      "lon": 76.7083,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Parambikulam Tiger Reserve (Wikidata Q3635169, same point)",
+      "notes": "NTCA tiger reserve #38, notified 2009. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "sahyadri-tiger-reserve",
+      "name": "Sahyadri Tiger Reserve",
+      "alternate_names": [
+        "Chandoli",
+        "Koyna"
+      ],
+      "city": "Aral",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 17.4861,
+      "lon": 73.8092,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Sahyadri Tiger Reserve (Wikidata Q7461463 agrees)",
+      "notes": "NTCA tiger reserve #39, notified 2012. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "brt-tiger-reserve",
+      "name": "Biligiri Ranganatha Temple Tiger Reserve",
+      "alternate_names": [
+        "BRT Tiger Reserve",
+        "Biligiriranga Hills"
+      ],
+      "city": "Biligiri Rangana Betta",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 11.9939,
+      "lon": 77.1406,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Biligiriranga Hills (Wikidata Q3631211, same point); point lies inside the OSM boundary way 378131783",
+      "notes": "NTCA tiger reserve #40, notified 2007. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "kawal-tiger-reserve",
+      "name": "Kawal Tiger Reserve",
+      "alternate_names": [
+        "Kawal Wildlife Sanctuary"
+      ],
+      "city": "Jannaram",
+      "region": "Telangana",
+      "country_code": "IN",
+      "lat": 19.1189,
+      "lon": 78.999,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Kawal Wildlife Sanctuary (Wikidata Q6379588, same point)",
+      "notes": "NTCA tiger reserve #41, notified 2012. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "sathyamangalam-tiger-reserve",
+      "name": "Sathyamangalam Tiger Reserve",
+      "city": "Erode district",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.64,
+      "lon": 77.2261,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Sathyamangalam Tiger Reserve (Wikidata Q2226064 holds only a placeholder point)",
+      "notes": "NTCA tiger reserve #42, notified 2013. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "mukundra-hills-tiger-reserve",
+      "name": "Mukundra Hills Tiger Reserve",
+      "alternate_names": [
+        "Mukundara Hills"
+      ],
+      "city": "Mandirgarh",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 24.868,
+      "lon": 75.856,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Mukundara Hills Tiger Reserve (Wikidata Q5224247, same point)",
+      "notes": "NTCA tiger reserve #43, notified 2013. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "nawegaon-nagzira-tiger-reserve",
+      "name": "Nawegaon-Nagzira Tiger Reserve",
+      "alternate_names": [
+        "Navegaon National Park",
+        "Nagzira"
+      ],
+      "city": "Yelodi",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.9333,
+      "lon": 80.1667,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Navegaon National Park (Wikidata Q763034, same point); point lies inside the OSM boundary way 307541594",
+      "notes": "NTCA tiger reserve #44, notified 2013. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "amrabad-tiger-reserve",
+      "name": "Amrabad Tiger Reserve",
+      "city": "Amrabad",
+      "region": "Telangana",
+      "country_code": "IN",
+      "lat": 16.3557,
+      "lon": 78.8335,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q127499823; point is in Amrabad mandal, inside the OSM outline of the undivided Nagarjunsagar-Srisailam reserve (way 683363598)",
+      "notes": "NTCA tiger reserve #45, notified 2015. Pin is one representative point in a large reserve. Amrabad is the Telangana part of the former Nagarjunsagar-Srisailam reserve. The Wikipedia point is 27 km north, outside it."
+    },
+    {
+      "slug": "pilibhit-tiger-reserve",
+      "name": "Pilibhit Tiger Reserve",
+      "city": "Pilibhit district",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 28.7188,
+      "lon": 80.072,
+      "verification_status": "unverified",
+      "source_reference": "Wikidata Q7193996",
+      "notes": "NTCA tiger reserve #46, notified 2014. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "bor-tiger-reserve",
+      "name": "Bor Tiger Reserve",
+      "alternate_names": [
+        "Bor Wildlife Sanctuary"
+      ],
+      "city": "Sondi",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.9775,
+      "lon": 78.6758,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Bor Wildlife Sanctuary (Wikidata Q4944241, same point)",
+      "notes": "NTCA tiger reserve #47, notified 2014. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "rajaji-tiger-reserve",
+      "name": "Rajaji Tiger Reserve",
+      "alternate_names": [
+        "Rajaji National Park"
+      ],
+      "city": "Chak Jogiwala",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.0581,
+      "lon": 78.1728,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Rajaji National Park (Wikidata Q181933 is 14 km west)",
+      "notes": "NTCA tiger reserve #48, notified 2015. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "orang-tiger-reserve",
+      "name": "Orang Tiger Reserve",
+      "alternate_names": [
+        "Orang National Park"
+      ],
+      "city": "Darrang district",
+      "region": "Assam",
+      "country_code": "IN",
+      "lat": 26.5568,
+      "lon": 92.3279,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Orang National Park (Wikidata Q2989176 is 7 km away)",
+      "notes": "NTCA tiger reserve #49, notified 2016. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "kamlang-tiger-reserve",
+      "name": "Kamlang Tiger Reserve",
+      "alternate_names": [
+        "Kamlang Wildlife Sanctuary"
+      ],
+      "city": "Lohit district",
+      "region": "Arunachal Pradesh",
+      "country_code": "IN",
+      "lat": 27.6667,
+      "lon": 96.4333,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kamlang Wildlife Sanctuary (Wikidata Q22231355, same point); point lies inside the OSM boundary way 668135085",
+      "notes": "NTCA tiger reserve #50, notified 2017. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "srivilliputhur-megamalai-tiger-reserve",
+      "name": "Srivilliputhur-Megamalai Tiger Reserve",
+      "alternate_names": [
+        "Grizzled Squirrel Wildlife Sanctuary",
+        "Megamalai"
+      ],
+      "city": "Virudhunagar district",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.5932,
+      "lon": 77.5654,
+      "verification_status": "unverified",
+      "source_reference": "Nominatim centre of OSM relation 21656431 (Srivilliputhur Grizzled Squirrel Wildlife Sanctuary)",
+      "notes": "NTCA tiger reserve #51, notified 2021. Pin is one representative point in a large reserve, not checked against the boundary. Neither Wikipedia nor Wikidata (Q107203235) gives a coordinate; pin is the Srivilliputhur sanctuary part of the reserve."
+    },
+    {
+      "slug": "ramgarh-vishdhari-tiger-reserve",
+      "name": "Ramgarh Vishdhari Tiger Reserve",
+      "alternate_names": [
+        "Ramgarh Vishdhari Wildlife Sanctuary"
+      ],
+      "city": "Loharpura",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 25.57,
+      "lon": 75.9,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Ramgarh Vishdhari Wildlife Sanctuary (Wikidata Q121754153, same point)",
+      "notes": "NTCA tiger reserve #52, notified 2022. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "ranipur-tiger-reserve",
+      "name": "Ranipur Tiger Reserve",
+      "alternate_names": [
+        "Ranipur Wildlife Sanctuary"
+      ],
+      "city": "Chitrakoot district",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 24.968,
+      "lon": 81.064,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Ranipur Wildlife Sanctuary (Wikidata Q7293072, same point)",
+      "notes": "NTCA tiger reserve #53, notified 2022. Pin is one representative point in a large reserve, not checked against the boundary."
+    },
+    {
+      "slug": "veerangana-durgavati-tiger-reserve",
+      "name": "Veerangana Durgavati Tiger Reserve",
+      "alternate_names": [
+        "Nauradehi"
+      ],
+      "city": "Damoh district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.547,
+      "lon": 79.7286,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Veerangana Durgavati Wildlife Sanctuary (Wikidata Q48731965, same point); point lies inside the OSM boundary way 669501998",
+      "notes": "NTCA tiger reserve #54, notified 2023. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "dholpur-karauli-tiger-reserve",
+      "name": "Dholpur-Karauli Tiger Reserve",
+      "alternate_names": [
+        "Dhaulpur-Karauli Tiger Reserve"
+      ],
+      "city": "Chandelipura",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.4015,
+      "lon": 77.3358,
+      "verification_status": "unverified",
+      "source_reference": "Nominatim centre of OSM relation 21376802 (Dhaulpur-Karauli Tiger Reserve)",
+      "notes": "NTCA tiger reserve #55, notified 2023. Pin is one representative point in a large reserve, not checked against the boundary. Neither Wikipedia nor Wikidata gives a coordinate."
+    },
+    {
+      "slug": "guru-ghasidas-tamor-pingla-tiger-reserve",
+      "name": "Guru Ghasidas-Tamor Pingla Tiger Reserve",
+      "city": "Koriya district",
+      "region": "Chhattisgarh",
+      "country_code": "IN",
+      "lat": 23.6019,
+      "lon": 82.4719,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Guru Ghasidas - Tamor Pingla Tiger Reserve (Wikidata Q131465770, same point); point lies inside the OSM boundary way 666683432",
+      "notes": "NTCA tiger reserve #56, notified 2024. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "ratapani-tiger-reserve",
+      "name": "Ratapani Tiger Reserve",
+      "alternate_names": [
+        "Ratapani Wildlife Sanctuary"
+      ],
+      "city": "Raisen district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.918,
+      "lon": 77.722,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ratapani Tiger Reserve (Wikidata Q7295480, same point); point lies inside the OSM boundary way 669498418",
+      "notes": "NTCA tiger reserve #57, notified 2024. Pin is one representative point in a large reserve."
+    },
+    {
+      "slug": "madhav-tiger-reserve",
+      "name": "Madhav Tiger Reserve",
+      "alternate_names": [
+        "Madhav National Park"
+      ],
+      "city": "Shivpuri district",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 25.5,
+      "lon": 77.82,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Madhav National Park; point lies inside the OSM boundary way 679236704",
+      "notes": "NTCA tiger reserve #58, notified 2025. Pin is one representative point in a large reserve."
+    }
+  ]
+}

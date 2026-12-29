@@ -1,0 +1,1470 @@
+{
+  "slug": "108-divya-desams",
+  "name": "108 Divya Desams",
+  "description": "The Vishnu temples sung by the twelve Alvars: the 106 earthly sites (103 places, as four Kanchipuram Divya Desams share one temple). Tirupparkadal and Paramapadam are celestial and not listed.",
+  "source_reference": "Nalayira Divya Prabandham; list and order from Wikipedia: Divya Desam",
+  "kind": "sacred",
+  "sort": 140,
+  "places": [
+    {
+      "slug": "ranganathaswamy-temple-srirangam",
+      "name": "Ranganathaswamy Temple, Srirangam",
+      "city": "Srirangam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8625,
+      "lon": 78.6897,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ranganathaswamy Temple, Srirangam; Wikidata Q2671548 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #1 (Wikipedia list order). Deities: Ranganathaswamy Perumal and Ranganayaki Thayar."
+    },
+    {
+      "slug": "azhagiya-manavala-perumal-temple",
+      "name": "Azhagiya Manavala Perumal Temple",
+      "alternate_names": [
+        "Thirukoḻi"
+      ],
+      "city": "Tiruchirappalli",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8269,
+      "lon": 78.6734,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Azhagiya Manavala Perumal Temple (Q7585807); OSM way 120711448 agrees",
+      "notes": "Divya Desam #2 (Wikipedia list order). Deities: Kamalavalli Nachiyar and Aḻagiya Manavala Perumal."
+    },
+    {
+      "slug": "uthamar-kovil",
+      "name": "Uthamar Kovil",
+      "alternate_names": [
+        "Thirukkarambanoor"
+      ],
+      "city": "Manakollai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8772,
+      "lon": 78.7031,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Uthamar Kovil (Q7902694)",
+      "notes": "Divya Desam #3 (Wikipedia list order). Deities: Purushottama Nayaki and Purushottama Perumal. Single source for the coordinate; check the pin by eye."
+    },
+    {
+      "slug": "pundarikakshan-perumal-temple",
+      "name": "Pundarikakshan Perumal Temple",
+      "alternate_names": [
+        "Pundarikakshan Perumal Koil"
+      ],
+      "city": "Thiruvellarai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.956,
+      "lon": 78.6677,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pundarikakshan Perumal Temple (Q7586190); OSM way 390064431 agrees",
+      "notes": "Divya Desam #4 (Wikipedia list order). Deities: Pankaja Nayaki and Pundarikaksha Perumal."
+    },
+    {
+      "slug": "sundararaja-perumal-temple-tiruchirapalli",
+      "name": "Sundararaja Perumal temple, Tiruchirapalli",
+      "alternate_names": [
+        "Vadivaḻagiya Nambi Perumal Koil"
+      ],
+      "city": "Tiruchirapalli",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8678,
+      "lon": 78.8822,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sundararaja Perumal temple, Tiruchirapalli; Wikidata Q7586310 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #5 (Wikipedia list order). Deities: Saundaryavalli and Sundararaja Perumal."
+    },
+    {
+      "slug": "appakkudathaan-perumal-temple",
+      "name": "Appakkudathaan Perumal Temple",
+      "alternate_names": [
+        "Appakkudathaan Perumal Koil"
+      ],
+      "city": "Koviladi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8394,
+      "lon": 78.8895,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Appakkudathaan Perumal Temple; Wikidata Q7585787 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #6 (Wikipedia list order). Deities: Indravalli and Appakudatthan Perumal."
+    },
+    {
+      "slug": "hara-saabha-vimocchana-perumal-temple",
+      "name": "Hara Saabha Vimocchana Perumal Temple",
+      "city": "Kandiyur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.86,
+      "lon": 79.1083,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Hara Saabha Vimocchana Perumal Temple; Wikidata Q7585834 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #7 (Wikipedia list order). Deities: Kamalavalli and Hara Saabha Vimochana Perumal."
+    },
+    {
+      "slug": "jakath-rakshaka-perumal-temple",
+      "name": "Jakath Rakshaka Perumal temple",
+      "alternate_names": [
+        "Thirukoodalur"
+      ],
+      "city": "Vichithrarajapuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9253,
+      "lon": 79.2033,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jakath Rakshaka Perumal temple (Q6124504); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #8 (Wikipedia list order). Deities: Padmasani and Jagathrakshaga Perumal."
+    },
+    {
+      "slug": "gajendra-varadha-temple",
+      "name": "Gajendra Varadha Temple",
+      "alternate_names": [
+        "Thirukavithalam"
+      ],
+      "city": "Ramanujapuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9453,
+      "lon": 79.2753,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Gajendra Varadha Temple; Wikidata Q2679037 agrees",
+      "notes": "Divya Desam #9 (Wikipedia list order). Deities: Ramamanivalli and Gajendra Varadha Perumal."
+    },
+    {
+      "slug": "thirupullabhoothangudi-temple",
+      "name": "Thirupullabhoothangudi Temple",
+      "alternate_names": [
+        "Thiruppullamboothangudi"
+      ],
+      "city": "Thiyagasamuthiram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9714,
+      "lon": 79.3033,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirupullabhoothangudi Temple (Q7785442); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #10 (Wikipedia list order). Deities: Hemambujavalli and Rama Perumal."
+    },
+    {
+      "slug": "thiru-aadanoor-temple",
+      "name": "Thiru Aadanoor Temple",
+      "alternate_names": [
+        "Thiruaadhanur"
+      ],
+      "city": "Maruthuvakudi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9764,
+      "lon": 79.3133,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiru Aadanoor Temple; Wikidata Q7785246 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #11 (Wikipedia list order). Deities: Ranganayaki Thayar and Andalukkum Aiyyan Perumal."
+    },
+    {
+      "slug": "sarangapani-temple",
+      "name": "Sarangapani Temple",
+      "alternate_names": [
+        "Thirukudanthai"
+      ],
+      "city": "Kumbakonam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9596,
+      "lon": 79.375,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate); Wikidata Q7423098 agrees",
+      "notes": "Divya Desam #12 (Wikipedia list order). Deities: Komalavalli and Aravamuda Perumal."
+    },
+    {
+      "slug": "oppiliappan-temple",
+      "name": "Oppiliappan Temple",
+      "alternate_names": [
+        "Thiruvinnagar"
+      ],
+      "city": "Thirunageswaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9616,
+      "lon": 79.4316,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Oppiliappan Temple; Wikidata Q7899087 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #13 (Wikipedia list order). Deities: Bhumidevi and Uppiliappan Perumal."
+    },
+    {
+      "slug": "thirunarayur-nambi-temple",
+      "name": "Thirunarayur Nambi Temple",
+      "alternate_names": [
+        "Thirunaraiyur"
+      ],
+      "city": "Thirunarayur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9157,
+      "lon": 79.4456,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirunarayur Nambi Temple; Wikidata Q13651696 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #14 (Wikipedia list order). Deities: Vanchulavalli and Srinivasa Perumal."
+    },
+    {
+      "slug": "saranathan-temple",
+      "name": "Saranathan Temple",
+      "alternate_names": [
+        "Thirucherai"
+      ],
+      "city": "Nagarasampettai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8786,
+      "lon": 79.4542,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Saranathan Temple (Q5228461); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #15 (Wikipedia list order). Deities: Saranayaki and Saranatha Perumal."
+    },
+    {
+      "slug": "bhaktavatsala-perumal-temple-tirukannamangai",
+      "name": "Bhaktavatsala Perumal temple, Tirukannamangai",
+      "alternate_names": [
+        "Thirukannamangai"
+      ],
+      "city": "Tirukannamangai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.7994,
+      "lon": 79.5869,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bhaktavatsala Perumal temple, Tirukannamangai; Wikidata Q2974529 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #16 (Wikipedia list order). Deities: Abishekavalli and Bhaktavatsala Perumal."
+    },
+    {
+      "slug": "neelamegha-perumal-temple",
+      "name": "Neelamegha Perumal Temple",
+      "alternate_names": [
+        "Thirukannapuram"
+      ],
+      "city": "Thirukannapuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8684,
+      "lon": 79.7042,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Neelamegha Perumal Temple; Wikidata Q6986777 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #17 (Wikipedia list order). Deities: Kannapura Nayaki and Sowriraja Perumal."
+    },
+    {
+      "slug": "loganatha-perumal-temple",
+      "name": "Loganatha Perumal Temple",
+      "alternate_names": [
+        "Thirukannangudi"
+      ],
+      "city": "Thirukannakudi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.7566,
+      "lon": 79.7635,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Loganatha Perumal Temple; Wikidata Q2808356 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #18 (Wikipedia list order). Deities: Loganayaki and Lokanatha Perumal."
+    },
+    {
+      "slug": "soundararajaperumal-temple-nagapattinam",
+      "name": "Soundararajaperumal Temple, Nagapattinam",
+      "alternate_names": [
+        "Thirunagai"
+      ],
+      "city": "Nagapattinam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.7606,
+      "lon": 79.84,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Soundararajaperumal Temple, Nagapattinam; Wikidata Q7564828 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #19 (Wikipedia list order). Deities: Saundaryavalli and Sundararaja Perumal."
+    },
+    {
+      "slug": "thanjai-mamani-koil",
+      "name": "Thanjai Mamani Koil",
+      "alternate_names": [
+        "Thiruthanjai Mamanikoil"
+      ],
+      "city": "Thanjavur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8157,
+      "lon": 79.1386,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thanjai Mamani Koil (Q16056567); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #20 (Wikipedia list order). Deities: Raktapankajavalli and Neelamegha Perumal. Three shrines (Thanjai Mamanikoil, Manikundram, Thanjaiyali Nagar) count together as one Divya Desam; pin is Thanjai Mamani Koil."
+    },
+    {
+      "slug": "nathan-kovil",
+      "name": "Nathan Kovil",
+      "alternate_names": [
+        "Thirunandhipura Vinnagaram"
+      ],
+      "city": "Moopakoil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9221,
+      "lon": 79.3722,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #21 (Wikipedia list order). Deities: Shenbagavalli and Jagannatha Perumal. Wikipedia and Wikidata put this temple at Thirunangur (wrong, about 50 km away); the Wikipedia list coordinate is used, and OSM node 10683455048 (Nathankoil village) is 300 m away."
+    },
+    {
+      "slug": "kola-valvill-ramar-temple-tiruvelliyangudi",
+      "name": "Kola Valvill Ramar Temple, Tiruvelliyangudi",
+      "alternate_names": [
+        "Thiruvelliyangudi"
+      ],
+      "city": "Tiruvelliyangudi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.0569,
+      "lon": 79.4433,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kola Valvill Ramar Temple, Tiruvelliyangudi; Wikidata Q6426966 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #22 (Wikipedia list order). Deities: Maragadhavalli and Kolavilli Rama Perumal."
+    },
+    {
+      "slug": "devaadi-raja-perumal-temple",
+      "name": "Devaadi Raja Perumal temple",
+      "alternate_names": [
+        "Thiruvazhundur"
+      ],
+      "city": "Therazhundur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.0464,
+      "lon": 79.5794,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Devaadi Raja Perumal temple (Q7585814); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #23 (Wikipedia list order). Deities: Senkamalavalli and Sri Devadiraja Perumal."
+    },
+    {
+      "slug": "sthalasayana-perumal-temple-tirusirupuliyur",
+      "name": "Sthalasayana Perumal Temple, Tirusirupuliyur",
+      "alternate_names": [
+        "Thiruchirupuliyur"
+      ],
+      "city": "Tirusirupuliyur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9906,
+      "lon": 79.6694,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sthalasayana Perumal Temple, Tirusirupuliyur; Wikidata Q7616076 and the Wikipedia list coordinate agree",
+      "notes": "Divya Desam #24 (Wikipedia list order). Deities: Dayanayaki and Krupasamudra Perumal."
+    },
+    {
+      "slug": "thalai-sanga-nanmathiyam",
+      "name": "Thalai Sanga Nanmathiyam",
+      "alternate_names": [
+        "Thiruthalaichanga Nanmadiyam"
+      ],
+      "city": "Talaichankadu",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1297,
+      "lon": 79.7853,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thalai Sanga Nanmathiyam; Wikidata Q7709490 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #25 (Wikipedia list order). Deities: Thalaichanga Nachiyar and Chandrasaabahara Perumal."
+    },
+    {
+      "slug": "parimala-ranganatha-perumal-temple",
+      "name": "Parimala Ranganatha Perumal Temple",
+      "alternate_names": [
+        "Thiruindalur"
+      ],
+      "city": "Pallavarayampettai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1097,
+      "lon": 79.6461,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Parimala Ranganatha Perumal Temple; Wikidata Q7137113 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #26 (Wikipedia list order). Deities: Parimala Ranganayaki and Sri Parimala Ranganatha Perumal."
+    },
+    {
+      "slug": "thirukkavalampadi",
+      "name": "Thirukkavalampadi",
+      "alternate_names": [
+        "Thirukkavalambadi"
+      ],
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1769,
+      "lon": 79.7824,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #27 (Wikipedia list order). Deities: Senkamala Nachiyar and Gopala Krishna Perumal. Single source (Wikipedia list). OSM puts Kavalambadi village about 2 km north-east; one of the Thirunangur group."
+    },
+    {
+      "slug": "kazheesirama-vinnagaram",
+      "name": "Kazheesirama Vinnagaram",
+      "alternate_names": [
+        "Thirukazhicheerama Vinnagaram"
+      ],
+      "city": "Kovilpattu",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.2406,
+      "lon": 79.7314,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kazheesirama Vinnagaram (Q6381064); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #28 (Wikipedia list order). Deities: Lokanayaki and Trivikrama Perumal."
+    },
+    {
+      "slug": "thiruarimeya-vinnagaram",
+      "name": "Thiruarimeya Vinnagaram",
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1747,
+      "lon": 79.7786,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruarimeya Vinnagaram (Q7785259); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #29 (Wikipedia list order). Deities: Amrudhagadavalli and Kudamudakoothan Perumal."
+    },
+    {
+      "slug": "thiruvanpurushothamam",
+      "name": "Thiruvanpurushothamam",
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1788,
+      "lon": 79.7767,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #30 (Wikipedia list order). Deities: Purushotthama Nayaki and Purushottama Perumal. One of the Thirunangur group; Wikipedia/Wikidata give a shared village point, so the Wikipedia list coordinate is used (single source)."
+    },
+    {
+      "slug": "thiruchsemponsey",
+      "name": "Thiruchsemponsey",
+      "alternate_names": [
+        "Thirusemponsaikoil"
+      ],
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1784,
+      "lon": 79.7797,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #31 (Wikipedia list order). Deities: Sweda Pushpavalli and Hemaranganatha Perumal. One of the Thirunangur group; Wikipedia/Wikidata give a shared village point, so the Wikipedia list coordinate is used (single source)."
+    },
+    {
+      "slug": "thirumanimadam",
+      "name": "Thirumanimadam",
+      "alternate_names": [
+        "Thirumanimadakoil"
+      ],
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.174,
+      "lon": 79.7769,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #32 (Wikipedia list order). Deities: Pundareegavalli and Sashvatha Deepaya Narayana Perumal. One of the Thirunangur group; Wikipedia/Wikidata give a shared village point, so the Wikipedia list coordinate is used (single source)."
+    },
+    {
+      "slug": "thiruvaikunda-vinnagaram",
+      "name": "Thiruvaikunda Vinnagaram",
+      "alternate_names": [
+        "Thiruvaikunta Vinnagaram"
+      ],
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1798,
+      "lon": 79.7783,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate)",
+      "notes": "Divya Desam #33 (Wikipedia list order). Deities: Vaikundavalli and Vaikundanatha Perumal. One of the Thirunangur group; Wikipedia/Wikidata give a shared village point, so the Wikipedia list coordinate is used (single source)."
+    },
+    {
+      "slug": "azhagiyasingar-temple-thiruvali",
+      "name": "Azhagiyasingar Temple, Thiruvali",
+      "alternate_names": [
+        "Thiruvali"
+      ],
+      "city": "Thiruvali",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.2036,
+      "lon": 79.7744,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Azhagiyasingar Temple, Thiruvali; Wikidata Q24937916 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #34 (Wikipedia list order). Deities: Amrudhagadavalli and Kedarapathivaraya Perumal. Thiruvali and Thirunagari count together as one Divya Desam; pin is Thiruvali. The Vedarajan temple, Thirunagari is at 11.2261, 79.8006."
+    },
+    {
+      "slug": "thiruthevanartthogai",
+      "name": "Thiruthevanartthogai",
+      "alternate_names": [
+        "Thiruthevanarthogai"
+      ],
+      "city": "Kil Salai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1967,
+      "lon": 79.7753,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruthevanartthogai (Q7785454); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #35 (Wikipedia list order). Deities: Samudradanaya and Devanayaka Perumal."
+    },
+    {
+      "slug": "thiruthetriyambalam",
+      "name": "Thiruthetriyambalam",
+      "alternate_names": [
+        "Thiruthetriambalam"
+      ],
+      "city": "Nangur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1764,
+      "lon": 79.7772,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruthetriyambalam (Q7785453); OSM node 3759849398 agrees",
+      "notes": "Divya Desam #36 (Wikipedia list order). Deities: Rakthapankajavalli and Lakshmiranga Perumal."
+    },
+    {
+      "slug": "thirumanikkoodam",
+      "name": "Thirumanikkoodam",
+      "alternate_names": [
+        "Thirumanikoodam"
+      ],
+      "city": "Kil Sattanathapuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1794,
+      "lon": 79.7881,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirumanikkoodam (Q7785341); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #37 (Wikipedia list order). Deities: Boonayagi and Varadharaja Perumal."
+    },
+    {
+      "slug": "thiruvellakkulam",
+      "name": "Thiruvellakkulam",
+      "alternate_names": [
+        "Thiruvellakulam"
+      ],
+      "city": "Annanperumalkovil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.19,
+      "lon": 79.765,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruvellakkulam; Wikidata Q7785541 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #38 (Wikipedia list order). Deities: Padmavathi and Srinivasa Perumal."
+    },
+    {
+      "slug": "thiruppaarththanpalli",
+      "name": "Thiruppaarththanpalli",
+      "alternate_names": [
+        "Thiruparthanpalli"
+      ],
+      "city": "Ukkadai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.1697,
+      "lon": 79.7972,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruppaarththanpalli; Wikidata Q7785414 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #39 (Wikipedia list order). Deities: Tamarai Nayagi and Taamaraiyaal Kelvan Perumal."
+    },
+    {
+      "slug": "govindaraja-perumal-temple",
+      "name": "Govindaraja Perumal Temple",
+      "alternate_names": [
+        "Thiruchitrakoodam"
+      ],
+      "city": "Chidambaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.3994,
+      "lon": 79.6933,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Govindaraja Perumal Temple; Wikidata Q15221964 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #40 (Wikipedia list order). Deities: Pundareekavalli and Govindaraja Perumal."
+    },
+    {
+      "slug": "devanathaswamy-temple-thiruvanthipuram",
+      "name": "Devanathaswamy temple, Thiruvanthipuram",
+      "alternate_names": [
+        "Thiruvanthipuram"
+      ],
+      "city": "Thiruvanthipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.7448,
+      "lon": 79.709,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Devanathaswamy temple, Thiruvanthipuram; Wikidata Q7785520 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #41 (Wikipedia list order). Deities: Hemambujavalli and Devanatha Perumal."
+    },
+    {
+      "slug": "ulagalantha-perumal-temple-tirukoyilur",
+      "name": "Ulagalantha Perumal Temple, Tirukoyilur",
+      "alternate_names": [
+        "Thirukkoyilur"
+      ],
+      "city": "Tirukoyilur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.9669,
+      "lon": 79.2019,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ulagalantha Perumal Temple, Tirukoyilur (Q7878689); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #42 (Wikipedia list order). Deities: Pushpavalli and Trivikrama Perumal."
+    },
+    {
+      "slug": "varadharaja-perumal-temple-kanchipuram",
+      "name": "Varadharaja Perumal Temple, Kanchipuram",
+      "alternate_names": [
+        "Thirukkachi - Atthigiri"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.819,
+      "lon": 79.7252,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Varadharaja Perumal Temple, Kanchipuram; Wikidata Q7915397 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #43 (Wikipedia list order). Deities: Perundevi Thayar and Varadharaja Perumal."
+    },
+    {
+      "slug": "ashtabujakaram",
+      "name": "Ashtabujakaram",
+      "alternate_names": [
+        "Ashtabujagaram"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8225,
+      "lon": 79.7108,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ashtabujakaram; Wikidata Q4805926 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #44 (Wikipedia list order). Deities: Padmasani and Ashtabhuja Perumal."
+    },
+    {
+      "slug": "tiruththanka",
+      "name": "Tiruththanka",
+      "alternate_names": [
+        "Thiruthanka"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8244,
+      "lon": 79.7056,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Tiruththanka (Q7809429); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #45 (Wikipedia list order). Deities: Maragadhavalli and Deepaprakasa Perumal."
+    },
+    {
+      "slug": "tiruvelukkai",
+      "name": "Tiruvelukkai",
+      "alternate_names": [
+        "Thiruvelukkai"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8222,
+      "lon": 79.7067,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Tiruvelukkai (Q7809471); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #46 (Wikipedia list order). Deities: Amritavalli and Yoga Narasimha Perumal."
+    },
+    {
+      "slug": "ulagalantha-perumal-temple-kanchipuram",
+      "name": "Ulagalantha Perumal Temple, Kanchipuram",
+      "alternate_names": [
+        "Thiruneeragam",
+        "Thiruooragam",
+        "Thirukkaragam",
+        "Thirukkarvaanam"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8392,
+      "lon": 79.705,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ulagalantha Perumal Temple, Kanchipuram (Q12976736); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #47 (Wikipedia list order). Deities: Nilamangai Valli and Jagadeesha Perumal. Four Divya Desams are shrines inside this temple: Thiruneeragam (#47), Thiruooragam (#50), Thirukkaragam (#52) and Thirukkarvaanam (#53)."
+    },
+    {
+      "slug": "pandava-thoothar-perumal-temple",
+      "name": "Pandava Thoothar Perumal Temple",
+      "alternate_names": [
+        "Thiruppadagam"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8425,
+      "lon": 79.6969,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pandava Thoothar Perumal Temple (Q7130525); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #48 (Wikipedia list order). Deities: Rukmini and Pandavadootha Perumal."
+    },
+    {
+      "slug": "nilathingal-thundam-perumal-temple",
+      "name": "Nilathingal Thundam Perumal temple",
+      "alternate_names": [
+        "Nilathingal Thundam"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8475,
+      "lon": 79.7,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nilathingal Thundam Perumal temple; Wikidata Q26869189 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #49 (Wikipedia list order). Deities: Chandrasoodavalli and Chandrasooda Perumal."
+    },
+    {
+      "slug": "yathothkari-perumal-temple",
+      "name": "Yathothkari Perumal Temple",
+      "alternate_names": [
+        "Thiruvekka"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8242,
+      "lon": 79.7122,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Yathothkari Perumal Temple (Q8050228); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #51 (Wikipedia list order). Deities: Komalavalli and Yathottakari Perumal."
+    },
+    {
+      "slug": "thirukkalvanur",
+      "name": "Thirukkalvanur",
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8408,
+      "lon": 79.7032,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirukkalvanur; Wikidata Q16312950 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #54 (Wikipedia list order). Deities: Anjilai Valli and Adi Varaha Perumal."
+    },
+    {
+      "slug": "pavalavannam-temple",
+      "name": "Pavalavannam Temple",
+      "alternate_names": [
+        "Thiruppavalavannam"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8444,
+      "lon": 79.7044,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Pavalavannam Temple (Q7155512); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #55 (Wikipedia list order). Deities: Pavalavalli and Pavalavarna Perumal."
+    },
+    {
+      "slug": "tiru-parameswara-vinnagaram",
+      "name": "Tiru Parameswara Vinnagaram",
+      "alternate_names": [
+        "Thiru Parameswara Vinnagaram"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8369,
+      "lon": 79.71,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Tiru Parameswara Vinnagaram (Q7809294); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #56 (Wikipedia list order). Deities: Vaikundavalli and Vaikundanatha Perumal."
+    },
+    {
+      "slug": "vijayaraghava-perumal-temple",
+      "name": "Vijayaraghava Perumal temple",
+      "alternate_names": [
+        "Thiruputkuzhi"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8725,
+      "lon": 79.6189,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vijayaraghava Perumal temple; Wikidata Q55637119 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #57 (Wikipedia list order). Deities: Maragadhavalli and Vijayaraghava Perumal."
+    },
+    {
+      "slug": "bhaktavatsala-perumal-temple-thirunindravur",
+      "name": "Bhaktavatsala Perumal Temple, Thirunindravur",
+      "alternate_names": [
+        "Thirunindravur"
+      ],
+      "city": "Thirunindravur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.1125,
+      "lon": 80.0261,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bhaktavatsala Perumal Temple, Thirunindravur; Wikidata Q4900870 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #58 (Wikipedia list order). Deities: Sudhavalli and Bhaktavatsala Perumal."
+    },
+    {
+      "slug": "veeraraghava-swamy-temple",
+      "name": "Veeraraghava Swamy Temple",
+      "alternate_names": [
+        "Thiruvallur"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.1432,
+      "lon": 79.9074,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Divya Desam (list coordinate); Wikidata Q16056568 agrees",
+      "notes": "Divya Desam #59 (Wikipedia list order). Deities: Kanakavalli and Vaidya Veeraraghava Perumal."
+    },
+    {
+      "slug": "parthasarathy-temple-chennai",
+      "name": "Parthasarathy Temple, Chennai",
+      "alternate_names": [
+        "Thiruvallikeni"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.054,
+      "lon": 80.2768,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Parthasarathy Temple, Chennai; Wikidata Q3522649 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #60 (Wikipedia list order). Deities: Rukmini and Venkatakrishna Perumal."
+    },
+    {
+      "slug": "thiruneermalai-temple-complex",
+      "name": "Thiruneermalai (temple complex)",
+      "alternate_names": [
+        "Thiruneermalai"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.9637,
+      "lon": 80.1147,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruneermalai (temple complex); Wikidata Q19807724 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #61 (Wikipedia list order). Deities: Animamalar Mangai and Neervanna Perumal."
+    },
+    {
+      "slug": "nithyakalyana-perumal-temple",
+      "name": "Nithyakalyana Perumal temple",
+      "alternate_names": [
+        "Thiruvidanthai"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.7633,
+      "lon": 80.242,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nithyakalyana Perumal temple; Wikidata Q24946811 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #62 (Wikipedia list order). Deities: Komalavalli and Nityakalyana Perumal."
+    },
+    {
+      "slug": "thirukadalmallai",
+      "name": "Thirukadalmallai",
+      "alternate_names": [
+        "Thirukkadanmallai"
+      ],
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.6167,
+      "lon": 80.1986,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirukadalmallai; Wikidata Q7785277 agrees; Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #63 (Wikipedia list order). Deities: Boosthalamangadevi and Sthalasayana Perumal."
+    },
+    {
+      "slug": "thirukkadigai",
+      "name": "Thirukkadigai",
+      "city": "Kodakkal",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.0885,
+      "lon": 79.4184,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirukkadigai (Q7785282); Wikipedia: Divya Desam (list coordinate) agrees",
+      "notes": "Divya Desam #64 (Wikipedia list order). Deities: Amritavalli and Yoga Narasimha Perumal."
+    },
+    {
+      "slug": "thirunavaya-navamukunda-temple",
+      "name": "Thirunavaya Navamukunda Temple",
+      "alternate_names": [
+        "Thirunavai"
+      ],
+      "city": "Vairankode",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 10.8637,
+      "lon": 75.9818,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirunavaya Navamukunda Temple; Wikidata Q7809364 agrees",
+      "notes": "Divya Desam #65 (Wikipedia list order). Deities: Malarmangai and Navamukunda Perumal."
+    },
+    {
+      "slug": "thirumittakode-anchumoorthi-temple",
+      "name": "Thirumittakode Anchumoorthi Temple",
+      "alternate_names": [
+        "Thiruvithuvakodu"
+      ],
+      "city": "Nhangattiri",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 10.7831,
+      "lon": 76.1843,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirumittakode Anchumoorthi Temple; Wikidata Q4663603 agrees",
+      "notes": "Divya Desam #66 (Wikipedia list order). Deities: Vithuvakoduvalli and Abhayapradhaya Perumal."
+    },
+    {
+      "slug": "thrikkakara-temple",
+      "name": "Thrikkakara Temple",
+      "alternate_names": [
+        "Thrikkakara Vamanamoorthy Kshethram (Thirukatkarai)"
+      ],
+      "city": "Kalamassery",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 10.0355,
+      "lon": 76.3295,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thrikkakara Temple; Wikidata Q3525234 agrees",
+      "notes": "Divya Desam #67 (Wikipedia list order). Deities: Vathsalyavalli and Katkaraswami Perumal."
+    },
+    {
+      "slug": "thirumoozhikkulam-lakshmana-perumal-temple",
+      "name": "Thirumoozhikkulam Lakshmana Perumal Temple",
+      "alternate_names": [
+        "Thirumoozhikkalam"
+      ],
+      "city": "Moozhikulam",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 10.1878,
+      "lon": 76.3271,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirumoozhikkulam Lakshmana Perumal Temple; Wikidata Q7785366 agrees",
+      "notes": "Divya Desam #68 (Wikipedia list order). Deities: Madhuraveni and Sookthinatha Perumal."
+    },
+    {
+      "slug": "sreevallabha-temple",
+      "name": "Sreevallabha Temple",
+      "alternate_names": [
+        "Sree Vallabha Temple (Thiruvallavazh)"
+      ],
+      "city": "Thiruvalla",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.3737,
+      "lon": 76.5624,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sreevallabha Temple; Wikidata Q3595367 agrees",
+      "notes": "Divya Desam #69 (Wikipedia list order). Deities: Vathsalyavalli and Vallabhaswami Perumal."
+    },
+    {
+      "slug": "thrikodithanam-mahavishnu-temple",
+      "name": "Thrikodithanam Mahavishnu Temple",
+      "alternate_names": [
+        "Thrikodithanam Mahavishnu Temple (Thirukkodithanam)"
+      ],
+      "city": "Thrikkodithanam",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.4381,
+      "lon": 76.562,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thrikodithanam Mahavishnu Temple; Wikidata Q13112595 agrees",
+      "notes": "Divya Desam #70 (Wikipedia list order). Deities: Karpagavalli and Amruthanarayana Perumal."
+    },
+    {
+      "slug": "thrichittatt-maha-vishnu-temple",
+      "name": "Thrichittatt Maha Vishnu Temple",
+      "alternate_names": [
+        "Thrichittatt Mahavishnu Temple (Thiruchengundrur)"
+      ],
+      "city": "Kallissery",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.3267,
+      "lon": 76.6042,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thrichittatt Maha Vishnu Temple; Wikidata Q7798125 agrees",
+      "notes": "Divya Desam #71 (Wikipedia list order). Deities: Rakthapankajavalli and Devathideva Perumal."
+    },
+    {
+      "slug": "puliyur-mahavishnu-temple",
+      "name": "Puliyur Mahavishnu Temple",
+      "alternate_names": [
+        "Thiruppuliyur"
+      ],
+      "city": "Puliyoor",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.3019,
+      "lon": 76.5858,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Puliyur Mahavishnu Temple; Wikidata Q7259367 agrees",
+      "notes": "Divya Desam #72 (Wikipedia list order). Deities: Porkodi Nachiyar and Maayapiran Perumal."
+    },
+    {
+      "slug": "aranmula-parthasarathy-temple",
+      "name": "Aranmula Parthasarathy Temple",
+      "alternate_names": [
+        "Aranmula Parthasarathy Temple (Thiruvaranvilai)"
+      ],
+      "city": "Kozhencherry",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.3281,
+      "lon": 76.6879,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Aranmula Parthasarathy Temple; Wikidata Q4784133 agrees",
+      "notes": "Divya Desam #73 (Wikipedia list order). Deities: Padmasani Nachiyar and Kuralappan Perumal."
+    },
+    {
+      "slug": "thiruvanvandoor-mahavishnu-temple",
+      "name": "Thiruvanvandoor Mahavishnu Temple",
+      "alternate_names": [
+        "Thiruvanvandoor"
+      ],
+      "city": "Thiruvanvandoor",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 9.3431,
+      "lon": 76.5797,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruvanvandoor Mahavishnu Temple; Wikidata Q7785522 agrees",
+      "notes": "Divya Desam #74 (Wikipedia list order). Deities: Kamalavalli Nachiyar and Paambanaiyappan Perumal."
+    },
+    {
+      "slug": "padmanabhaswamy-temple",
+      "name": "Padmanabhaswamy Temple",
+      "alternate_names": [
+        "Thiruvananthapuram"
+      ],
+      "city": "Thiruvananthapuram",
+      "region": "Kerala",
+      "country_code": "IN",
+      "lat": 8.4828,
+      "lon": 76.9436,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Padmanabhaswamy Temple; Wikidata Q1473969 agrees",
+      "notes": "Divya Desam #75 (Wikipedia list order). Deities: Harilakshmi and Ananthapadmanabhaswami Perumal."
+    },
+    {
+      "slug": "adikesava-perumal-temple-thiruvattar",
+      "name": "Adikesava Perumal Temple, Thiruvattar",
+      "alternate_names": [
+        "Thiruvattaru"
+      ],
+      "city": "Thiruvattar",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.3297,
+      "lon": 77.2658,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Adikesava Perumal Temple, Thiruvattar; Wikidata Q3532913 agrees",
+      "notes": "Divya Desam #76 (Wikipedia list order). Deities: Maragadhavalli and Adhikesava Perumal."
+    },
+    {
+      "slug": "thiruvazhmarban-temple",
+      "name": "Thiruvazhmarban temple",
+      "alternate_names": [
+        "Thiruvanparisaram"
+      ],
+      "city": "Thiruppathisaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.2086,
+      "lon": 77.4472,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruvazhmarban temple; Wikidata Q24938406 agrees",
+      "notes": "Divya Desam #77 (Wikipedia list order). Deities: Kamalavalli and Thiruvaḻmarbhan Perumal."
+    },
+    {
+      "slug": "vaishnava-nambi-and-thirukurungudivalli-nachiar-temple",
+      "name": "Vaishnava Nambi and Thirukurungudivalli Nachiar temple",
+      "alternate_names": [
+        "Thirukkurungudi"
+      ],
+      "city": "Thirukkurungudi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.4358,
+      "lon": 77.5661,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vaishnava Nambi and Thirukurungudivalli Nachiar temple (Q16056580); OSM way 365631597 agrees",
+      "notes": "Divya Desam #78 (Wikipedia list order). Deities: Vamanakshetravalli and Vamanakshetrapoornaya Perumal."
+    },
+    {
+      "slug": "vanamamalai-perumal-temple",
+      "name": "Vanamamalai Perumal Temple",
+      "alternate_names": [
+        "Thirucheeravaramangai"
+      ],
+      "city": "Kalungadi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.4919,
+      "lon": 77.6574,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Vanamamalai Perumal Temple (Q7586305)",
+      "notes": "Divya Desam #79 (Wikipedia list order). Deities: Chireevaramangaivalli and Thothadhrinatha Perumal. Single source for the coordinate; check the pin by eye."
+    },
+    {
+      "slug": "srivaikuntanathan-perumal-temple",
+      "name": "Srivaikuntanathan Perumal temple",
+      "alternate_names": [
+        "Thiruvaigundam"
+      ],
+      "city": "Adichanallur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6312,
+      "lon": 77.9096,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Srivaikuntanathan Perumal temple (Q7586534); OSM way 93422191 agrees",
+      "notes": "Divya Desam #80 (Wikipedia list order). Deities: Boonayagi, Vaigundavalli and Vaikuntanatha Perumal."
+    },
+    {
+      "slug": "thiruvaragunamangai-perumal-temple",
+      "name": "Thiruvaragunamangai Perumal Temple",
+      "alternate_names": [
+        "Thiruvaragunamangai"
+      ],
+      "city": "Adichanallur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6371,
+      "lon": 77.9241,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thiruvaragunamangai Perumal Temple (Q7785241); OSM way 755079404 agrees",
+      "notes": "Divya Desam #81 (Wikipedia list order). Deities: Varagunavalli and Vijayasana Perumal."
+    },
+    {
+      "slug": "thirupuliyangudi-perumal-temple",
+      "name": "Thirupuliyangudi Perumal Temple",
+      "alternate_names": [
+        "Thiruppuliangudi"
+      ],
+      "city": "Srivaikuntam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6397,
+      "lon": 77.9328,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirupuliyangudi Perumal Temple (Q7785239); OSM way 1064297931 (temple tank, 60 m) agrees",
+      "notes": "Divya Desam #82 (Wikipedia list order). Deities: Malarmagal Nachiyar and Poomagal Nachiyar and Kaaichina Vendhan Perumal."
+    },
+    {
+      "slug": "irattai-thiruppathy",
+      "name": "Irattai Thiruppathy",
+      "alternate_names": [
+        "Thirutholaivillimangalam (Navathirupathi)"
+      ],
+      "city": "Perungulam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6111,
+      "lon": 77.9722,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Irattai Thiruppathy; Wikidata Q6068308 agrees",
+      "notes": "Divya Desam #83 (Wikipedia list order). Deities: Karunthadanganni Nachiyar and Aravindalochana Perumal."
+    },
+    {
+      "slug": "srinivasa-perumal-temple-tirukulandhai",
+      "name": "Srinivasa Perumal Temple, Tirukulandhai",
+      "alternate_names": [
+        "Thirukkulandai (Navathirupathi)"
+      ],
+      "city": "Tirukulandhai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6418,
+      "lon": 77.9939,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Srinivasa Perumal Temple, Tirukulandhai; Wikidata Q7586291 agrees",
+      "notes": "Divya Desam #84 (Wikipedia list order). Deities: Alamelumangai Thayar and Kulandhai Valli and Srinivasa Perumal."
+    },
+    {
+      "slug": "vaithamanidhi-perumal-temple",
+      "name": "Vaithamanidhi Perumal Temple",
+      "alternate_names": [
+        "Thirukkolur (Navathirupathi)"
+      ],
+      "city": "Alwarthirunagari",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.5967,
+      "lon": 77.9578,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vaithamanidhi Perumal Temple; Wikidata Q7908890 agrees",
+      "notes": "Divya Desam #85 (Wikipedia list order). Deities: Amudhavalli and Koloorvalli and Vaithamanithi Perumal."
+    },
+    {
+      "slug": "makara-nedunkuzhaikathar-temple",
+      "name": "Makara Nedunkuzhaikathar Temple",
+      "alternate_names": [
+        "Thirupperai"
+      ],
+      "city": "Thenthiruperai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6032,
+      "lon": 77.986,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Makara Nedunkuzhaikathar Temple (Q6738744); OSM way 755084155 agrees",
+      "notes": "Divya Desam #86 (Wikipedia list order). Deities: Kuḻaikkadhu Valli, and Thirupperai Nachiyar and Magara Nedungkuḻai Kathar Perumal."
+    },
+    {
+      "slug": "adinatha-perumal-temple",
+      "name": "Adinatha Perumal Temple",
+      "alternate_names": [
+        "Thirukkurugur"
+      ],
+      "city": "Alwarthirunagari",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.6071,
+      "lon": 77.9383,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Adinatha Perumal Temple (Q4738369); OSM way 93422178 agrees",
+      "notes": "Divya Desam #87 (Wikipedia list order). Deities: Aadhinadha Valli and Gurukoor valli and Aadhinatha Perumal."
+    },
+    {
+      "slug": "srivilliputhur-andal-temple",
+      "name": "Srivilliputhur Andal Temple",
+      "alternate_names": [
+        "Srivillipputhur"
+      ],
+      "city": "Inam Nachiarkoil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.5083,
+      "lon": 77.6304,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Srivilliputhur Andal Temple; Wikidata Q7586539 agrees",
+      "notes": "Divya Desam #88 (Wikipedia list order). Deities: Kodhadevi and Vatapatrasayee Perumal."
+    },
+    {
+      "slug": "ninra-narayana-perumal-temple",
+      "name": "Ninra Narayana Perumal temple",
+      "alternate_names": [
+        "Thiruthangal"
+      ],
+      "city": "Sivakasi",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.4819,
+      "lon": 77.8116,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ninra Narayana Perumal temple; Wikidata Q19807709 agrees",
+      "notes": "Divya Desam #89 (Wikipedia list order). Deities: Sengamala Thayar and Narayana Perumal."
+    },
+    {
+      "slug": "koodal-azhagar-temple",
+      "name": "Koodal Azhagar Temple",
+      "alternate_names": [
+        "Thirukkoodal"
+      ],
+      "city": "Madurai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.9144,
+      "lon": 78.1141,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Koodal Azhagar Temple (Q6430508); OSM node 5638228917 agrees",
+      "notes": "Divya Desam #90 (Wikipedia list order). Deities: Madhuravalli Thayar and Koodal Aḻagar Perumal."
+    },
+    {
+      "slug": "kallalagar-temple",
+      "name": "Kallalagar Temple",
+      "alternate_names": [
+        "Thirumaliruncholai"
+      ],
+      "city": "Alagarkovil",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.0741,
+      "lon": 78.2144,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kallalagar Temple; Wikidata Q28154197 agrees",
+      "notes": "Divya Desam #91 (Wikipedia list order). Deities: Sundaravalli and Kallaḻagar Perumal."
+    },
+    {
+      "slug": "thirumohoor-kalamegaperumal-temple",
+      "name": "Thirumohoor Kalamegaperumal temple",
+      "alternate_names": [
+        "Thirumogur"
+      ],
+      "city": "Madurai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.951,
+      "lon": 78.2071,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Thirumohoor Kalamegaperumal temple; Wikidata Q12984252 agrees",
+      "notes": "Divya Desam #92 (Wikipedia list order). Deities: Mohavalli and Kalamega Perumal."
+    },
+    {
+      "slug": "sowmya-narayana-perumal-temple",
+      "name": "Sowmya Narayana Perumal temple",
+      "alternate_names": [
+        "Thirukkoshtiyur"
+      ],
+      "city": "Thirukoshtiyur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.0608,
+      "lon": 78.56,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sowmya Narayana Perumal temple; Wikidata Q24936716 agrees",
+      "notes": "Divya Desam #93 (Wikipedia list order). Deities: Mahalakshmi and Uraga Mellanayaan Perumal."
+    },
+    {
+      "slug": "adi-jagannatha-perumal-temple",
+      "name": "Adi Jagannatha Perumal Temple",
+      "alternate_names": [
+        "Thiruppullani"
+      ],
+      "city": "Tiruppulani",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.2827,
+      "lon": 78.8244,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Adi Jagannatha Perumal Temple; Wikidata Q7785436 agrees",
+      "notes": "Divya Desam #94 (Wikipedia list order). Deities: Kalyanavalli, Padmasani and Kalyana Jagannatha Perumal."
+    },
+    {
+      "slug": "sathyamurthi-perumal-temple-thirumayam",
+      "name": "Sathyamurthi Perumal Temple, Thirumayam",
+      "alternate_names": [
+        "Thirumeyyam"
+      ],
+      "city": "Thirumayam",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.2469,
+      "lon": 78.752,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sathyamurthi Perumal Temple, Thirumayam; Wikidata Q7785360 agrees",
+      "notes": "Divya Desam #95 (Wikipedia list order). Deities: Uyya Vandha Nachiyar and Sathyagirinatha Perumal."
+    },
+    "city-ayodhya",
+    {
+      "slug": "shri-naimishnath-vishnu-temple",
+      "name": "Shri Naimishnath Vishnu Temple",
+      "alternate_names": [
+        "Naimisaranyam"
+      ],
+      "city": "Naimisharanya",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.3486,
+      "lon": 80.4864,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Shri Naimishnath Vishnu Temple (Q6959679)",
+      "notes": "Divya Desam #97 (Wikipedia list order). Deities: Harilakshmi and Devaraja Perumal. Pin is the Wikipedia coordinate for the Naimishnath Vishnu temple; the same point anchors the Lalita Devi entry in the Shakti Peetha lists, check by eye."
+    },
+    {
+      "slug": "joshimath",
+      "name": "Joshimath",
+      "alternate_names": [
+        "Thirupruthi (Jyothirmath)"
+      ],
+      "city": "Joshimath",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.555,
+      "lon": 79.565,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Joshimath; Wikidata Q1026878 agrees",
+      "notes": "Divya Desam #98 (Wikipedia list order). Deities: Parimalavalli and Paramapurusha Perumal. Coordinate is the Joshimath town point, not a specific shrine."
+    },
+    {
+      "slug": "raghunath-temple-devprayag",
+      "name": "Raghunath Temple, Devprayag",
+      "alternate_names": [
+        "Thirukkandamenum Kadinagar"
+      ],
+      "city": "Devprayag",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.1455,
+      "lon": 78.5978,
+      "verification_status": "verified",
+      "source_reference": "OSM node 3154392974 (above Devprayag Sangam); corrected from Wikipedia/Wikidata Q24951399",
+      "notes": "Divya Desam #99 (Thirukkandamenum Kadinagar). Deities: Pundareegavalli and Purushottama Perumal. Longitude corrected from Wikidata's 78.5644 (~3.2 km west)."
+    },
+    "badrinath",
+    "muktinath-shalagrama",
+    "krishna-janmasthan-mathura",
+    {
+      "slug": "navamohana-krishna-temple",
+      "name": "Navamohana Krishna Temple",
+      "alternate_names": [
+        "Thiruvaipadi (Gokula)"
+      ],
+      "city": "Mahaban",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.4391,
+      "lon": 77.7204,
+      "verification_status": "unverified",
+      "source_reference": "OSM node 2377766084 (Gokul town point)",
+      "notes": "Divya Desam #103 (Wikipedia list order). Deities: Rukmini, Sathyabama, and Navamohanakrishna Perumal. Town-level point; Wikipedia gives only a 2-decimal Gokul coordinate for the Navamohana Krishna temple."
+    },
+    "dwarkadhish",
+    {
+      "slug": "ahobilam",
+      "name": "Ahobilam",
+      "alternate_names": [
+        "Singavel Kundram (Ahobilam)"
+      ],
+      "city": "Ahobilam",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 15.1338,
+      "lon": 78.6727,
+      "verification_status": "verified",
+      "source_reference": "OSM way 382398961 (Sri Prahlada Varadar Temple, Lower Ahobilam); Wikidata Q2267486 agrees within 0.4 km",
+      "notes": "Divya Desam #105 (Wikipedia list order). Deities: Lakshmi and Prahlada Varada Narasimha swamy. Ahobilam kshetra has nine Narasimha shrines; the pin is the Lower Ahobilam (Prahlada Varada) temple. Upper Ahobilam is about 7 km east."
+    },
+    {
+      "slug": "venkateswara-temple-tirumala",
+      "name": "Venkateswara Temple, Tirumala",
+      "alternate_names": [
+        "Thiruvenkadam"
+      ],
+      "city": "Tirumala",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 13.6832,
+      "lon": 79.3472,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Venkateswara Temple, Tirumala; Wikidata Q9375937 agrees",
+      "notes": "Divya Desam #106 (Wikipedia list order). Deities: Padmavati and Srinivasa Perumal."
+    }
+  ]
+}

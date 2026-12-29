@@ -1,0 +1,271 @@
+{
+  "slug": "12-jyotirlingas",
+  "name": "12 Jyotirlingas",
+  "description": "The twelve shrines of Shiva as a pillar of light.",
+  "source_reference": "Dwadasha Jyotirlinga Stotram",
+  "kind": "sacred",
+  "sort": 10,
+  "places": [
+    {
+      "slug": "somnath",
+      "name": "Somnath Temple",
+      "alternate_names": [
+        "Somnath Jyotirlinga"
+      ],
+      "city": "Veraval",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 20.888,
+      "lon": 70.4014,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Somnath Temple (Wikidata Q1143887)"
+    },
+    {
+      "slug": "srisailam",
+      "name": "Mallikarjuna Temple, Srisailam",
+      "alternate_names": [
+        "Bhramaramba Mallikarjuna Temple",
+        "Srisailam"
+      ],
+      "city": "Srisailam",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.0742,
+      "lon": 78.8681,
+      "verification_status": "verified",
+      "source_reference": "OSM way 130512419; Wikidata Q2767976",
+      "notes": "One temple complex holds both the Mallikarjuna Jyotirlinga and the Bhramaramba Shakti Peetha."
+    },
+    {
+      "slug": "mahakaleshwar",
+      "name": "Mahakaleshwar Temple",
+      "alternate_names": [
+        "Mahakaleshwar Jyotirlinga",
+        "Mahakali, Ujjain"
+      ],
+      "city": "Ujjain",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 23.1828,
+      "lon": 75.7683,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mahakaleshwar Jyotirlinga (Wikidata Q2721992)",
+      "notes": "Wikipedia's Shakta pithas table also places the Ujjaini (Mahakali) Shakti Peetha here; some traditions place it at the nearby Harsiddhi temple instead."
+    },
+    {
+      "slug": "omkareshwar",
+      "name": "Omkareshwar Temple",
+      "alternate_names": [
+        "Omkareshwar Jyotirlinga"
+      ],
+      "city": "Dukhiya",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 22.2456,
+      "lon": 76.1511,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Omkareshwar Temple (Wikidata Q1093334)",
+      "notes": "Some count the Mamaleshwar (Amareshwar) temple across the Narmada as part of the jyotirlinga."
+    },
+    {
+      "slug": "kedarnath",
+      "name": "Kedarnath Temple",
+      "alternate_names": [
+        "Kedarnath"
+      ],
+      "city": "Kedarnath",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.7352,
+      "lon": 79.0669,
+      "elevation_m": 3583,
+      "verification_status": "verified",
+      "source_reference": "OSM way 226843462 (Kedarnath Mandir, tagged Wikidata Q866014)"
+    },
+    {
+      "slug": "bhimashankar",
+      "name": "Bhimashankar Temple",
+      "alternate_names": [
+        "Bhimashankar Jyotirlinga"
+      ],
+      "city": "Bhimashankar",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.072,
+      "lon": 73.536,
+      "verification_status": "contested",
+      "source_reference": "OSM way 373720739; Wikipedia: Bhimashankar Temple (Wikidata Q1093326)",
+      "notes": "Most lists place it in Pune district, Maharashtra. A tradition identifies it instead with Bhimashankar near Guwahati, Assam.",
+      "alternatives": [
+        {
+          "slug": "bhimeswar-dham-assam",
+          "name": "Bhimeswar Dham, Kamrup",
+          "alternate_names": [
+            "Bhimashankar, Assam"
+          ],
+          "city": "Kamrup",
+          "region": "Assam",
+          "country_code": "IN",
+          "lat": 26.0971,
+          "lon": 91.6961,
+          "verification_status": "unverified",
+          "source_reference": "Wikidata Q19882332; Wikipedia: Bhimeswar Dham (no OSM element; coordinate precision is low)",
+          "notes": "The Assam claimant for the Bhimashankar Jyotirlinga. Exact location is uncertain."
+        }
+      ]
+    },
+    {
+      "slug": "kashi-vishwanath",
+      "name": "Kashi Vishwanath Temple",
+      "alternate_names": [
+        "Vishweshwara"
+      ],
+      "city": "Varanasi",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.3108,
+      "lon": 83.0106,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kashi Vishwanath Temple (Wikidata Q3675)"
+    },
+    {
+      "slug": "trimbakeshwar",
+      "name": "Trimbakeshwar Temple",
+      "alternate_names": [
+        "Tryambakeshwar"
+      ],
+      "city": "Trimbak",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.9322,
+      "lon": 73.5308,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Trimbakeshwar Shiva Temple (Wikidata Q2426825)"
+    },
+    {
+      "slug": "vaidyanath",
+      "name": "Baidyanath Temple, Deoghar",
+      "alternate_names": [
+        "Vaidyanath Jyotirlinga",
+        "Baba Baidyanath Dham"
+      ],
+      "city": "Deoghar",
+      "region": "Jharkhand",
+      "country_code": "IN",
+      "lat": 24.4928,
+      "lon": 86.7,
+      "verification_status": "contested",
+      "source_reference": "OSM way 154382123; Wikidata Q1089897",
+      "notes": "Also claimed: Parli Vaijnath, Beed, Maharashtra (OSM way 1436676180, 18.8422, 76.5354) and Baijnath, Himachal Pradesh.",
+      "alternatives": [
+        {
+          "slug": "baijnath-himachal",
+          "name": "Baijnath Temple, Kangra",
+          "alternate_names": [
+            "Baijnath Mandir"
+          ],
+          "city": "Kangra",
+          "region": "Himachal Pradesh",
+          "country_code": "IN",
+          "lat": 32.051,
+          "lon": 76.6455,
+          "verification_status": "verified",
+          "source_reference": "Wikidata Q4843233; OSM way 302545937 agrees",
+          "notes": "Claimed as the Vaidyanath Jyotirlinga. (The English Wikipedia coordinate for this temple is about 30 km off; not used.)"
+        },
+        {
+          "slug": "parli-vaijnath",
+          "name": "Shri Vaijnath Temple, Parli",
+          "alternate_names": [
+            "Parli Vaijnath"
+          ],
+          "city": "Parli",
+          "region": "Maharashtra",
+          "country_code": "IN",
+          "lat": 18.8428,
+          "lon": 76.5354,
+          "verification_status": "verified",
+          "source_reference": "Wikidata Q60617890; Wikipedia: Shri Vaijnath Temple; OSM way 1436676180 agrees within 70 m",
+          "notes": "Claimed as the Vaidyanath Jyotirlinga."
+        }
+      ]
+    },
+    {
+      "slug": "nageshwar",
+      "name": "Nageshwar Temple, Dwarka",
+      "alternate_names": [
+        "Nageshvara Jyotirlinga"
+      ],
+      "city": "Dwarka",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 22.3359,
+      "lon": 69.087,
+      "verification_status": "contested",
+      "source_reference": "OSM way 1313040081 (tagged Wikidata Q1089275)",
+      "notes": "Also claimed: Aundha Nagnath, Hingoli, Maharashtra (Wikidata Q15194007, 19.5371, 77.0416) and Jageshwar, Uttarakhand.",
+      "alternatives": [
+        {
+          "slug": "aundha-nagnath",
+          "name": "Aundha Nagnath Temple, Hingoli",
+          "alternate_names": [
+            "Aundha Nagnath"
+          ],
+          "city": "Hingoli",
+          "region": "Maharashtra",
+          "country_code": "IN",
+          "lat": 19.5371,
+          "lon": 77.0415,
+          "verification_status": "verified",
+          "source_reference": "Wikidata Q15194007; Wikipedia: Aundha Nagnath Temple",
+          "notes": "Claimed as the Nageshwar Jyotirlinga."
+        },
+        {
+          "slug": "jageshwar-uttarakhand",
+          "name": "Jageshwar Temple Complex, Almora",
+          "alternate_names": [
+            "Jageshwar Dham"
+          ],
+          "city": "Almora",
+          "region": "Uttarakhand",
+          "country_code": "IN",
+          "lat": 29.6375,
+          "lon": 79.8543,
+          "verification_status": "verified",
+          "source_reference": "OSM way 484251650; Wikidata Q2565859 agrees",
+          "notes": "Claimed as the Nageshwar Jyotirlinga."
+        }
+      ]
+    },
+    {
+      "slug": "rameswaram",
+      "name": "Ramanathaswamy Temple, Rameswaram",
+      "alternate_names": [
+        "Rameshwaram",
+        "Ramanathaswamy"
+      ],
+      "city": "Rameswaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.2881,
+      "lon": 79.3173,
+      "verification_status": "verified",
+      "source_reference": "OSM way 362706060; Wikidata Q14565670"
+    },
+    {
+      "slug": "grishneshwar",
+      "name": "Grishneshwar Temple",
+      "alternate_names": [
+        "Ghrishneshwar",
+        "Ghushmeshwar"
+      ],
+      "city": "Ellora",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.025,
+      "lon": 75.1699,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Grishneshwar Temple (Wikidata Q1092799)"
+    }
+  ]
+}

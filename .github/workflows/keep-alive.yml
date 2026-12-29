@@ -17,7 +17,7 @@ jobs:
       # No checkout needed (and actions/checkout can't fetch this repo's SHA-256 objects anyway).
       # Add repository secrets SUPABASE_URL and SUPABASE_ANON_KEY. The anon key is public by design (it ships in
       # the web app); it lives in secrets only so the project URL isn't hard-coded in a public repo.
-      # The catalogue (collections) is readable by anon since migration 0009.
+      # The catalogue (collections) is readable by anon, for the CDN-cached /api/catalog.
       - name: Ping the REST API
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

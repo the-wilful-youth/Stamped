@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "catalog:check": "node scripts/sync-catalog.mjs --check",
+    "catalog:sql": "node scripts/sync-catalog.mjs --sql",
+    "catalog:apply": "node scripts/apply-catalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
@@ -38,6 +41,7 @@
     "d3-geo": "^3.1.2",
     "mapshaper": "^0.8.32",
     "oxlint": "^1.98.0",
+    "postgres": "^3.4.12",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.1.2",
