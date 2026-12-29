@@ -33,13 +33,12 @@ export interface HomeBase {
   lon: number
 }
 
-/** The user's private home base, or null if unset. Before migration 0026 the columns don't exist (42703): null. */
+/** The user's private home base, or null if unset. */
 export function useHomeBase() {
   return useQuery({
     queryKey: ['profile', 'home'],
     queryFn: async (): Promise<HomeBase | null> => {
       const { data, error } = await supabase.from('profiles').select('home_name, home_lat, home_lon').maybeSingle()
-      if (error?.code === '42703') return null
       if (error) throw error
       return data?.home_name ? { name: data.home_name as string, lat: data.home_lat as number, lon: data.home_lon as number } : null
     },

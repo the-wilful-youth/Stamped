@@ -30,7 +30,7 @@ export default function BackupReminder() {
         count('photos'),
         supabase.from('profiles').select('last_export_at').maybeSingle(),
       ])
-      // Before migration 0016 the column doesn't exist; then stay quiet rather than nag on every visit.
+      // A reminder isn't worth an error message: if the profile can't be read, stay quiet.
       if (profile.error) return null
       return { places, photos, lastExportAt: (profile.data?.last_export_at as string | null | undefined) ?? null }
     },

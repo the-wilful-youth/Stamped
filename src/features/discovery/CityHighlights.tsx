@@ -10,7 +10,7 @@ interface Props {
 }
 
 /**
- * Optional "Highlights in <City>" checklist powered by places.city (migration 0036).
+ * Optional "Highlights in <City>" checklist powered by places.city.
  * Never blocks marking a city as visited; shows X/Y progress and a gold Completed badge at 100%.
  */
 export default function CityHighlights({ name, destinationId }: Props) {

@@ -40,8 +40,8 @@ export default function ExportSection() {
       }
       const blob = await buildExportZip(userId, data, ctrl.signal, progress)
       save(blob)
-      // Feeds the backup reminder. Best effort: the download has already started, so a failure here (or a
-      // database without migration 0016) must not turn into an export error.
+      // Feeds the backup reminder. Best effort: the download has already started, so a failure here must not
+      // turn into an export error.
       void supabase.from('profiles').upsert({ last_export_at: new Date().toISOString() }, { onConflict: 'user_id' })
         .then(() => qc.invalidateQueries({ queryKey: ['last-export'] }))
       setState({ kind: 'idle', note: `Download started (${mb(blob.size)}). The ZIP's manifest.json lists any photos that couldn't be included.` })
