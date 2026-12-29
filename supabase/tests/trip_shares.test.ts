@@ -82,3 +82,20 @@ describe('get_shared_trip', () => {
       await expect(as(null, `select * from ${table}`)).rejects.toThrow(/permission denied/)
   })
 })
+
+describe('stop privacy (0040)', () => {
+  it('rounds self-added stops to ~1 km, keeps catalogue stops exact, and hides removed stops', async () => {
+    const t2 = (await as<{ id: string }>(A, `insert into trips (name, status) values ('Rounding', 'planned') returning id`))[0].id
+    await as(A, `select public.add_trip_place($1, 'Guesthouse', 'Uttarakhand', 'IN', 30.123456, 78.987654, 'N3')`, [t2])
+    const [badri] = await as<{ id: string; lat: number; lon: number }>(A, `select id, lat, lon from places where slug = 'badrinath'`)
+    await as(A, 'select public.add_trip_catalog_stop($1, $2)', [t2, badri.id])
+    await as(A, `select public.add_trip_place($1, 'Removed Spot', null, 'IN', 25, 80, 'N4')`, [t2])
+    await as(A, `update destinations set archived_at = now() where name = 'Removed Spot'`)
+    const token = newToken()
+    await as(A, 'insert into trip_shares (trip_id, token_hash) values ($1, $2)', [t2, hash(token)])
+    const stops = ((await get(null, token)) as { stops: Record<string, unknown>[] }).stops
+    expect(stops.map((s) => s.name)).toEqual(['Guesthouse', expect.stringContaining('Badrinath')])
+    expect(stops[0]).toMatchObject({ lat: 30.12, lon: 78.99 })
+    expect(stops[1]).toMatchObject({ lat: badri.lat, lon: badri.lon })
+  })
+})
