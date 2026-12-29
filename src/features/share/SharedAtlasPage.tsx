@@ -20,17 +20,20 @@ const pct = (l: { visited: number; total: number }) => (l.total ? Math.round((l.
 
 /** Public, signed in or out (AuthGate lets /atlas/... through): someone's visited pins and Hot List completion, read-only. */
 export default function SharedAtlasPage() {
-  const token = decodeURIComponent(window.location.pathname.slice('/atlas/'.length)).replace(/\/$/, '')
+  const path = window.location.pathname
+  // /atlas/<secret token> or /u/<custom handle>; both return the same shape, or null.
+  const handle = path.startsWith('/u/') ? decodeURIComponent(path.slice('/u/'.length)).replace(/\/$/, '') : null
+  const token = handle ? null : decodeURIComponent(path.slice('/atlas/'.length)).replace(/\/$/, '')
   const atlas = useQuery({
-    queryKey: ['shared-atlas', token],
+    queryKey: ['shared-atlas', handle, token],
     retry: false,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('get_shared_atlas', { p_token: token })
+      const { data, error } = handle ? await supabase.rpc('get_public_atlas', { p_handle: handle }) : await supabase.rpc('get_shared_atlas', { p_token: token })
       if (error) throw error
       return data as SharedAtlas | null
     },
   })
-  useTitle('Shared atlas')
+  useTitle(handle ? `${handle}'s atlas` : 'Shared atlas')
 
   useEffect(() => {
     const meta = document.createElement('meta') // keep shared links out of search engines
@@ -58,7 +61,7 @@ export default function SharedAtlasPage() {
         ) : (
           <>
             <header className="mt-10">
-              <h1 className="font-display text-4xl">A shared atlas</h1>
+              <h1 className="font-display text-4xl break-words">{handle ? `${handle}'s atlas` : 'A shared atlas'}</h1>
               <p className="mt-2 text-sm text-muted">{pins.length === 1 ? '1 place visited' : `${pins.length} places visited`}</p>
             </header>
 
