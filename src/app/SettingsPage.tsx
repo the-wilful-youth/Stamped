@@ -7,7 +7,6 @@ import DeleteAccount from './DeleteAccount'
 import StorageUsage from './StorageUsage'
 import PhotoStorageSettings from './PhotoStorageSettings'
 import ImportSection from '../features/import/ImportSection'
-import RemovedPlaces from '../features/restore/RemovedPlaces'
 import AtlasShare from '../features/share/AtlasShare'
 import { useMapViewPref, useSetMapViewPref, type MapViewPref } from '../features/settings/queries'
 import HomeBaseSettings from '../features/settings/HomeBaseSettings'
@@ -94,8 +93,6 @@ export default function SettingsPage() {
       <PhotoStorageSettings />
 
       <ImportSection />
-
-      <RemovedPlaces />
 
       <div className="mt-6">
         <ExportSection />

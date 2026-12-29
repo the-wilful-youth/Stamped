@@ -8,7 +8,6 @@ import TagStats from './TagStats'
 import StateMap from './StateMap'
 import Milestones from './Milestones'
 import PrintButton from '../../app/PrintButton'
-import CircuitNudges from '../discovery/CircuitNudges'
 
 const card = 'rounded-2xl bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)]'
 const heading = 'text-sm font-medium text-muted'
@@ -130,7 +129,6 @@ function Body({ s }: { s: StatsData }) {
           </ul>
         )}
       </section>
-      <CircuitNudges />
       <Milestones s={s} />
       <TravelStats />
       <DistanceStats highest={s.highest} />
