@@ -33,6 +33,7 @@ supabase/.temp
 .agents/
 .claude/
 skills-lock.json
+/brag-output/
 
 # Playwright & coverage
 /test-results/
