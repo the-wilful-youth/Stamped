@@ -15,7 +15,7 @@ describe('/api/maps-link', () => {
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ url: full })
     expect(res.headers.get('Cache-Control')).toContain('s-maxage')
-    expect(f).toHaveBeenCalledWith('https://maps.app.goo.gl/AbC123', { redirect: 'manual' })
+    expect(f).toHaveBeenCalledWith('https://maps.app.goo.gl/AbC123', expect.objectContaining({ redirect: 'manual', signal: expect.any(AbortSignal) }))
   })
 
   it('unwraps the consent interstitial', async () => {

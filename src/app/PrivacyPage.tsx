@@ -30,14 +30,20 @@ export default function PrivacyPage() {
           <li className={li}>
             Photos you upload, with details read from the file in your browser: when it was taken and, if the photo contains it, the GPS location.
           </li>
+          <li className={li}>
+            Error reports: if the app crashes while you're signed in, it records the error message, the page's address (with share links removed) and
+            your browser's name and version, so the bug can be fixed. They contain nothing you entered, nobody can read them back through the app, and
+            they're deleted with your account.
+          </li>
         </ul>
 
         <h2 className={h2}>Where it is stored</h2>
         <p className={p}>
           In a Supabase database and private file storage hosted on AWS in Mumbai <span className="whitespace-nowrap">(ap-south-1)</span>. Every row and file is locked to your account by the database
           itself. Photos are shown through temporary links that expire after one hour.
-          To keep your map usable without a connection, a copy of your place list (names, locations and status, no photos) is also stored in
-          this browser, and deleted when you sign out.
+          To keep the app usable without a connection, this browser also stores copies of your place list and Hot List progress (names, locations
+          and status, no photos), deleted when you sign out. Visits you record while offline wait in this browser until they're sent, even if you
+          sign out first, so they're never lost.
         </p>
 
         <h2 className={h2}>Google User Data &amp; Limited Use</h2>

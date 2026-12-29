@@ -17,4 +17,13 @@ describe('/api/catalog', () => {
       expect(res.headers.get('Cache-Control')).toBe('no-store')
     }
   })
+
+  it('answers 502 (never cached) when Supabase is unreachable or times out', async () => {
+    const down = (async () => {
+      throw new DOMException('The operation timed out.', 'TimeoutError')
+    }) as unknown as typeof fetch
+    const res = await handle('https://x.supabase.co', 'k', down)
+    expect(res.status).toBe(502)
+    expect(res.headers.get('Cache-Control')).toBe('no-store')
+  })
 })

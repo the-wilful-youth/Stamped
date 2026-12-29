@@ -4,6 +4,8 @@ import { AUTH_FILE, hasCredentials as signedIn } from './e2e/helpers.ts'
 
 export default defineConfig({
   testDir: 'e2e',
+  // The tests talk to a remote Supabase (Mumbai); saves occasionally take longer than Playwright's 5 s default.
+  expect: { timeout: 10_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
@@ -16,7 +18,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'signed-out', testMatch: 'signed-out.spec.ts' },
-    { name: 'setup', testMatch: 'auth.setup.ts' },
+    { name: 'setup', testMatch: 'auth.setup.ts', teardown: 'cleanup' },
+    { name: 'cleanup', testMatch: 'cleanup.teardown.ts' }, // runs after everything that depends on setup
     {
       name: 'signed-in',
       testMatch: 'signed-in.spec.ts',

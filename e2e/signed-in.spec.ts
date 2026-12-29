@@ -1,3 +1,4 @@
+/// <reference lib="dom" /> // page.evaluate callbacks run in the browser
 import { NO_CREDENTIALS, expect, hasCredentials, mainNav, test } from './helpers.ts'
 
 // These tests write to whatever Supabase project .env.local points at. Each one removes what it adds.
@@ -102,8 +103,12 @@ test('public atlas link and custom /u/ link work signed out, and stop when turne
   const handle = `e2e-${Date.now().toString(36)}`
   const section = page.getByRole('region', { name: 'Public atlas link' })
   await page.goto('/settings')
-  await expect(section.getByRole('button', { name: /Create public link|Turn off/ })).toBeVisible({ timeout: 15_000 })
-  if (await section.getByRole('button', { name: 'Turn off' }).isVisible()) await section.getByRole('button', { name: 'Turn off' }).click()
+  // Enabled = the link's status has loaded (while loading, a disabled "Create public link" shows even if a link is on).
+  await expect(section.getByRole('button', { name: /Create public link|Turn off/ })).toBeEnabled({ timeout: 15_000 })
+  if (await section.getByRole('button', { name: 'Turn off' }).isVisible()) {
+    await section.getByRole('button', { name: 'Turn off' }).click() // left on by an earlier failed run
+    await expect(section.getByRole('button', { name: 'Create public link' })).toBeEnabled()
+  }
 
   await section.getByRole('button', { name: 'Create public link' }).click()
   const tokenUrl = await section.getByLabel('Public atlas link').inputValue()
@@ -211,4 +216,73 @@ test('pasting coordinates, a Plus Code or a Google Maps link into search opens a
   // A link with no location explains what to paste instead, and nothing is sent to place search.
   await search.fill('https://www.google.com/maps/search/kedarnath+temple')
   await expect(page.getByText(/That Google Maps link has no location in it/)).toBeVisible()
+})
+
+test('upload a photo, see it in the gallery, then delete it', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.goto('/memories')
+  await expect(page.getByRole('button', { name: 'Add photos' })).toBeVisible({ timeout: 15_000 })
+  const photos = page.getByRole('button', { name: /^Photo/ })
+  const before = await photos.count()
+  // A real JPEG drawn in the browser, in a colour unique to this run, so it's never flagged as a duplicate.
+  const jpeg = await page.evaluate(async (seed) => {
+    const c = document.createElement('canvas')
+    c.width = 64
+    c.height = 48
+    const g = c.getContext('2d')!
+    g.fillStyle = `hsl(${seed % 360} 70% 50%)`
+    g.fillRect(0, 0, 64, 48)
+    g.fillStyle = '#fff'
+    g.fillText(String(seed), 4, 28)
+    const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), 'image/jpeg', 0.9))
+    return Array.from(new Uint8Array(await blob.arrayBuffer()))
+  }, Date.now())
+  await page.locator('input[type="file"]').setInputFiles({ name: 'e2e-photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpeg) })
+  await expect(photos).toHaveCount(before + 1, { timeout: 30_000 })
+
+  await photos.first().click()
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' }).or(page.getByLabel('Photo viewer'))
+  await expect(viewer.first()).toBeVisible()
+  await page.getByRole('button', { name: 'Delete photo' }).click()
+  await page.getByRole('group', { name: 'Confirm delete' }).getByRole('button', { name: 'Delete' }).click()
+  await expect(photos).toHaveCount(before, { timeout: 15_000 })
+})
+
+test('write a memory, see it in the journal, then delete it', async ({ page }) => {
+  const title = `E2E memory ${Date.now()}`
+  await page.goto('/memories')
+  await page.getByRole('button', { name: 'New memory' }).click()
+  const form = page.getByRole('form', { name: 'New memory' })
+  await form.getByLabel('Title').fill(title)
+  await form.getByLabel('What do you want to remember?').fill('Sunrise over the Mandakini valley.')
+  await form.getByRole('button', { name: 'Save memory' }).click()
+  const heading = page.getByRole('heading', { level: 3, name: title })
+  await expect(heading).toBeVisible()
+  await expect(page.getByText('Sunrise over the Mandakini valley.')).toBeVisible()
+
+  const item = page.locator('li, article').filter({ has: heading }).last()
+  await item.getByRole('button', { name: 'Delete', exact: true }).click()
+  await item.getByRole('group', { name: 'Confirm delete' }).getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(heading).toHaveCount(0)
+})
+
+test('following a Hot List puts its sites in the Seal Book as empty slots', async ({ page }) => {
+  await page.goto('/hot-lists?tab=hot-lists')
+  const follow = page.getByRole('button', { name: 'Follow Panch Kedar' })
+  await expect(follow).toBeVisible({ timeout: 15_000 })
+  if ((await follow.getAttribute('aria-pressed')) === 'true') await follow.click() // left followed by an earlier failed run
+  await expect(follow).toHaveAttribute('aria-pressed', 'false')
+  await follow.click()
+  await expect(follow).toHaveAttribute('aria-pressed', 'true')
+  try {
+    await page.goto('/seal-book')
+    const section = page.getByRole('region', { name: /Panch Kedar/ })
+    await expect(section).toBeVisible({ timeout: 15_000 })
+    await expect(section.getByText('Not visited yet')).toHaveCount(5) // one empty slot per site
+    await expect(page.getByText(/\d+ of \d+ earned\./)).toBeVisible()
+  } finally {
+    await page.goto('/hot-lists?tab=hot-lists')
+    await page.getByRole('button', { name: 'Follow Panch Kedar' }).click()
+    await expect(page.getByRole('button', { name: 'Follow Panch Kedar' })).toHaveAttribute('aria-pressed', 'false')
+  }
 })

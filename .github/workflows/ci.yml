@@ -26,7 +26,7 @@ jobs:
           git init -q --object-format=sha256 .
           git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" "${{ github.ref }}"
           git checkout -q FETCH_HEAD
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (pinned by SHA; Dependabot proposes updates)
         with:
           node-version: 26
           cache: npm
@@ -39,3 +39,34 @@ jobs:
         run: npx vitest run
       - name: Build
         run: npx vite build
+
+  # End-to-end tests against a STAGING Supabase project (README → "Staging"). Skips, green, until the four
+  # STAGING_* repository secrets exist. Never set them to production: the tests add and delete data.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+      E2E_EMAIL: ${{ secrets.STAGING_E2E_EMAIL }}
+      E2E_PASSWORD: ${{ secrets.STAGING_E2E_PASSWORD }}
+    steps:
+      - name: Check for staging secrets
+        id: gate
+        run: echo "ready=${{ env.VITE_SUPABASE_URL != '' && env.E2E_EMAIL != '' }}" >> "$GITHUB_OUTPUT"
+      - name: Checkout
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (pinned by SHA; Dependabot proposes updates)
+        with:
+          node-version: 26
+          cache: npm
+      - if: steps.gate.outputs.ready == 'true'
+        run: npm ci
+      - name: End-to-end tests (installed Google Chrome)
+        if: steps.gate.outputs.ready == 'true'
+        run: npx playwright test

@@ -148,7 +148,8 @@ must `revoke all ... from anon, authenticated` before granting what it needs.
 | --- | --- |
 | `npm run dev` | Start Vite at `http://localhost:5173` (also serves `/api/geocode` locally using `.env.local`) |
 | `npm test` | Run unit tests and PGlite Postgres RLS/migration tests |
-| `npm run test:e2e` | Playwright E2E tests (signed-in tests run when `E2E_EMAIL` and `E2E_PASSWORD` are set) |
+| `npm run test:coverage` | The same, with a coverage report (logic in `src/domain`, `src/lib`, `api`, `scripts`: about 84% of statements; components are covered by the E2E tests instead) |
+| `npm run test:e2e` | Playwright E2E tests (signed-in tests run when `E2E_EMAIL` and `E2E_PASSWORD` are set; a teardown deletes the test account's archived places) |
 | `npm run lint` | Lint with `oxlint` |
 | `npm run catalog:check` | Validate the Hot Lists JSON files (no database) |
 | `npm run catalog:apply` | Dry run of syncing the catalogue to `DATABASE_URL`; add `-- --yes` to apply |
@@ -162,7 +163,8 @@ must `revoke all ... from anon, authenticated` before granting what it needs.
 | `VITE_ARCGIS_API_KEY` | Client (referrer-restricted) | ArcGIS basemap key for Esri satellite tiles |
 | `OLA_MAPS_API_KEY` | Server only | Indian place-search provider for `/api/geocode` |
 | `LOCATIONIQ_API_KEY` | Server only | Fallback geocoder for `/api/geocode` |
-| `UPSTASH_REDIS_REST_URL` / `TOKEN` | Server only | Distributed rate limit for `/api/geocode` (falls back to per-IP in-memory limit) |
+| `UPSTASH_REDIS_REST_URL` / `TOKEN` | Server only | Distributed rate limit for `/api/geocode` and `/api/maps-link` (without it, each server instance limits on its own) |
+| `DATABASE_URL` | Local only | Session-pooler connection string for `npm run catalog:apply` |
 
 ## Authentication setup
 
@@ -183,6 +185,21 @@ Report security or privacy issues privately—see [SECURITY.md](./SECURITY.md).
 - **Country borders**: [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 0 Countries, **India point-of-view** edition (`ne_10m_admin_0_countries_ind`, v5.1.1, public domain), simplified with `mapshaper`.
 - **State/UT boundaries**: [DataMeet India community](http://datameet.org/) `States/Admin2` at commit `b3fbbde` ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **HEIC decoding**: [`heic-to`](https://github.com/hoppergee/heic-to) (LGPL-3.0, bundling libheif), lazy-loaded only when a HEIC file is uploaded.
+
+## Staging
+
+Run migrations and end-to-end tests against a separate Supabase project before production. One-time setup:
+
+1. Create a second free Supabase project (for example `stamped-staging`), with Google sign-in off and email sign-in on.
+2. Apply the schema and catalogue to it: `npx supabase link --project-ref <staging-ref>`, `npx supabase db push --remote`, then `npm run catalog:apply -- --yes` with `DATABASE_URL` set to the staging connection string. Re-link to production afterwards.
+3. In the staging dashboard, add a user under **Authentication → Users** to be the test account.
+4. In GitHub (**Settings → Secrets and variables → Actions**), add `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_ANON_KEY`, `STAGING_E2E_EMAIL` and `STAGING_E2E_PASSWORD`. The `e2e` CI job then runs the full Playwright suite on every pull request; until then it skips.
+
+Deploy schema changes to staging first, run the tests, then push to production with the same command.
+
+## Error reports
+
+When the app crashes for a signed-in user, the browser files a report in the write-only `client_errors` table: the message, stack, page path (share tokens removed) and browser. Read them in the Supabase dashboard (**Table Editor → client_errors**, newest first). Users can't read reports back, and they're deleted with the account.
 
 ## Deployment
 
