@@ -20,26 +20,30 @@ function req<T>(r: IDBRequest<T>): Promise<T> {
   })
 }
 
-let db: Promise<IDBDatabase> | null = null
-function open(): Promise<IDBDatabase> {
-  if (!db) {
-    const r = indexedDB.open('stamped-offline', 1)
-    r.onupgradeneeded = () => r.result.createObjectStore('kv')
-    db = req(r)
-    db.catch(() => (db = null))
+/** One IndexedDB database as a KV, or a no-op where it's missing or blocked (some private modes): every failure reads as "nothing stored". */
+function idbStore(name: string): KV {
+  let db: Promise<IDBDatabase> | null = null
+  const open = () => {
+    if (!db) {
+      const r = indexedDB.open(name, 1)
+      r.onupgradeneeded = () => r.result.createObjectStore('kv')
+      db = req(r)
+      db.catch(() => (db = null))
+    }
+    return db
   }
-  return db
-}
-async function tx<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  return req(run((await open()).transaction('kv', mode).objectStore('kv')))
+  const tx = async <T,>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => req(run((await open()).transaction('kv', mode).objectStore('kv')))
+  return {
+    get: (k) => (typeof indexedDB === 'undefined' ? Promise.resolve(undefined) : tx('readonly', (s) => s.get(k)).catch(() => undefined)),
+    set: (k, v) => (typeof indexedDB === 'undefined' ? Promise.resolve() : tx('readwrite', (s) => s.put(v, k)).then(() => undefined, () => undefined)),
+    clear: () => (typeof indexedDB === 'undefined' ? Promise.resolve() : tx('readwrite', (s) => s.clear()).then(() => undefined, () => undefined)),
+  }
 }
 
-/** IndexedDB, or a no-op where it's missing or blocked (some private modes): every failure reads as "no cache". */
-export const idb: KV = {
-  get: (k) => (typeof indexedDB === 'undefined' ? Promise.resolve(undefined) : tx('readonly', (s) => s.get(k)).catch(() => undefined)),
-  set: (k, v) => (typeof indexedDB === 'undefined' ? Promise.resolve() : tx('readwrite', (s) => s.put(v, k)).then(() => undefined, () => undefined)),
-  clear: () => (typeof indexedDB === 'undefined' ? Promise.resolve() : tx('readwrite', (s) => s.clear()).then(() => undefined, () => undefined)),
-}
+/** Offline copies of fetched data; cleared on sign-out. */
+export const idb: KV = idbStore('stamped-offline')
+/** Visits recorded offline and not yet sent. Separate, so sign-out (which clears idb) never deletes them. */
+export const queueDb: KV = idbStore('stamped-queue')
 
 // Keyed by user id so a second person on a shared browser can never read the first one's places.
 const key = (userId: string) => `places:${userId}`
@@ -91,7 +95,24 @@ export async function placesWithOfflineFallback(userId: string | undefined, fetc
   }
 }
 
-/** Drops every cached place list (on sign-out). */
+/**
+ * The same fallback for any query: caches the live result per user under `name`, and returns that copy only when
+ * the live fetch fails for lack of a connection. Any other failure (or no copy) still throws.
+ */
+export async function withOfflineCopy<T>(name: string, userId: string | undefined, fetchLive: () => Promise<T>, store: KV = idb): Promise<T> {
+  try {
+    const value = await fetchLive()
+    if (userId) void store.set(`${name}:${userId}`, value)
+    return value
+  } catch (err) {
+    if (!userId || !isOfflineError(err)) throw err
+    const saved = await store.get(`${name}:${userId}`)
+    if (saved === undefined) throw err
+    return saved as T
+  }
+}
+
+/** Drops every offline copy (on sign-out). Queued visits live in queueDb and survive. */
 export function clearOfflineCache(store: KV = idb): Promise<void> {
   setCachedAt(null)
   return store.clear()

@@ -1,9 +1,11 @@
-import { lazy, Suspense, useMemo, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useContext, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { applyChoices, listProgress, nearbyUnlinked, type ChosenSite, type LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus, MapDestination } from '../../domain/types'
 import { statusDot, statusLabel } from '../constellation/labels'
 import Progress from './Progress'
+import { SessionContext } from '../../app/session'
+import { useQueuedVisits } from './visitQueue'
 import { useAddCatalogPlace, useAlternatives, useChooseSite, useHotList, useLinkDestination, useLinkedDestinations, useSiteChoices, type CatalogPlace } from './queries'
 
 const ConstellationMap = lazy(() => import('../constellation/ConstellationMap'))
@@ -114,6 +116,7 @@ interface RowProps {
 
 function SiteRow({ place: p, site, status, destinations, selected, onSelect }: RowProps) {
   const add = useAddCatalogPlace()
+  const queued = useQueuedVisits(useContext(SessionContext)?.user.id).find((v) => v.placeId === p.id)
   const choose = useChooseSite()
   const link = useLinkDestination()
   const [logging, setLogging] = useState(false)
@@ -124,9 +127,12 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
   const busy = add.isPending || link.isPending || choose.isPending
   const failed = add.error ?? link.error ?? choose.error
 
+  // The site's details let a visit made with no signal be saved on this device and sent later.
+  const save = (status: 'visited' | 'wishlist', d: string | null, then?: () => void) =>
+    add.mutate({ placeId: p.id, status, date: d, place: { name: p.name, lat: p.lat, lon: p.lon } }, { onSuccess: () => then?.() })
   const logVisit = (e: FormEvent) => {
     e.preventDefault()
-    add.mutate({ placeId: p.id, status: 'visited', date: date || null }, { onSuccess: () => setLogging(false) })
+    save('visited', date || null, () => setLogging(false))
   }
 
   return (
@@ -147,6 +153,7 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
                   <span aria-hidden className={`size-1.5 rounded-full ${statusDot[status]}`} />
                   {statusLabel[status]}
                 </span>
+                {queued && (queued.error ? <span className="text-wishlist"> · couldn't sync: {queued.error}</span> : <span> · saved on this device, waiting to sync</span>)}
               </>
             )}
           </p>
@@ -155,7 +162,7 @@ function SiteRow({ place: p, site, status, destinations, selected, onSelect }: R
           <div className="flex shrink-0 gap-2">
             <button type="button" disabled={busy} onClick={() => setLogging(true)} className={`${btn} bg-visited font-medium text-bg hover:opacity-90`}>I've been here</button>
             {!status && (
-              <button type="button" disabled={busy} onClick={() => add.mutate({ placeId: p.id, status: 'wishlist', date: null })} className={quiet}>Want to go</button>
+              <button type="button" disabled={busy} onClick={() => save('wishlist', null)} className={quiet}>Want to go</button>
             )}
           </div>
         )}
