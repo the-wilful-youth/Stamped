@@ -2,21 +2,27 @@ import { useEffect, useMemo, useState, type KeyboardEvent, type RefObject } from
 import { useQuery } from '@tanstack/react-query'
 import { geocode, mergeSuggestions, searchCatalogPlaces, type PlaceSuggestion, type SearchableCatalogPlace } from '../../lib/geocode'
 import { CAMERA } from '../../lib/geo'
+import { parseLocationInput, type LocationInput, type PastedPoint } from '../../lib/mapsLink'
+import { recoverShort } from '../../lib/plusCode'
 import { useCatalogLists } from '../hotlists/queries'
 
 const MIN_CHARS = 3
+const NO_LOCATION = "That Google Maps link has no location in it. In Google Maps, press and hold the spot, copy the coordinates shown, and paste them here."
+const NEED_TOWN = 'Add the town after the code, as Google Maps shows it (for example "P3P8+3Q Kedarnath"), or paste the full code.'
 
 /** Combobox: type a place name, pick a suggestion with mouse or arrow keys + Enter. */
 interface Props {
   onPick: (p: PlaceSuggestion) => void
   near?: [number, number] // [lon, lat] to rank results around; defaults to India
   onDropPin?: () => void // shows "Can't find it? Drop a pin" under the results
+  onPickPoint?: (p: PastedPoint) => void // pasted coordinates, a Plus Code or a Google Maps link; without it they're searched as text
   inputRef?: RefObject<HTMLInputElement | null>
   label?: string // accessible name; the placeholder adds an ellipsis
 }
 
-export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, inputRef, label = 'Search a place to add' }: Props) {
+export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, onPickPoint, inputRef, label = 'Search a place to add' }: Props) {
   const [text, setText] = useState('')
+  const [linkStatus, setLinkStatus] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
@@ -43,8 +49,11 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     return out
   }, [catalog.data])
 
+  // Coordinates or a Google Maps link: offered as one location, and never sent to the place search.
+  const pasted = useMemo(() => (onPickPoint ? parseLocationInput(text) : null), [text, onPickPoint])
+
   // Instant local matches across all curated Hot Lists (including alternate names).
-  const localHits = useMemo(() => searchCatalogPlaces(text, searchableCatalog, 5), [text, searchableCatalog])
+  const localHits = useMemo(() => (pasted ? [] : searchCatalogPlaces(text, searchableCatalog, 5)), [text, searchableCatalog, pasted])
 
   // 300 ms debounce keeps us inside Photon/Nominatim fair-use limits.
   useEffect(() => {
@@ -52,7 +61,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     return () => clearTimeout(t)
   }, [text])
 
-  const enabled = query.length >= MIN_CHARS
+  const enabled = query.length >= MIN_CHARS && !pasted
   const { data = [], isFetching, isError } = useQuery({
     queryKey: ['geocode', query, near],
     queryFn: ({ signal }) => geocode(query, signal, near),
@@ -72,8 +81,44 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     setActive(-1)
   }
 
+  const choosePasted = async () => {
+    if (!onPickPoint || !pasted || pasted.kind === 'no-location') return
+    let p: LocationInput = pasted
+    if (p.kind === 'short-link') {
+      setLinkStatus('Opening the link…')
+      try {
+        const res = await fetch(`/api/maps-link?url=${encodeURIComponent(p.url)}`)
+        if (!res.ok) return setLinkStatus("Couldn't open that link. Check it's a Google Maps share link, or paste the coordinates instead.")
+        const body = (await res.json()) as { url?: string }
+        p = (body.url && parseLocationInput(body.url)) || { kind: 'no-location' }
+      } catch {
+        return setLinkStatus("Couldn't open that link. Check your connection, or paste the coordinates instead.")
+      }
+    }
+    if (p.kind === 'plus-short') {
+      // A short Plus Code only makes sense near its town: find the town, then the nearest place with that code.
+      if (!p.locality) return setLinkStatus(NEED_TOWN)
+      setLinkStatus(`Finding ${p.locality}…`)
+      try {
+        const [town] = await geocode(p.locality, undefined, near)
+        if (!town) return setLinkStatus(`Couldn't find "${p.locality}". Try the town's name as Google Maps shows it, or paste the full code.`)
+        p = { kind: 'point', point: { ...recoverShort(p.code, town.lat, town.lon), name: null } }
+      } catch {
+        return setLinkStatus("Couldn't look up the town. Check your connection, or paste the full code.")
+      }
+    }
+    if (p.kind !== 'point') return setLinkStatus(NO_LOCATION)
+    setLinkStatus(null)
+    setText('')
+    setOpen(false)
+    onPickPoint(p.point)
+  }
+
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'Enter' && pasted) {
+      e.preventDefault()
+      void choosePasted()
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       setOpen(true)
       const step = e.key === 'ArrowDown' ? 1 : -1
@@ -86,7 +131,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     }
   }
 
-  const status = !open || !enabled ? '' : isError ? "Search isn't working right now." : isFetching && !results.length ? 'Searching…' : !results.length ? 'No places found. Try another spelling or a nearby landmark.' : ''
+  const status = linkStatus ?? (pasted?.kind === 'no-location' ? NO_LOCATION : pasted?.kind === 'plus-short' && !pasted.locality ? NEED_TOWN : !open || !enabled ? '' : isError ? "Search isn't working right now." : isFetching && !results.length ? 'Searching…' : !results.length ? 'No places found. Try another spelling, a nearby landmark, or paste coordinates, a Plus Code or a Google Maps link.' : '')
 
   // OpenStreetMap doesn't know every place (e.g. Devalsari, Uttarakhand), so offer a pin whenever results show.
   const dropPin = onDropPin && (
@@ -122,6 +167,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         value={text}
         onChange={(e) => {
           setText(e.target.value)
+          setLinkStatus(null)
           setOpen(true)
           setActive(-1)
         }}
@@ -130,6 +176,23 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         onKeyDown={onKeyDown}
         className="chrome w-full rounded-lg py-2.5 pl-9 pr-3 text-sm text-text placeholder:text-muted outline-none focus-visible:ring-2 focus-visible:ring-visited [&::-webkit-search-cancel-button]:invert"
       />
+      {open && pasted && pasted.kind !== 'no-location' && !(pasted.kind === 'plus-short' && !pasted.locality) && (
+        <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg bg-elevated p-1 shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()} // keep focus so blur doesn't close before click
+            onClick={() => void choosePasted()}
+            className="block w-full rounded-md bg-white/[0.06] px-3 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited"
+          >
+            <span className="block text-text">
+              {pasted.kind === 'short-link' ? 'Use this Google Maps link' : pasted.kind === 'plus-short' ? `Use Plus Code ${pasted.code}` : pasted.point.name ? `Use “${pasted.point.name}”` : 'Use this location'}
+            </span>
+            <span className="block text-xs text-muted tabular-nums">
+              {pasted.kind === 'short-link' ? pasted.url : pasted.kind === 'plus-short' ? `near ${pasted.locality}` : `${pasted.point.lat.toFixed(5)}, ${pasted.point.lon.toFixed(5)}`}
+            </span>
+          </button>
+        </div>
+      )}
       {showList && (
         <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg bg-elevated shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
         <ul id="place-results" role="listbox" aria-label="Places" className="max-h-80 overflow-auto p-1">

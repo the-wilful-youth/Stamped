@@ -39,6 +39,16 @@ export default defineConfig({
           r.headers.forEach((v, k) => res.setHeader(k, v))
           res.end(Buffer.from(await r.arrayBuffer()))
         })
+        // Same for /api/maps-link (expands Google Maps short links).
+        server.middlewares.use('/api/maps-link', async (req, res) => {
+          const headers = new Headers()
+          for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v)
+          const { handleMapsLink } = (await server.ssrLoadModule('/api/maps-link.ts')) as typeof import('./api/maps-link.ts')
+          const r: Response = await handleMapsLink(`http://${req.headers.host}${req.originalUrl}`, fetch, headers)
+          res.statusCode = r.status
+          r.headers.forEach((v, k) => res.setHeader(k, v))
+          res.end(Buffer.from(await r.arrayBuffer()))
+        })
       },
     },
     react(),

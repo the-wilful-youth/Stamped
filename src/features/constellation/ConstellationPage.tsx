@@ -94,7 +94,8 @@ export default function ConstellationPage() {
     setPinStatus(null)
     setPinning(true)
   }
-  const pinAt = useCallback(({ lat, lon }: { lat: number; lon: number }) => {
+  // Also used for pasted coordinates and Google Maps links, whose place name (when the link has one) replaces the lookup's.
+  const pinAt = useCallback(({ lat, lon, name }: { lat: number; lon: number; name?: string | null }) => {
     setPinning(false)
     setPinStatus('Looking up this spot…')
     reverseGeocode(lat, lon).then(
@@ -102,7 +103,7 @@ export default function ConstellationPage() {
         if (!p) return setPinStatus("Couldn't identify a country at that spot. Try a point on land.")
         setPinStatus(null)
         setSelectedId(null)
-        setPending(p)
+        setPending(name ? { ...p, name } : p)
       },
       (e: unknown) => setPinStatus(`Couldn't look up that spot: ${e instanceof Error ? e.message : String(e)}`),
     )
@@ -152,7 +153,16 @@ export default function ConstellationPage() {
           </div>
         </div>
         <div className="pointer-events-auto">
-          <PlaceSearch inputRef={searchRef} onPick={pick} near={CAMERA[view].center} onDropPin={startPin} />
+          <PlaceSearch
+            inputRef={searchRef}
+            onPick={pick}
+            near={CAMERA[view].center}
+            onDropPin={startPin}
+            onPickPoint={(pt) => {
+              setShowList(false)
+              pinAt(pt)
+            }}
+          />
         </div>
         <div className="pointer-events-auto">
           <FilterChips filters={filters} onChange={setFilters} tags={tagNames} />
