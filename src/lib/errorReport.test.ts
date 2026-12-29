@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest'
-import { safePath } from './errorReport'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('./supabase', () => ({ supabase: {} })) // needs env vars CI doesn't have; unused here
+const { safePath } = await import('./errorReport')
 
 describe('safePath', () => {
   it('removes share tokens and handles, keeps ordinary paths', () => {
