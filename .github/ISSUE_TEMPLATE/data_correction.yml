@@ -1,0 +1,24 @@
+name: Hot List data correction
+description: Fix a coordinate, town label, contested site, or source reference
+labels: ["data"]
+body:
+  - type: input
+    id: list
+    attributes:
+      label: Hot List
+      placeholder: e.g. 51 Shakti Peethas, 108 Divya Desams
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site name
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction & source
+      description: Provide a primary source link (Wikipedia, Wikidata, OpenStreetMap, or UNESCO).
+    validations:
+      required: true

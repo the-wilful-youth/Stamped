@@ -1,56 +1,116 @@
 <p align="center">
-  <img src="./public/pwa-192.png" alt="Stamped logo" width="84" height="84" />
+  <img src="./public/pwa-192.png" alt="Stamped" width="76" height="76" />
 </p>
 
 <h1 align="center">Stamped</h1>
 
 <p align="center">
-  <strong>A private, map-first atlas of where you've been, where you plan to go, and the pilgrimage sites you've visited.</strong>
+  A private, map-first travel atlas for personal trips and India's pilgrimage and heritage circuits.
 </p>
 
 <p align="center">
-  <a href="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="https://www.stamped.projectby.me"><strong>stamped.projectby.me</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml"><img src="https://github.com/the-wilful-youth/Stamped/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  &nbsp;·&nbsp;
+  <a href="./LICENSE">MIT</a>
 </p>
 
-<p align="center">React 19 · TypeScript · Supabase (Postgres + RLS) · MapLibre GL · PWA</p>
-
 ---
 
-## Features
+Generic map apps are built for reviews and ad feeds, not personal travel history. Stamped is the opposite: your visited places, journeys, notes, and photos stay private in your own Supabase account, backed by Postgres Row-Level Security (RLS) verified against an in-browser Postgres instance on every pull request.
 
-- **Constellation map**: a dark MapLibre globe on OpenFreeMap tiles, with Natural Earth India-POV borders, clustering, status filters and an accessible list view. Marker shape carries meaning, not just colour: filled for visited, hollow for wishlist, a pulsing ring for planned, and a diamond (in the status colour) for sacred sites, with a legend. Filter by visit tag, scrub through the years you travelled, and toggle your geotagged photos as a map layer.
-- **Adding places**: search via Photon (OpenStreetMap), ranked toward the region you're viewing. For places OpenStreetMap doesn't know, **drop a pin** on the map (or pin the map centre from the keyboard); Photon's reverse lookup suggests a name, region and country, you can edit the name, and a link opens the OpenStreetMap editor at that spot so the place can be added for everyone.
-- **Visits**: multiple visits per place with date precision (`day`, `month`, `year`, `unknown`), notes, tags (solo, family, trek…) and who you went with; rename and archive.
-- **To Visit**: a wishlist with priority and a reason per place.
-- **Journeys**: ordered trips with drag or button reordering, route previews on each card, visits linked to trips, a timeline that handles imprecise dates, and replay on the map with the route drawn and its straight-line distance. "On the way" suggests Hot List sites and wishlist places near the route, and photos taken during the trip's dates are offered for linking (never linked without a click). Share one journey through a revocable, read-only link (off by default; only the trip's name, dates and stops are visible).
-- **Memories and photos**: multi-file upload with EXIF read in the browser, WebP previews, iPhone HEIC support (converted in the browser for previews; the original is kept), a side-by-side duplicate prompt, a GPS-based place suggestion (never linked without confirmation), a gallery and lightbox, private signed URLs, and an "On this day" card for past visits on today's date.
-- **Hot Lists**: 8 curated pilgrimage lists covering 57 sites (12 Jyotirlingas, Char Dham, Chota Char Dham, Panch Kedar, Panch Prayag, 18 Maha Shakti Peethas, Sapta Puri, Ashtavinayak), each site with its source and a verified/contested/unverified label. Follow lists like tags and track progress. For contested sites (e.g. Vaidyanath, Nageshwar, Bhimashankar), choose which location counts for you. Build your own lists of saved places with the same progress view.
-- **Statistics and export**: unique places vs visits, states, countries, visits by year and list progress, each with its definition; travel extremes (northern-, southern-, eastern-, westernmost places), straight-line journey km and your longest travel streak; top tags; a downloadable "passport card" image drawn in the browser; print-friendly trip and stats pages; a full ZIP export (JSON, CSVs, original photos) with a reminder after 6 months; and CSV import with a preview before anything is saved.
-- **Account and privacy**: Google OAuth (PKCE) or email/password with scanner-safe `/auth/confirm` links, public `/privacy` and `/terms` pages, a photo storage meter, self-service account deletion, and an offline copy of your place list (per user, cleared on sign-out) so the list still opens without a connection.
+It is designed around Indian geography and pilgrimage traditions—using Natural Earth India-POV borders, curated circuits with honest `verified` / `contested` / `unverified` labels, and multi-tier place search that handles alternate local names.
 
----
+## Highlights
 
-## Tech Stack
+- **Globe & map modes** — MapLibre GL with **Dark**, **Satellite** (Esri imagery), and **Light** basemaps, India-POV borders, clustering, year scrubber, accessible list view, and geotagged photo layer. Marker *shape* encodes status alongside colour: filled circle (visited), hollow ring (wishlist), pulsing ring (planned), and diamond (sacred).
+- **Search built for India** — Queries your cached Hot Lists catalogue locally first (0 ms, including alternate names like *Kashi*, *Banaras*, *Jwala Ji*), then falls back through `/api/geocode` (Ola Maps / LocationIQ when configured) and Photon (OpenStreetMap). Drop a pin anywhere for unmapped spots, with a direct link to edit OpenStreetMap.
+- **34 curated Hot Lists** — 450+ sourced sites with town/district labels, shared rows across overlapping circuits, and a user-selectable **"Counts as"** chooser for contested pilgrimage sites (such as *Vaidyanath*, *Nageshwar*, and *Bhimashankar*).
+- **Journeys & replay** — Ordered trips with drag/button reordering, checklists, animated stop-by-stop route playback, nearby "On the way" suggestions, trip-date photo matching, and revocable read-only share links (`/share/:token`).
+- **Memories & hybrid photo storage** — Browser-side EXIF reading, WebP thumbnails, lazy-loaded iPhone HEIC conversion, duplicate detection, photo inbox + Android Web Share Target, and signed URLs. Optional **Google Drive** sync (`drive.file` scope only) stores full untouched originals in your own `Stamped Photos` folder while thumbnails stay in Supabase.
+- **Stats, Seal Book & portability** — Unique places vs. total visits, India state/UT completion map, calendar heatmap, travel extremes, elevation and distance from home base, downloadable passport card and **Seal Book** poster (`/seal-book`), CSV/Takeout import, and full ZIP export.
+- **Controlled sharing** — Off by default. Opt-in read-only public atlas links (`/atlas/:token` and custom `/u/:handle`) expose only visited pins and Hot List progress, with self-added pins rounded to ~1 km and `X-Robots-Tag: noindex`.
+
+## Curated Hot Lists (34)
+
+| Group | Lists |
+| --- | --- |
+| **Hindu pilgrimage** | 12 Jyotirlingas · Char Dham · Chota Char Dham · Panch Kedar · Panch Prayag · Panch Badri · Panch Kailash · Pancharama Kshetras · Pancha Sabhai · Sapta Puri · Ashtavinayak · Panch Bhuta Sthalams · Navagraha Temples · Kumbh Mela Cities · 9 Devi Shrines (North India) · 18 Maha Shakti Peethas · 51 Shakti Peethas · 108 Shakti Peethas (identified) · 108 Divya Desams (103 located) · Arupadai Veedu · Surviving 64 Yogini Temples |
+| **Other Indian faiths** | Buddhist Circuit · Jain Tirthas · Panj Takht · Famous Dargahs of India · Churches & Basilicas of India |
+| **Heritage & nature** | UNESCO World Heritage Sites (India, 45) · Maratha Military Landscapes (12) · Forts of Rajasthan (9) · Sun Temples of India (6) · Famous Stepwells (8) · High Mountain Passes (10) · Flagship National Parks (12) · Tiger Reserves of India (58) |
+
+Every list entry records a primary source and marks disputed or approximate coordinates honestly rather than guessing.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Client["Browser / PWA (React 19 + MapLibre)"]
+    UI["Features & Domain Logic"]
+    IDB["Offline Place Cache (IndexedDB)"]
+  end
+
+  subgraph Edge["Vercel"]
+    Cat["/api/catalog<br/>CDN-cached catalogue"]
+    Geo["/api/geocode<br/>Origin check + rate limit"]
+  end
+
+  subgraph Backend["Supabase (ap-south-1)"]
+    Auth["Auth (Google OAuth / Email)"]
+    DB["Postgres + RLS<br/>(39 migrations)"]
+    Store["Private Storage<br/>(thumbnails & photos)"]
+  end
+
+  Ext["External APIs<br/>OpenFreeMap · Esri · Photon<br/>Ola Maps · LocationIQ"]
+  Drive["Google Drive (opt-in)<br/>drive.file originals"]
+
+  UI <--> Auth
+  UI <--> DB
+  UI <--> Store
+  UI <--> IDB
+  UI --> Cat --> DB
+  UI --> Geo --> Ext
+  UI -.-> Drive
+```
+
+### Engineering choices worth noting
+
+- **Real Postgres tests in CI without Docker** — `supabase/tests/*.test.ts` execute every migration against PGlite (WASM Postgres) to prove cross-user isolation, composite FK ownership, shared-link scoping, and coordinate rounding.
+- **Privacy by default on shared links** — Tokens are stored as SHA-256 hashes, handles live only while the link is active, user-created pins are rounded to `~1 km` server-side (`get_shared_atlas` / `get_public_atlas`), and shared routes send `X-Robots-Tag: noindex`.
+- **Zero-trust external data** — Every third-party geocoding payload is validated with Zod before use, server keys stay strictly outside `VITE_*`, and `vercel.json` enforces a tight Content-Security-Policy.
+- **Accessible beyond colour** — Map markers vary by shape as well as hue, progress bars always pair with text counts, and every core flow works via keyboard.
+
+## Tech stack
 
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router, TanStack Query |
-| Mapping & Geo | MapLibre GL, topojson-client (`india.topo.json`, `world.topo.json`), Photon search and reverse lookup |
-| Backend | Supabase (Auth, Postgres with Row-Level Security, private Storage) |
-| Validation & Media | Zod, `exifr`, browser Canvas thumbnails & ZIP export |
-| Quality & Tooling | Vitest, PGlite (WASM Postgres RLS tests), Playwright (end-to-end), `oxlint`, `vite-plugin-pwa`, GitHub Actions |
-| Hosting | Vercel: static SPA with strict CSP/security headers, plus one Edge Function (`api/catalog.ts`) that serves the Hot Lists catalogue from the CDN cache |
+| Mapping & Geo | MapLibre GL, OpenFreeMap, Esri `World_Imagery`, `topojson-client`, Photon |
+| Backend & Edge | Supabase (Auth, Postgres RLS, Storage), Vercel Edge Functions (`api/catalog.ts`, `api/geocode.ts`) |
+| Media & Validation | Zod, `exifr`, Canvas WebP resizing, `heic-to` (lazy-loaded) |
+| Testing & CI | Vitest, PGlite, Playwright E2E, `oxlint --deny-warnings`, GitHub Actions |
 
----
+## Project layout
 
-## Quick Start
+```text
+api/            Vercel Edge Functions (catalog cache, geocode proxy) + tests
+e2e/            Playwright end-to-end tests
+public/geo/     India-POV TopoJSON outlines (country, world, states/UTs)
+src/
+  app/          Shell, routing, auth gate, settings, legal pages
+  domain/       Pure domain logic + unit tests (filters, dates, stats, discovery, replay)
+  features/     constellation, destinations, wishlist, trips, memories, hotlists,
+                mylists, sealbook, share, stats, discovery, import, settings
+  lib/          Supabase client, geo, geocoding, EXIF, thumbnails, Google Drive, offline cache
+supabase/
+  migrations/   Ordered Postgres schema, RLS policies, RPCs, views, and seed data
+  tests/        PGlite RLS & database behaviour tests
+```
 
-### Prerequisites
+## Local development
 
-- **Node.js** 22 or newer (CI runs Node 26)
-- A free **[Supabase](https://supabase.com)** project (no Docker required for tests — RLS suites run on PGlite)
-
-### Local Setup
+Requires **Node.js 22+** and a free [Supabase](https://supabase.com) project.
 
 ```sh
 git clone https://github.com/the-wilful-youth/Stamped.git
@@ -59,127 +119,68 @@ npm install
 cp .env.example .env.local
 ```
 
-Fill in `.env.local` with your Supabase project URL and **anon / publishable** key (never the `service_role` / secret key — all `VITE_` variables ship to the browser):
+Add your Supabase URL and **publishable / anon** key to `.env.local` (never `service_role`):
 
 ```env
-VITE_SUPABASE_URL=https://<your-project-ref>.supabase.co
+VITE_SUPABASE_URL=https://<your-ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<your-publishable-key>
 ```
 
-Then start the app:
+Apply migrations and start the app:
 
 ```sh
-npm run dev      # http://localhost:5173
+npx supabase login
+npx supabase link --project-ref <your-ref>
+npx supabase db push --remote
+npm run dev
 ```
 
----
-
-## Scripts
+### Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start Vite dev server on `http://localhost:5173` (strict port) |
+| `npm run dev` | Start Vite at `http://localhost:5173` (also serves `/api/geocode` locally using `.env.local`) |
 | `npm test` | Run unit tests and PGlite Postgres RLS/migration tests |
-| `npm run test:e2e` | Playwright end-to-end tests against the dev server. Signed-out tests always run; signed-in ones run when `E2E_EMAIL` and `E2E_PASSWORD` (a dedicated email/password test account) are set in `.env.local`. They add and remove data in the Supabase project `.env.local` points at. |
-| `npm run lint` | Lint source files with `oxlint` |
+| `npm run test:e2e` | Playwright E2E tests (signed-in tests run when `E2E_EMAIL` and `E2E_PASSWORD` are set) |
+| `npm run lint` | Lint with `oxlint` |
 | `npm run build` | Type-check (`tsc -b`) and build production bundle + PWA assets |
-| `npm run preview` | Preview the production build locally |
 
----
+### Optional environment variables
 
-## Supabase & Authentication Setup
+| Variable | Scope | Purpose |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Build / Vercel | Absolute origin for Open Graph tags and `sitemap.xml` on a custom domain |
+| `VITE_ARCGIS_API_KEY` | Client (referrer-restricted) | ArcGIS basemap key for Esri satellite tiles |
+| `OLA_MAPS_API_KEY` | Server only | Indian place-search provider for `/api/geocode` |
+| `LOCATIONIQ_API_KEY` | Server only | Fallback geocoder for `/api/geocode` |
+| `UPSTASH_REDIS_REST_URL` / `TOKEN` | Server only | Distributed rate limit for `/api/geocode` (falls back to per-IP in-memory limit) |
 
-1. **Create a project** at [supabase.com](https://supabase.com) and copy the project URL and **publishable** key from **Project Settings → API Keys** into `.env.local`.
-2. **Apply database migrations** to your hosted project:
-   ```sh
-   npx supabase login
-   npx supabase link --project-ref <your-project-ref>
-   npx supabase db push --remote
-   ```
-3. **Configure Google OAuth** in [Google Cloud Console](https://console.cloud.google.com/):
-   - **OAuth consent screen**: External, add yourself as a test user while in Testing mode.
-   - **Credentials → OAuth client ID → Web application**:
-     - Authorized JavaScript origins: `http://localhost:5173` (plus your production domain)
-     - Authorized redirect URI: `https://<your-project-ref>.supabase.co/auth/v1/callback`
-4. **Enable Google in Supabase** under **Authentication → Sign In / Providers → Google**, paste your Client ID and Client Secret, and save. Disable unused providers if you only want Google sign-in.
-5. **Set URL Configuration** under **Authentication → URL Configuration**:
-   - Site URL: `http://localhost:5173` (update to your live domain on launch)
-   - Redirect URLs: `http://localhost:5173/**` (plus `https://<your-domain>/**`)
-6. **Email sign-up & password reset (optional)** — hosted Supabase locks template editing until custom SMTP is configured (**Authentication → Emails → SMTP Settings**, e.g., Brevo or Resend). Once enabled, point both email templates at `/auth/confirm` so mail scanners cannot consume one-time tokens before a user clicks:
-   - **Confirm signup:**
-     ```html
-     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Confirm your email</a>
-     ```
-   - **Reset password:**
-     ```html
-     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery">Choose a new password</a>
-     ```
+## Authentication setup
 
----
+1. **Google OAuth**: Create a Web OAuth client in Google Cloud Console with redirect URI `https://<your-ref>.supabase.co/auth/v1/callback` and authorized JS origins (`http://localhost:5173` and your live domain). Enable Google in Supabase (**Authentication → Sign In / Providers**) and paste the Client ID and Secret.
+2. **Optional Google Drive originals**: Enable **Google Drive API** and add only the non-sensitive `https://www.googleapis.com/auth/drive.file` scope to your OAuth consent screen.
+3. **URL configuration**: Set Site URL and Redirect URLs in Supabase (**Authentication → URL Configuration**) for localhost and production.
+4. **Email auth (optional)**: Requires custom SMTP on hosted Supabase to edit templates. Point signup and recovery templates at `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email` (or `type=recovery`) so mail scanners cannot consume one-time tokens.
 
-## Security & Data Isolation
+## Security
 
-- **Row-Level Security (RLS)** is enabled on every user table (`user_id = auth.uid()`).
-- **Composite foreign keys** prevent visits, wishlist entries, or trip links from referencing another user's rows.
-- **`security_invoker` views** ensure `destination_status` always respects the caller's RLS policies.
-- **No anonymous access to user data**: grants are revoked from `anon` and `public` on every user table. The one exception is the Hot Lists catalogue (`places`, `collections`, `collection_places`), public reference data that signed-out requests may read but nobody can write, so `/api/catalog` can serve one CDN-cached copy.
-- **Private storage** — photos live under `{uid}/{photo_id}/...` and are served through short-lived signed URLs.
-- **Input validation** — external geocoding responses are validated with Zod; database constraints reject invalid values.
-- **Automated proof** — `supabase/tests/*.test.ts` execute the real migrations against PGlite to verify cross-user isolation, trip ownership, hot list progress, and account deletion.
+Report security or privacy issues privately—see [SECURITY.md](./SECURITY.md).
 
----
+## Data & attribution
 
-## Project Structure
+- **Base tiles**: [OpenFreeMap](https://openfreemap.org/) © OpenMapTiles, data © OpenStreetMap contributors.
+- **Satellite imagery**: Esri, Maxar, Earthstar Geographics (`server.arcgisonline.com`).
+- **Place search & towns**: [Photon](https://photon.komoot.io/) and one-time town lookups via [Nominatim](https://nominatim.org/), data © OpenStreetMap contributors (ODbL).
+- **Country borders**: [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 0 Countries, **India point-of-view** edition (`ne_10m_admin_0_countries_ind`, v5.1.1, public domain), simplified with `mapshaper`.
+- **State/UT boundaries**: [DataMeet India community](http://datameet.org/) `States/Admin2` at commit `b3fbbde` ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- **HEIC decoding**: [`heic-to`](https://github.com/hoppergee/heic-to) (LGPL-3.0, bundling libheif), lazy-loaded only when a HEIC file is uploaded.
 
-```text
-api/              Vercel Edge Function: CDN-cached Hot Lists catalogue
-e2e/              Playwright end-to-end tests
-src/
-  app/            App shell, routing, auth gate, sign-in, settings, privacy
-  domain/         Pure domain logic & tests (filters, dates, timeline, progress, stats)
-  features/       constellation/ destinations/ wishlist/ trips/ memories/ hotlists/ stats/ settings/
-  lib/            Supabase client, geo/borders, Photon geocoding, EXIF, thumbnails, ZIP
-public/
-  geo/            India-POV TopoJSON outlines (india.topo.json, world.topo.json)
-supabase/
-  migrations/     Ordered Postgres schema, RLS policies, views, and seed data
-  tests/          PGlite RLS & database behaviour tests
-docs/
-  plan.md         Architecture decisions and implementation milestones
-```
+## Deployment
 
----
+Deploy to Vercel with the Vite preset. `vercel.json` configures SPA fallback routing, HSTS, frame denial, `noindex` on shared routes, and the Content-Security-Policy. `robots.txt` and `sitemap.xml` are generated at build time.
 
-## Map Data & Attribution
+`.github/workflows/keep-alive.yml` pings the public catalogue weekly to keep a free-tier Supabase project active when `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured in repository Actions secrets.
 
-- Street-level tiles: [OpenFreeMap](https://openfreemap.org/) © OpenMapTiles, data © OpenStreetMap contributors.
-- Place search: [Photon](https://photon.komoot.io/) (OpenStreetMap).
-- Hot List site towns (`places.city`, migration 0036): reverse-geocoded once with [Nominatim](https://nominatim.org/), data © OpenStreetMap contributors (ODbL).
-- Country borders: tile borders are hidden and replaced with [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 0 Countries, **India point-of-view** edition (`ne_10m_admin_0_countries_ind`, v5.1.1, public domain), simplified with `mapshaper`:
+## License
 
-```sh
-mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 === "IND"' -dissolve -simplify 25% keep-shapes \
-  -o format=topojson quantization=1e5 public/geo/india.topo.json
-mapshaper ne_10m_admin_0_countries_ind.shp -filter 'ADM0_A3 !== "ATA"' -simplify 2% keep-shapes -filter-fields ADM0_A3 \
-  -o format=topojson quantization=1e5 public/geo/world.topo.json
-```
-- State/UT boundaries (Statistics → States and union territories): [DataMeet India community](http://datameet.org/) [`States/Admin2`](https://github.com/datameet/maps/tree/master/States) at commit `b3fbbde`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 28 states + 8 UTs as of Jan 2020 (Ladakh separate, DNH & DD merged), J&K/Ladakh per the Survey of India map; simplified with `mapshaper`:
-
-```sh
-mapshaper Admin2.shp -filter-fields ST_NM -rename-fields name=ST_NM -rename-layers states -simplify 0.8% keep-shapes \
-  -o format=topojson quantization=1e5 public/geo/india-states.topo.json
-```
-
-- iPhone HEIC conversion: [`heic-to`](https://github.com/hoppergee/heic-to) (LGPL-3.0, bundling libheif). It's loaded only when a HEIC photo is uploaded, as a separate file; keep its licence notice when distributing the app.
-
----
-
-## Deployment (Vercel)
-
-1. Import this repository into Vercel (Vite preset).
-2. Add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the Edge Function reads them too). For a custom domain, also set `VITE_SITE_URL=https://<your-domain>` so link previews and `sitemap.xml` use absolute URLs; on the default Vercel domain this is detected automatically.
-3. `vercel.json` handles SPA routing (including `/auth/confirm`, `/privacy` and `/terms`), HSTS, frame denial, the referrer policy and a CSP limited to Supabase, OpenFreeMap and Photon. If you change Supabase projects, update its URL in the CSP.
-4. `robots.txt` and `sitemap.xml` are generated at build time.
-5. Update your Supabase Site URL and Redirect URLs, and the Google OAuth Authorized JavaScript origins, to match the production domain.
-6. Set `CONTACT_EMAIL` in `src/app/legal.ts`; the Contact sections of `/privacy` and `/terms` stay hidden while it's empty.
-7. Optional keep-alive: `.github/workflows/keep-alive.yml` pings the public catalogue weekly so a free-tier Supabase project isn't paused for inactivity. Add repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY` (GitHub → Settings → Secrets and variables → Actions). Check Supabase's current pause policy to confirm an API request counts as activity.
+[MIT](./LICENSE) © 2026 Anurag Bhowmick
