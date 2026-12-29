@@ -12,6 +12,7 @@ import { toStartDate } from './visitDate'
 import TagInput from './TagInput'
 import { useVisitMeta } from '../constellation/visitMeta'
 import NearbyHotListSites from '../discovery/NearbyHotListSites'
+import CityHighlights from '../discovery/CityHighlights'
 import FromHome from './FromHome'
 
 const backLink = `${textLink} text-sm`
@@ -116,6 +117,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <Visits destinationId={p.id} visited={row?.status === 'visited'} />
 
       <PlaceNotes placeId={p.id} initial={p.bestTimeNotes ?? ''} />
+
+      <CityHighlights name={p.name} destinationId={p.id} />
 
       {row && <NearbyHotListSites lat={row.lat} lon={row.lon} />}
 
