@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { MapDestination } from '../domain/types'
-import { clearOfflineCache, idb, isOfflineError, placesWithOfflineFallback, type KV } from './offlineCache'
+import { clearOfflineCache, idb, isOfflineError, placesWithOfflineFallback, withOfflineCopy, type KV } from './offlineCache'
 
 function memory(): KV & { data: Map<string, unknown> } {
   const data = new Map<string, unknown>()
@@ -79,4 +79,21 @@ it('the IndexedDB store does nothing where IndexedDB is missing', async () => {
   await expect(idb.set('k', 1)).resolves.toBeUndefined()
   await expect(idb.get('k')).resolves.toBeUndefined()
   await expect(idb.clear()).resolves.toBeUndefined()
+})
+
+describe('withOfflineCopy', () => {
+  it('returns the saved copy per user only when offline, and keeps Sets and Maps intact', async () => {
+    const store = memory()
+    await withOfflineCopy('follows', 'alice', async () => new Set(['a']), store)
+    offline(true)
+    await expect(withOfflineCopy('follows', 'alice', () => Promise.reject(networkError), store)).resolves.toEqual(new Set(['a']))
+    await expect(withOfflineCopy('follows', 'bob', () => Promise.reject(networkError), store)).rejects.toBe(networkError)
+    await expect(withOfflineCopy('other', 'alice', () => Promise.reject(networkError), store)).rejects.toBe(networkError)
+  })
+
+  it('a server error still throws even with a copy saved', async () => {
+    const store = memory()
+    await withOfflineCopy('x', 'u', async () => [1], store)
+    await expect(withOfflineCopy('x', 'u', () => Promise.reject(serverError), store)).rejects.toBe(serverError)
+  })
 })

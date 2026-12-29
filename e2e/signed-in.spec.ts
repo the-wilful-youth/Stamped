@@ -128,3 +128,44 @@ test('public atlas link and custom /u/ link work signed out, and stop when turne
   }
   await visitor.close()
 })
+
+/** Takes a place off the map if it's there (archived, so add_catalog_place starts fresh next time). */
+async function removeFromMapIfPresent(page: import('@playwright/test').Page, name: string) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  const row = page.getByRole('button', { name: new RegExp(`^${name}\\b`) })
+  await page.waitForTimeout(1500) // let the list load before deciding the place isn't there
+  if (!(await row.count())) return
+  await row.first().click()
+  await page.getByRole('link', { name: 'Open details' }).click()
+  await expect(page.getByRole('heading', { name: 'Your visits' })).toBeVisible() // page loaded, as in the pin-drop test
+  await page.getByRole('button', { name: 'Remove from map' }).click()
+  await page.getByRole('group', { name: 'Confirm removal' }).getByRole('button', { name: 'Remove' }).click()
+  await expect(page).toHaveURL('/')
+}
+
+test('a Hot List visit made offline is kept on the device and syncs when back online', async ({ page, context }) => {
+  test.setTimeout(90_000) // two map loads plus cleanup
+  const site = 'Kalpeshwar Temple'
+  await removeFromMapIfPresent(page, site) // a failed earlier run may have left it visited
+  await page.goto('/hot-lists/panch-kedar')
+  const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: site, exact: true }) })
+  await expect(row.getByRole('button', { name: "I've been here" })).toBeVisible({ timeout: 15_000 })
+
+  try {
+    await context.setOffline(true)
+    try {
+      await row.getByRole('button', { name: "I've been here" }).click()
+      await row.getByRole('button', { name: 'Mark visited' }).click()
+      await expect(page.getByText("You're offline. Saved on this device; it'll sync when you're back online.")).toBeVisible()
+      await expect(page.getByText('saved on this device, waiting to sync')).toBeVisible() // counted as visited before it's sent
+    } finally {
+      await context.setOffline(false)
+    }
+    await expect(page.getByText('Synced 1 visit saved offline.')).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText('saved on this device, waiting to sync')).toHaveCount(0)
+    await expect(row.getByRole('button', { name: "I've been here" })).toHaveCount(0)
+  } finally {
+    await removeFromMapIfPresent(page, site)
+  }
+})

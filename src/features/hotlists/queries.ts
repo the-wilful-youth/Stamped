@@ -1,8 +1,13 @@
+import { useContext, useMemo } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { SessionContext } from '../../app/session'
+import { useToast } from '../../app/toastContext'
 import type { LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
+import { isOfflineError, withOfflineCopy } from '../../lib/offlineCache'
+import { enqueue, useQueuedVisits, type QueuedVisit } from './visitQueue'
 import { CATALOG_SELECT } from '../../../api/catalog'
 
 export interface CatalogPlace {
@@ -70,12 +75,17 @@ async function fetchCatalog(): Promise<CatalogRow[]> {
   return data as unknown as CatalogRow[]
 }
 
-// One cached query feeds both hooks; system data that changes only with a migration.
-const catalogQuery = { queryKey: ['hot-lists'], queryFn: fetchCatalog, staleTime: Infinity }
+// Read directly (not useSession) so a caller outside AuthGate just skips the offline copies.
+const useUserId = () => useContext(SessionContext)?.user.id
+// Run even when the browser reports offline, so the offline copy gets its chance; don't retry a missing connection.
+const offline = { networkMode: 'always' as const, retry: (n: number, e: unknown) => n < 3 && !isOfflineError(e) }
+
+// One cached query feeds every catalogue hook; system data that changes only with a migration.
+const catalogQuery = (userId: string | undefined) => ({ queryKey: ['hot-lists'], queryFn: () => withOfflineCopy('hot-lists', userId, fetchCatalog), staleTime: Infinity, ...offline })
 
 export function useHotLists() {
   return useQuery({
-    ...catalogQuery,
+    ...catalogQuery(useUserId()),
     select: (rows): HotList[] =>
       rows.map((r) => ({
         id: r.id,
@@ -91,7 +101,7 @@ export function useHotLists() {
 
 export function useCatalogLists() {
   return useQuery({
-    ...catalogQuery,
+    ...catalogQuery(useUserId()),
     select: (rows) =>
       rows.map((r) => ({
         id: r.id,
@@ -105,7 +115,7 @@ export function useCatalogLists() {
 
 export function useHotList(slug: string) {
   return useQuery({
-    ...catalogQuery,
+    ...catalogQuery(useUserId()),
     select: (rows) => {
       const r = rows.find((x) => x.slug === slug)
       if (!r) return null
@@ -115,31 +125,44 @@ export function useHotList(slug: string) {
   })
 }
 
+/** Your places linked to catalogue sites, plus visits queued offline (listed last, so they count over an older status). */
 export function useLinkedDestinations() {
-  return useQuery({
+  const userId = useUserId()
+  const queued = useQueuedVisits(userId)
+  const q = useQuery({
     queryKey: ['destinations', 'linked'],
-    queryFn: async (): Promise<LinkedDestination[]> => {
-      const data = await fetchAll('destination_status', 'id, name, lat, lon, status, place_id', 'id') // paged past 1,000 rows
-      return data.map((r) => ({
-        id: r.id as string,
-        name: r.name as string,
-        lat: r.lat as number,
-        lon: r.lon as number,
-        placeId: r.place_id as string | null,
-        status: r.status as DestinationStatus,
-      }))
-    },
+    ...offline,
+    queryFn: () =>
+      withOfflineCopy('linked', userId, async (): Promise<LinkedDestination[]> => {
+        const data = await fetchAll('destination_status', 'id, name, lat, lon, status, place_id', 'id') // paged past 1,000 rows
+        return data.map((r) => ({
+          id: r.id as string,
+          name: r.name as string,
+          lat: r.lat as number,
+          lon: r.lon as number,
+          placeId: r.place_id as string | null,
+          status: r.status as DestinationStatus,
+        }))
+      }),
   })
+  const data = useMemo(
+    () => (q.data && queued.length ? [...q.data, ...queued.map((v): LinkedDestination => ({ id: `queued:${v.id}`, name: v.name, lat: v.lat, lon: v.lon, placeId: v.placeId, status: v.status }))] : q.data),
+    [q.data, queued],
+  )
+  return { ...q, data }
 }
 
 export function useFollows() {
+  const userId = useUserId()
   return useQuery({
     queryKey: ['collection-follows'],
-    queryFn: async (): Promise<Set<string>> => {
-      const { data, error } = await supabase.from('collection_follows').select('collection_id')
-      if (error) throw error
-      return new Set(data.map((r) => r.collection_id as string))
-    },
+    ...offline,
+    queryFn: () =>
+      withOfflineCopy('follows', userId, async (): Promise<Set<string>> => {
+        const { data, error } = await supabase.from('collection_follows').select('collection_id')
+        if (error) throw error
+        return new Set(data.map((r) => r.collection_id as string))
+      }),
   })
 }
 
@@ -156,14 +179,37 @@ export function useToggleFollow() {
   })
 }
 
+/** Sends one catalogue visit or wish; also how queued offline visits are sent. */
+export async function sendCatalogPlace(v: Pick<QueuedVisit, 'placeId' | 'status' | 'date'>) {
+  const { error } = await supabase.rpc('add_catalog_place', { p_place_id: v.placeId, p_status: v.status, p_visit_date: v.date })
+  if (error) throw error
+}
+
+/**
+ * Records a catalogue visit or wish. With no connection, and when the caller passes the site's `place` details,
+ * it's saved on this device instead and resolves to 'queued'; OfflineSync sends it later.
+ */
 export function useAddCatalogPlace() {
   const qc = useQueryClient()
+  const userId = useUserId()
+  const toast = useToast()
   return useMutation({
-    mutationFn: async ({ placeId, status, date }: { placeId: string; status: 'visited' | 'wishlist'; date: string | null }) => {
-      const { error } = await supabase.rpc('add_catalog_place', { p_place_id: placeId, p_status: status, p_visit_date: date })
-      if (error) throw error
+    networkMode: 'always', // never pause offline: the mutation itself decides to queue
+    mutationFn: async (v: { placeId: string; status: 'visited' | 'wishlist'; date: string | null; place?: { name: string; lat: number; lon: number } }): Promise<'saved' | 'queued'> => {
+      try {
+        await sendCatalogPlace(v)
+        return 'saved'
+      } catch (err) {
+        if (!userId || !v.place || !isOfflineError(err)) throw err
+        await enqueue(userId, { placeId: v.placeId, status: v.status, date: v.date, ...v.place })
+        return 'queued'
+      }
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['destinations'] }),
+    // Here, not in a caller's mutate() callback: a queued visit moves its row at once, unmounting that caller first.
+    onSuccess: (r) => {
+      if (r === 'saved') return qc.invalidateQueries({ queryKey: ['destinations'] })
+      toast({ text: "You're offline. Saved on this device; it'll sync when you're back online." })
+    },
   })
 }
 
@@ -186,32 +232,38 @@ export type Alternative = CatalogPlace & { alternativeOf: string }
 
 /** Alternative locations for contested sites (system data, changes only with a migration). */
 export function useAlternatives() {
+  const userId = useUserId()
   return useQuery({
     queryKey: ['hot-lists', 'alternatives'],
     staleTime: Infinity,
-    queryFn: async (): Promise<Alternative[]> => {
-      const { data, error } = await supabase.from('places').select('*').not('alternative_of', 'is', null).order('name')
-      if (error) {
-        if (notMigratedYet(error)) return []
-        throw error
-      }
-      return data.map((p) => ({ ...toPlace(p), alternativeOf: p.alternative_of as string }))
-    },
+    ...offline,
+    queryFn: () =>
+      withOfflineCopy('alternatives', userId, async (): Promise<Alternative[]> => {
+        const { data, error } = await supabase.from('places').select('*').not('alternative_of', 'is', null).order('name')
+        if (error) {
+          if (notMigratedYet(error)) return []
+          throw error
+        }
+        return data.map((p) => ({ ...toPlace(p), alternativeOf: p.alternative_of as string }))
+      }),
   })
 }
 
 /** The user's choices for contested sites: listed place id → chosen place id. */
 export function useSiteChoices() {
+  const userId = useUserId()
   return useQuery({
     queryKey: ['site-choices'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('site_choices').select('place_id, chosen_id')
-      if (error) {
-        if (notMigratedYet(error)) return new Map<string, string>()
-        throw error
-      }
-      return new Map(data.map((r) => [r.place_id as string, r.chosen_id as string]))
-    },
+    ...offline,
+    queryFn: () =>
+      withOfflineCopy('site-choices', userId, async () => {
+        const { data, error } = await supabase.from('site_choices').select('place_id, chosen_id')
+        if (error) {
+          if (notMigratedYet(error)) return new Map<string, string>()
+          throw error
+        }
+        return new Map(data.map((r) => [r.place_id as string, r.chosen_id as string]))
+      }),
   })
 }
 
@@ -233,7 +285,7 @@ export function useChooseSite() {
 /** Every listed site once (deduplicated across lists), with the names of the lists it belongs to. */
 export function useCatalogPlaces() {
   return useQuery({
-    ...catalogQuery,
+    ...catalogQuery(useUserId()),
     select: (rows) => {
       const byId = new Map<string, CatalogPlace & { lists: string[] }>()
       for (const r of rows)

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useDestinations } from '../features/constellation/queries'
 import CommandPalette from './CommandPalette'
 import OfflineBanner from './OfflineBanner'
+import OfflineSync from '../features/hotlists/OfflineSync'
 import BackupReminder from './BackupReminder'
 import { ToastProvider } from './Toast'
 import { useTitle } from './legal'
@@ -199,6 +200,7 @@ export default function Shell() {
       <main className="relative min-h-0 flex-1 overflow-auto">
         <Outlet />
         <OfflineBanner />
+        <OfflineSync />
         <BackupReminder />
       </main>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
