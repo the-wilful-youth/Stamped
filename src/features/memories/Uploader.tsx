@@ -80,9 +80,9 @@ export default function Uploader({ destinationId, incoming }: { destinationId?: 
         // Uploading from a place's page is the user's explicit choice of place: a confirmed manual link.
         await link.mutateAsync({ photoId: saved.id, destinationId, source: 'manual' }).catch((e: Error) => (error = `Uploaded, but couldn't link it here: ${e.message}`))
       } else {
-        // Recorded as 'exif_confirmed' (no auto value in the enum): an EXIF match the user can undo right here.
+        // An automatic EXIF match, labelled 'exif_auto'; the user can undo it right here.
         const id = matchPhoto({ lat: saved.lat, lon: saved.lon, takenAt: saved.takenAt }, matchPlaces)
-        if (id) await link.mutateAsync({ photoId: saved.id, destinationId: id, source: 'exif_confirmed' }).then(() => (matched = id), () => undefined)
+        if (id) await link.mutateAsync({ photoId: saved.id, destinationId: id, source: 'exif_auto' }).then(() => (matched = id), () => undefined)
       }
       patch(key, { step: 'done', saved, error, matched })
       await qc.invalidateQueries({ queryKey: ['photos'] })

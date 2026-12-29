@@ -126,9 +126,9 @@ function usePhotoWrite<V>(write: (vars: V) => PromiseLike<{ error: unknown } | v
 export const useUpdatePhoto = () =>
   usePhotoWrite(({ id, ...patch }: { id: string; caption?: string | null; favourite?: boolean }) => supabase.from('photos').update(patch).eq('id', id))
 
-/** source is 'exif_confirmed' only when the user accepted a GPS suggestion. */
+/** source: 'exif_confirmed' when the user accepted a GPS suggestion, 'exif_auto' when the upload linked it without asking. */
 export const useLinkPhoto = () =>
-  usePhotoWrite(({ photoId, destinationId, source }: { photoId: string; destinationId: string; source: 'manual' | 'exif_confirmed' }) =>
+  usePhotoWrite(({ photoId, destinationId, source }: { photoId: string; destinationId: string; source: 'manual' | 'exif_confirmed' | 'exif_auto' }) =>
     supabase.from('photo_links').insert({ photo_id: photoId, destination_id: destinationId, source }),
   )
 
