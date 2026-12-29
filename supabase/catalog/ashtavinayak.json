@@ -1,0 +1,117 @@
+{
+  "slug": "ashtavinayak",
+  "name": "Ashtavinayak",
+  "description": "The eight Ganesha temples of Maharashtra, visited in a set order.",
+  "source_reference": "Ashtavinayaka circuit and order (Wikipedia: Ashtavinayaka)",
+  "kind": "sacred",
+  "sort": 80,
+  "places": [
+    {
+      "slug": "mayureshwar-morgaon",
+      "name": "Mayureshwar Temple, Morgaon",
+      "alternate_names": [
+        "Moreshwar"
+      ],
+      "city": "Morgaon",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.2781,
+      "lon": 74.3175,
+      "verification_status": "verified",
+      "source_reference": "OSM way 1559273042 and relation 12369086; Wikipedia: Ashtavinayaka (location map)",
+      "notes": "Wikidata Q6912006 places it about 470 m away; the OSM temple outline is used."
+    },
+    {
+      "slug": "siddhivinayak-siddhatek",
+      "name": "Siddhivinayak Temple, Siddhatek",
+      "city": "Siddhatek",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.4441,
+      "lon": 74.7263,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q7508177; OSM way 914145016 agrees within 35 m"
+    },
+    {
+      "slug": "ballaleshwar-pali",
+      "name": "Ballaleshwar Temple, Pali",
+      "city": "Pali",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.5356,
+      "lon": 73.2241,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q13119166; OSM way 914730472 agrees"
+    },
+    {
+      "slug": "varadavinayak-mahad",
+      "name": "Varadavinayak Temple, Mahad",
+      "alternate_names": [
+        "Varadvinayak"
+      ],
+      "city": "Mahad",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.8105,
+      "lon": 73.3013,
+      "verification_status": "unverified",
+      "source_reference": "OSM node 8589563847 (single source)",
+      "notes": "Near Khopoli, Raigad district. Wikidata Q7915401 has a wrong coordinate (over 100 km away)."
+    },
+    {
+      "slug": "chintamani-theur",
+      "name": "Chintamani Temple, Theur",
+      "city": "Theur",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.5238,
+      "lon": 74.0463,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q5101323; OSM way 217463319 agrees"
+    },
+    {
+      "slug": "girijatmaj-lenyadri",
+      "name": "Girijatmaj Temple, Lenyadri",
+      "alternate_names": [
+        "Lenyadri Ganpati"
+      ],
+      "city": "Lenyadri",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.2428,
+      "lon": 73.8856,
+      "verification_status": "unverified",
+      "source_reference": "Wikidata Q6523426; Wikipedia: Lenyadri",
+      "notes": "The temple is Cave 7 of the Lenyadri caves; this point is the cave group, about 300 m from the cave entrance mapped in OSM."
+    },
+    {
+      "slug": "vighneshwar-ozar",
+      "name": "Vighneshwar Temple, Ozar",
+      "alternate_names": [
+        "Vighnahar"
+      ],
+      "city": "Ozar",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.1881,
+      "lon": 73.9596,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q7928965; OSM way 611311294; Wikipedia: Vigneshwara Temple, Ozar"
+    },
+    {
+      "slug": "mahaganapati-ranjangaon",
+      "name": "Mahaganapati Temple, Ranjangaon",
+      "alternate_names": [
+        "Ranjangaon Ganpati"
+      ],
+      "city": "Ranjangaon",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.7534,
+      "lon": 74.2406,
+      "verification_status": "unverified",
+      "source_reference": "OSM node 3237442081 (single source)",
+      "notes": "Wikidata Q7293114 gives only a town-level point about 870 m away."
+    }
+  ]
+}

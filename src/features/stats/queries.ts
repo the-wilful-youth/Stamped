@@ -28,10 +28,9 @@ export function useStats() {
         count('photos'),
         count('memories'),
       ])
-      // Contested sites count as the location the user chose (Hot Lists → "Counts as"). Before migration 0010
-      // the table doesn't exist; then nobody has a choice.
+      // Contested sites count as the location the user chose (Hot Lists → "Counts as").
       const picks = await supabase.from('site_choices').select('place_id, chosen_id')
-      if (picks.error && picks.error.code !== 'PGRST205') throw picks.error
+      if (picks.error) throw picks.error
       const chosen = new Map((picks.data ?? []).map((r) => [r.place_id as string, r.chosen_id as string]))
       const lists: FollowedList[] = follows.map((f) => {
         const c = f.collections as { id: string; name: string; collection_places: { place_id: string }[] }
@@ -42,9 +41,9 @@ export function useStats() {
         visits.map((r) => ({ destinationId: r.destination_id as string, startDate: r.start_date as string | null, precision: r.date_precision as DatePrecision })),
         lists.sort((a, b) => a.name.localeCompare(b.name)),
       )
-      // Catalogue elevations (migration 0026). Before it, the column is missing (42703): no highest place.
+      // Catalogue elevations, for the highest place visited.
       const elev = await supabase.from('places').select('id, name, elevation_m').not('elevation_m', 'is', null)
-      if (elev.error && elev.error.code !== '42703') throw elev.error
+      if (elev.error) throw elev.error
       const highest = highestVisited(
         dests.map((r) => ({ status: r.status as string, placeId: r.place_id as string | null })),
         (elev.data ?? []).map((p) => ({ id: p.id as string, name: p.name as string, elevationM: p.elevation_m as number })),

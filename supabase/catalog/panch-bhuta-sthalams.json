@@ -1,0 +1,85 @@
+{
+  "slug": "panch-bhuta-sthalams",
+  "name": "Panch Bhuta Sthalams",
+  "description": "Five Shiva temples representing earth, water, fire, wind, and space.",
+  "source_reference": "Pancha Bhoota Stalam tradition (Wikipedia: Pancha Bhoota Stalam)",
+  "kind": "sacred",
+  "sort": 90,
+  "places": [
+    {
+      "slug": "ekambareswarar-kanchipuram",
+      "name": "Ekambareswarar Temple, Kanchipuram",
+      "alternate_names": [
+        "Ekambaranathar"
+      ],
+      "city": "Kanchipuram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.8476,
+      "lon": 79.6997,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Pancha Bhoota Stalam / Ekambareswarar Temple",
+      "notes": "Represents Earth (Prithvi)."
+    },
+    {
+      "slug": "jambukeswarar-thiruvanaikaval",
+      "name": "Jambukeswarar Temple, Thiruvanaikaval",
+      "alternate_names": [
+        "Thiruvanaikaval"
+      ],
+      "city": "Thiruvanaikaval",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.8534,
+      "lon": 78.7056,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Pancha Bhoota Stalam / Jambukeswarar Temple",
+      "notes": "Represents Water (Apas)."
+    },
+    {
+      "slug": "arunachaleswarar-tiruvannamalai",
+      "name": "Arunachaleswarar Temple, Tiruvannamalai",
+      "alternate_names": [
+        "Annamalaiyar"
+      ],
+      "city": "Tiruvannamalai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.2319,
+      "lon": 79.0677,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Pancha Bhoota Stalam / Annamalaiyar Temple",
+      "notes": "Represents Fire (Agni)."
+    },
+    {
+      "slug": "srikalahasteeswara-srikalahasti",
+      "name": "Srikalahasteeswara Temple, Srikalahasti",
+      "alternate_names": [
+        "Srikalahasti"
+      ],
+      "city": "Srikalahasti",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 13.7498,
+      "lon": 79.6983,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Pancha Bhoota Stalam / Srikalahasteeswara Temple",
+      "notes": "Represents Wind (Vayu)."
+    },
+    {
+      "slug": "nataraja-chidambaram",
+      "name": "Thillai Nataraja Temple, Chidambaram",
+      "alternate_names": [
+        "Chidambaram Nataraja"
+      ],
+      "city": "Chidambaram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 11.3994,
+      "lon": 79.6935,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Pancha Bhoota Stalam / Thillai Nataraja Temple",
+      "notes": "Represents Space (Akasha)."
+    }
+  ]
+}

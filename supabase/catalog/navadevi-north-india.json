@@ -1,0 +1,139 @@
+{
+  "slug": "navadevi-north-india",
+  "name": "9 Devi Shrines (North India)",
+  "description": "Nine celebrated Devi shrines across Jammu & Kashmir, Himachal Pradesh, Uttarakhand, Haryana, and UP.",
+  "source_reference": "North Indian Navadevi yatra circuit (Wikipedia)",
+  "kind": "sacred",
+  "sort": 250,
+  "places": [
+    {
+      "slug": "vaishno-devi",
+      "name": "Vaishno Devi",
+      "alternate_names": [
+        "Mata Vaishno Devi Bhavan",
+        "Trikuta Shakti Peetha"
+      ],
+      "city": "Vaishno Devi",
+      "region": "Jammu and Kashmir",
+      "country_code": "IN",
+      "lat": 33.0299,
+      "lon": 74.9482,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vaishno Devi Temple",
+      "notes": "Reasi district, Jammu and Kashmir."
+    },
+    {
+      "slug": "chintpurni",
+      "name": "Chintpurni Devi",
+      "alternate_names": [
+        "Chhinnamastika Devi Temple",
+        "Maa Chintpurni"
+      ],
+      "city": "Dhulwari",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.8086,
+      "lon": 76.1029,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chintpurni (Wikidata Q5101362)",
+      "notes": "Una district, Himachal Pradesh."
+    },
+    "jwalamukhi",
+    {
+      "slug": "naina-devi",
+      "name": "Naina Devi",
+      "alternate_names": [
+        "Shri Naina Devi Ji",
+        "Mata Naina Devi"
+      ],
+      "city": "Naina Devi",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.306,
+      "lon": 76.5364,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Naina Devi",
+      "notes": "Bilaspur district, Himachal Pradesh."
+    },
+    {
+      "slug": "chamunda-devi-kangra",
+      "name": "Chamunda Devi (Kangra)",
+      "alternate_names": [
+        "Chamunda Nandikeshwar Dham",
+        "Shri Chamunda Devi"
+      ],
+      "city": "Jadrangal",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 32.1483,
+      "lon": 76.4192,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chamunda Devi Temple",
+      "notes": "Kangra district shrine."
+    },
+    {
+      "slug": "mansa-devi-haridwar",
+      "name": "Mansa Devi (Haridwar)",
+      "alternate_names": [
+        "Bilwa Parvat Mansa Devi",
+        "Shri Mansa Devi Temple"
+      ],
+      "city": "Haridwar",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 29.9581,
+      "lon": 78.1647,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mansa Devi Temple, Haridwar",
+      "notes": "Atop Bilwa Parvat, Haridwar."
+    },
+    {
+      "slug": "sheetla-devi-gurugram",
+      "name": "Sheetla Devi (Gurugram)",
+      "alternate_names": [
+        "Sheetla Mata Mandir",
+        "Shitala Devi"
+      ],
+      "city": "Gurgaon",
+      "region": "Haryana",
+      "country_code": "IN",
+      "lat": 28.4783,
+      "lon": 77.0305,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sheetla Mata Mandir, Gurgaon",
+      "notes": "Gurugram, Haryana."
+    },
+    {
+      "slug": "shakumbhari-devi-saharanpur",
+      "name": "Shakumbhari Devi (Saharanpur)",
+      "alternate_names": [
+        "Siddhpeeth Shri Shakumbhari Devi",
+        "Shakambhari Devi"
+      ],
+      "city": "Saharanpur district",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 30.2566,
+      "lon": 77.7425,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Shakumbhari Devi",
+      "notes": "Shivalik foothills near Saharanpur, Uttar Pradesh."
+    },
+    {
+      "slug": "baglamukhi-bankhandi",
+      "name": "Baglamukhi (Bankhandi)",
+      "alternate_names": [
+        "Maa Baglamukhi Temple",
+        "Bagalamukhi Bankhandi"
+      ],
+      "city": "Bankhandi",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.968,
+      "lon": 76.207,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Bagalamukhi Temple, Bankhandi",
+      "notes": "Kangra district, Himachal Pradesh."
+    }
+  ]
+}

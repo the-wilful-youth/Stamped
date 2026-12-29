@@ -1,0 +1,111 @@
+{
+  "slug": "buddhist-circuit",
+  "name": "Buddhist Circuit: Eight Great Places",
+  "description": "The eight great places of the Buddha's life: Lumbini, Bodh Gaya, Sarnath and Kushinagar, plus Rajgir, Vaishali, Shravasti and Sankassa. Lumbini is in Nepal.",
+  "source_reference": "Atthamahathanani, the Eight Great Places (Wikipedia: Buddhist pilgrimage sites); Mahaparinibbana Sutta for the first four",
+  "kind": "sacred",
+  "sort": 160,
+  "places": [
+    {
+      "slug": "maya-devi-temple-lumbini",
+      "name": "Maya Devi Temple, Lumbini",
+      "alternate_names": [
+        "Lumbini"
+      ],
+      "city": "Lumbini",
+      "region": "Lumbini Province",
+      "country_code": "NP",
+      "lat": 27.4696,
+      "lon": 83.2759,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Maya Devi Temple, Lumbini (Wikidata Q15238480); OSM way 343151593 agrees",
+      "notes": "Birthplace of the Buddha. Lumbini is a UNESCO World Heritage Site in Nepal."
+    },
+    "mahabodhi-temple-bodh-gaya",
+    "ancient-buddhist-site-sarnath",
+    {
+      "slug": "mahaparinirvana-temple-kushinagar",
+      "name": "Mahaparinirvana Temple, Kushinagar",
+      "alternate_names": [
+        "Kushinagar",
+        "Parinirvana Stupa"
+      ],
+      "city": "Kushinagar",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 26.7392,
+      "lon": 83.8904,
+      "verification_status": "verified",
+      "source_reference": "OSM way 365145391 (tagged Wikidata Q5393308); Wikipedia: Parinirvana Stupa gives a town-level point 0.3 km away",
+      "notes": "Place of the Buddha's parinirvana."
+    },
+    {
+      "slug": "vulture-peak-rajgir",
+      "name": "Vulture Peak (Gridhakuta), Rajgir",
+      "alternate_names": [
+        "Rajgir",
+        "Gridhakuta",
+        "Gijjhakuta"
+      ],
+      "city": "Rajgir",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.0017,
+      "lon": 85.4464,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Vulture Peak (Wikidata Q19755572); OSM node 2249050468 (Griddhakuta) agrees",
+      "notes": "Rajgir: the great place of the taming of the elephant Nalagiri. The pin is Vulture Peak, Rajgir's main pilgrimage site, not a spot tied to that event."
+    },
+    {
+      "slug": "kolhua-vaishali",
+      "name": "Kolhua Ashokan Pillar, Vaishali",
+      "alternate_names": [
+        "Vaishali",
+        "Kolhua",
+        "Ananda Stupa"
+      ],
+      "city": "Vaishali",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 26.014,
+      "lon": 85.109,
+      "verification_status": "verified",
+      "source_reference": "OSM node 4362804299 (Ashoka Pillar, tagged Wikidata Q19323579); Wikipedia: Vaishali (ancient city) agrees",
+      "notes": "Vaishali: the great place of the monkey's offering of honey, marked at Kolhua by the Ashokan pillar and Ananda stupa. The Relic Stupa is about 2 km south."
+    },
+    {
+      "slug": "jetavana-shravasti",
+      "name": "Jetavana, Shravasti",
+      "alternate_names": [
+        "Shravasti",
+        "Jetavana Monastery",
+        "Sravasti"
+      ],
+      "city": "Shravasti",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.5095,
+      "lon": 82.0401,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jetavana (Wikidata Q305242 agrees within 0.5 km)",
+      "notes": "Shravasti: the great place of the Twin Miracle."
+    },
+    {
+      "slug": "sankassa",
+      "name": "Sankassa",
+      "alternate_names": [
+        "Sankisa",
+        "Sankissa",
+        "Sankasya"
+      ],
+      "city": "Farrukhabad district",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 27.3339,
+      "lon": 79.2711,
+      "verification_status": "unverified",
+      "source_reference": "Wikipedia: Sankissa (Wikidata Q864810)",
+      "notes": "Sankassa: the great place of the descent from Tavatimsa heaven. Village-level point (Sankisa Basantpur, Farrukhabad district); single source, check the pin by eye."
+    }
+  ]
+}

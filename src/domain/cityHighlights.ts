@@ -34,7 +34,7 @@ export interface CityHighlightSummary {
 const norm = (s: string) => s.trim().toLowerCase()
 
 /**
- * Finds curated Hot List highlights sharing a city (using the places.city column from migration 0036).
+ * Finds curated Hot List highlights sharing a city (using the places.city column).
  * Matches either the destination's own linked catalogue place's city, or the destination's name
  * (e.g. when a user searches "Varanasi" or "Jaipur"). Returns null if fewer than 2 highlights exist.
  */

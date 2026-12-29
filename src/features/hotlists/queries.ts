@@ -15,7 +15,7 @@ export interface CatalogPlace {
   slug: string
   name: string
   alternateNames: string[]
-  city: string | null // town or village from OpenStreetMap; null before migration 36 or where none was found
+  city: string | null // town or village from OpenStreetMap; null where none was found
   region: string | null
   countryCode: string
   lat: number
@@ -224,10 +224,6 @@ export function useLinkDestination() {
   })
 }
 
-// Until migration 0010 is pushed, the alternatives column and site_choices table don't exist. Treat only that as
-// "no alternatives / no choices" so Hot Lists keeps working; any other error still surfaces.
-const notMigratedYet = (e: { code?: string }) => e.code === 'PGRST205' || e.code === '42703'
-
 export type Alternative = CatalogPlace & { alternativeOf: string }
 
 /** Alternative locations for contested sites (system data, changes only with a migration). */
@@ -240,10 +236,7 @@ export function useAlternatives() {
     queryFn: () =>
       withOfflineCopy('alternatives', userId, async (): Promise<Alternative[]> => {
         const { data, error } = await supabase.from('places').select('*').not('alternative_of', 'is', null).order('name')
-        if (error) {
-          if (notMigratedYet(error)) return []
-          throw error
-        }
+        if (error) throw error
         return data.map((p) => ({ ...toPlace(p), alternativeOf: p.alternative_of as string }))
       }),
   })
@@ -258,10 +251,7 @@ export function useSiteChoices() {
     queryFn: () =>
       withOfflineCopy('site-choices', userId, async () => {
         const { data, error } = await supabase.from('site_choices').select('place_id, chosen_id')
-        if (error) {
-          if (notMigratedYet(error)) return new Map<string, string>()
-          throw error
-        }
+        if (error) throw error
         return new Map(data.map((r) => [r.place_id as string, r.chosen_id as string]))
       }),
   })

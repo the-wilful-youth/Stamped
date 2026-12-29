@@ -22,10 +22,12 @@ const MAX_BUCKETS = 1000 // bound memory per edge isolate
 const ipBuckets = new Map<string, number[]>()
 
 /** Extracts client IP from Vercel/proxy headers, falling back to 'local' in dev. */
-function clientIp(headers: Headers): string {
+export function clientIp(headers: Headers): string {
+  const real = headers.get('x-real-ip')?.trim()
+  if (real) return real
   const fwd = headers.get('x-forwarded-for')
   if (fwd) return fwd.split(',')[0].trim() || 'unknown'
-  return headers.get('x-real-ip')?.trim() || 'local'
+  return 'local'
 }
 
 /** Sliding-window in-memory limiter (best-effort per Edge isolate). */
@@ -47,13 +49,14 @@ function checkMemoryLimit(key: string, now = Date.now()): { allowed: boolean; re
 }
 
 /** Global distributed limiter via Upstash Redis REST pipeline when configured; falls back to memory. */
-async function checkRateLimit(
+export async function checkRateLimit(
   ip: string,
   env: { upstashUrl?: string; upstashToken?: string },
   fetchFn: typeof fetch,
+  scope = 'geocode',
 ): Promise<{ allowed: boolean; retryAfter: number }> {
   if (env.upstashUrl && env.upstashToken) {
-    const bucketKey = `rl:geocode:${ip}:${Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS)}`
+    const bucketKey = `rl:${scope}:${ip}:${Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS)}`
     try {
       const base = env.upstashUrl.replace(/\/+$/, '')
       const res = await fetchFn(`${base}/pipeline`, {
@@ -77,7 +80,7 @@ async function checkRateLimit(
       // Upstash unreachable — fall through to in-memory limiter.
     }
   }
-  return checkMemoryLimit(ip)
+  return checkMemoryLimit(`${scope}:${ip}`)
 }
 
 /** Clears the in-memory rate-limit buckets (used by unit tests). */
@@ -127,7 +130,7 @@ function parseLocationIq(json: unknown): EdgePlaceSuggestion[] {
   })
 }
 
-function isAllowedOrigin(reqUrl: string, headers: Headers): boolean {
+export function isAllowedOrigin(reqUrl: string, headers: Headers): boolean {
   const origin = headers.get('origin')
   if (!origin) return true // same-origin GETs in some browsers omit Origin
   try {

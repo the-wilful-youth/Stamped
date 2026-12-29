@@ -1,0 +1,90 @@
+{
+  "slug": "panj-takht",
+  "name": "Panj Takht",
+  "description": "The five supreme temporal seats of Sikhism.",
+  "source_reference": "Sikh Panj Takht tradition (Wikipedia)",
+  "kind": "sacred",
+  "sort": 280,
+  "places": [
+    {
+      "slug": "akal-takht",
+      "name": "Akal Takht",
+      "alternate_names": [
+        "Sri Akal Takht Sahib",
+        "Throne of the Timeless One"
+      ],
+      "city": "Amritsar",
+      "region": "Punjab",
+      "country_code": "IN",
+      "lat": 31.6206,
+      "lon": 74.8753,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Akal Takht",
+      "notes": "First and supreme temporal seat of Sikhism, Amritsar."
+    },
+    {
+      "slug": "takht-sri-keshgarh-sahib",
+      "name": "Takht Sri Keshgarh Sahib",
+      "alternate_names": [
+        "Takht Sri Kesgarh Sahib",
+        "Keshgarh Sahib"
+      ],
+      "city": "Anandpur Sahib",
+      "region": "Punjab",
+      "country_code": "IN",
+      "lat": 31.235,
+      "lon": 76.4988,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Anandpur Sahib / Takht Sri Kesgarh Sahib",
+      "notes": "Birthplace of the Khalsa (1699) in Anandpur Sahib."
+    },
+    {
+      "slug": "takht-sri-damdama-sahib",
+      "name": "Takht Sri Damdama Sahib",
+      "alternate_names": [
+        "Damdama Sahib",
+        "Guru Ki Kashi"
+      ],
+      "city": "Gurusar Jaga",
+      "region": "Punjab",
+      "country_code": "IN",
+      "lat": 29.9869,
+      "lon": 75.0786,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Takht Sri Damdama Sahib",
+      "notes": "Talwandi Sabo, Bathinda district."
+    },
+    {
+      "slug": "takht-sri-patna-sahib",
+      "name": "Takht Sri Patna Sahib",
+      "alternate_names": [
+        "Takht Sri Harmandir Ji Patna Sahib",
+        "Patna Sahib"
+      ],
+      "city": "Patna",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.596,
+      "lon": 85.23,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Takht Sri Patna Sahib",
+      "notes": "Birthplace of Guru Gobind Singh in Patna, Bihar."
+    },
+    {
+      "slug": "takht-sri-hazur-sahib",
+      "name": "Takht Sri Hazur Sahib",
+      "alternate_names": [
+        "Hazur Sahib",
+        "Takht Sachkhand Sri Hazur Abchalnagar Sahib"
+      ],
+      "city": "Nanded",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.1528,
+      "lon": 77.3186,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Hazur Sahib",
+      "notes": "On the banks of the Godavari River in Nanded."
+    }
+  ]
+}

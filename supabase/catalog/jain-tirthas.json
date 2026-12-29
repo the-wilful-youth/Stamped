@@ -1,0 +1,159 @@
+{
+  "slug": "jain-tirthas",
+  "name": "Jain Tirthas of India",
+  "description": "Nine major pan-Indian Jain pilgrimage and nirvana sites.",
+  "source_reference": "Wikipedia / Wikidata (curated major Jain tirthas)",
+  "kind": "sacred",
+  "sort": 270,
+  "places": [
+    {
+      "slug": "sammed-shikharji",
+      "name": "Sammed Shikharji",
+      "alternate_names": [
+        "Shikharji",
+        "Parasnath Hill",
+        "Sammet Shikhar"
+      ],
+      "city": "Giridih district",
+      "region": "Jharkhand",
+      "country_code": "IN",
+      "lat": 23.9611,
+      "lon": 86.1371,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Shikharji",
+      "notes": "Located on Parasnath Hill in Giridih district, Jharkhand."
+    },
+    {
+      "slug": "palitana-shatrunjaya",
+      "name": "Palitana (Shatrunjaya)",
+      "alternate_names": [
+        "Palitana temples",
+        "Shatrunjaya Hills",
+        "Shetrunjaya"
+      ],
+      "city": "Palitana",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 21.483,
+      "lon": 71.794,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Palitana temples",
+      "notes": "Svetambara Jain temple complex atop Shatrunjaya Hill in Bhavnagar district."
+    },
+    {
+      "slug": "pawapuri",
+      "name": "Pawapuri",
+      "alternate_names": [
+        "Pavapuri",
+        "Jal Mandir",
+        "Apapapuri"
+      ],
+      "city": "Pawapuri",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.0911,
+      "lon": 85.5386,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Jal Mandir",
+      "notes": "Jal Mandir in Nalanda district, Bihar, marking Lord Mahavira's cremation site."
+    },
+    {
+      "slug": "girnar-jain-temples",
+      "name": "Girnar Jain Temples",
+      "alternate_names": [
+        "Mount Girnar",
+        "Girnarji",
+        "Neminath Temple Girnar"
+      ],
+      "city": "Junagadh district",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 21.5266,
+      "lon": 70.5222,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Girnar Jain temples",
+      "notes": "Associated with 22nd Tirthankara Neminatha, Junagadh district."
+    },
+    {
+      "slug": "shravanabelagola",
+      "name": "Shravanabelagola",
+      "alternate_names": [
+        "Shravana Belagola",
+        "Gommateshwara Statue",
+        "Vindhyagiri"
+      ],
+      "city": "Shravanabelagola",
+      "region": "Karnataka",
+      "country_code": "IN",
+      "lat": 12.8589,
+      "lon": 76.4889,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Shravanabelagola",
+      "notes": "Famous for the 57-foot monolithic Gommateshwara (Bahubali) statue."
+    },
+    {
+      "slug": "ranakpur-jain-temple",
+      "name": "Ranakpur Jain Temple",
+      "alternate_names": [
+        "Chaturmukha Dharana Vihara",
+        "Adinatha Temple Ranakpur"
+      ],
+      "city": "Sadri",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 25.1157,
+      "lon": 73.4728,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia / Wikidata: Ranakpur Jain temple",
+      "notes": "15th-century Svetambara marble temple dedicated to Adinatha."
+    },
+    {
+      "slug": "dilwara-temples",
+      "name": "Dilwara Temples",
+      "alternate_names": [
+        "Delvada Temples",
+        "Dilwara Jain Temples Mount Abu"
+      ],
+      "city": "Salgaon",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 24.6093,
+      "lon": 72.7231,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dilwara Temples",
+      "notes": "11th–13th century white marble Svetambara temples near Mount Abu."
+    },
+    {
+      "slug": "sonagiri",
+      "name": "Sonagiri",
+      "alternate_names": [
+        "Sonagir",
+        "Swarnagiri"
+      ],
+      "city": "Sonagiri",
+      "region": "Madhya Pradesh",
+      "country_code": "IN",
+      "lat": 25.72,
+      "lon": 78.3789,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Sonagiri",
+      "notes": "Digambara Jain Siddha Kshetra in Datia district."
+    },
+    {
+      "slug": "champapuri",
+      "name": "Champapuri",
+      "alternate_names": [
+        "Champapuri Siddha Kshetra",
+        "Champa"
+      ],
+      "city": "Bhagalpur",
+      "region": "Bihar",
+      "country_code": "IN",
+      "lat": 25.2374,
+      "lon": 86.9417,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Champapuri",
+      "notes": "Associated with 12th Tirthankara Vasupujya, Bhagalpur district."
+    }
+  ]
+}

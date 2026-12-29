@@ -104,6 +104,7 @@ function Details({ photo, onDeleted }: { photo: Photo; onDeleted: () => void }) 
   const openOriginal = async () => {
     setOpenError('')
     const tab = window.open('', '_blank') // open now, inside the click, so popup blockers allow it
+    if (tab) tab.opener = null
     if (photo.storageProvider === 'gdrive' && photo.driveFileId) {
       const token = getDriveToken()
       if (!token || !tab) {
@@ -113,7 +114,6 @@ function Details({ photo, onDeleted }: { photo: Photo; onDeleted: () => void }) 
       try {
         const blob = await fetchDriveOriginalBlob(token, photo.driveFileId)
         const objUrl = URL.createObjectURL(blob)
-        tab.opener = null
         tab.location.href = objUrl
         setTimeout(() => URL.revokeObjectURL(objUrl), 60_000)
       } catch (e) {
@@ -127,7 +127,6 @@ function Details({ photo, onDeleted }: { photo: Photo; onDeleted: () => void }) 
       tab?.close()
       return setOpenError(error ? "Couldn't open the original." : 'Allow pop-ups to open the original.')
     }
-    tab.opener = null
     tab.location.href = data.signedUrl
   }
 

@@ -1,0 +1,91 @@
+{
+  "slug": "panch-kailash",
+  "name": "Panch Kailash",
+  "description": "The five sacred Himalayan Kailash peaks and pilgrimage shrines.",
+  "source_reference": "Panch Kailash tradition (Wikipedia / Wikidata)",
+  "kind": "sacred",
+  "sort": 220,
+  "places": [
+    {
+      "slug": "mount-kailash",
+      "name": "Mount Kailash",
+      "alternate_names": [
+        "Kailasa",
+        "Gang Rinpoche",
+        "Kangrinboqe"
+      ],
+      "city": "Parga town",
+      "region": "Tibet Autonomous Region",
+      "country_code": "CN",
+      "lat": 31.0667,
+      "lon": 81.3125,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Mount Kailash",
+      "notes": "Primary Kailash peak in Ngari Prefecture, Tibet Autonomous Region, China."
+    },
+    {
+      "slug": "adi-kailash",
+      "name": "Adi Kailash",
+      "alternate_names": [
+        "Chota Kailash",
+        "Jonglingkong Peak",
+        "Shiva Kailash"
+      ],
+      "city": "Pithoragarh district",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.3191,
+      "lon": 80.6326,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Adi Kailash (Wikidata Q20181567)",
+      "notes": "Located in Pithoragarh district, Uttarakhand."
+    },
+    {
+      "slug": "kinnaur-kailash",
+      "name": "Kinnaur Kailash",
+      "alternate_names": [
+        "Kinner Kailash"
+      ],
+      "city": "Kinnaur district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.5205,
+      "lon": 78.3636,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kinnaur Kailash (31°31′14″N 78°21′49″E); corrected from 31.4531, 78.4008 (~8.3 km south)",
+      "notes": "Sacred peak/Shivling massif in Kinnaur district."
+    },
+    {
+      "slug": "manimahesh-kailash",
+      "name": "Manimahesh Kailash",
+      "alternate_names": [
+        "Chamba Kailash",
+        "Manimahesh Kailash Peak"
+      ],
+      "city": "Chamba district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 32.4017,
+      "lon": 76.6692,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Manimahesh Kailash Peak",
+      "notes": "Coordinates are for the peak; Manimahesh Lake base is nearby at 32.3950, 76.6372."
+    },
+    {
+      "slug": "shrikhand-mahadev",
+      "name": "Shrikhand Mahadev",
+      "alternate_names": [
+        "Shrikhand Mahadev Kailash",
+        "Shrikhand Peak"
+      ],
+      "city": "Kullu district",
+      "region": "Himachal Pradesh",
+      "country_code": "IN",
+      "lat": 31.6594,
+      "lon": 77.6442,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia / Wikidata: Shrikhand Mahadev",
+      "notes": "Located in Kullu district, Himachal Pradesh."
+    }
+  ]
+}

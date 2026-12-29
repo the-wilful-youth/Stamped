@@ -17,8 +17,7 @@ export default function AtlasShare() {
     queryKey: key,
     queryFn: async () => {
       const { data, error } = await supabase.from('atlas_shares').select('id, created_at, handle').is('revoked_at', null).maybeSingle()
-      // Until migration 0025 is pushed the table doesn't exist: show the section as "off".
-      if (error && error.code !== 'PGRST205') throw error
+      if (error) throw error
       return data
     },
   })

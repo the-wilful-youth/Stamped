@@ -1,0 +1,45 @@
+{
+  "slug": "kumbh-mela-cities",
+  "name": "Kumbh Mela Cities",
+  "description": "The four sacred river cities that host the Kumbh Mela.",
+  "source_reference": "Kumbh Mela tradition (Wikipedia)",
+  "kind": "sacred",
+  "sort": 240,
+  "places": [
+    {
+      "slug": "city-prayagraj",
+      "name": "Prayagraj (Triveni Sangam)",
+      "alternate_names": [
+        "Allahabad",
+        "Prayag",
+        "Triveni Sangam"
+      ],
+      "city": "Prayagraj",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 25.4311,
+      "lon": 81.885,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Triveni Sangam",
+      "notes": "Coordinates pinpoint the Triveni Sangam confluence."
+    },
+    "city-haridwar",
+    "city-ujjain",
+    {
+      "slug": "city-nashik",
+      "name": "Nashik",
+      "alternate_names": [
+        "Nasik",
+        "Nashik-Trimbakeshwar"
+      ],
+      "city": "Nashik",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.9975,
+      "lon": 73.7898,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Nashik",
+      "notes": "Simhastha Kumbh Mela city on the Godavari River."
+    }
+  ]
+}

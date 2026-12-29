@@ -1,0 +1,79 @@
+{
+  "slug": "pancharama-kshetras",
+  "name": "Pancharama Kshetras",
+  "description": "The five ancient Shiva temples of Andhra Pradesh.",
+  "source_reference": "Pancharama Kshetra tradition (Wikipedia)",
+  "kind": "sacred",
+  "sort": 200,
+  "places": [
+    {
+      "slug": "amararama-amaravati",
+      "name": "Amararama (Amareswara Swamy Temple)",
+      "alternate_names": [
+        "Amareswara Swamy Temple",
+        "Amaralingeswara Temple",
+        "Amaravati"
+      ],
+      "city": "Dharanikota",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.581,
+      "lon": 80.3589,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Amareswara Swamy Temple, Amaravathi",
+      "notes": "One of the five Pancharama Kshetras of Shiva."
+    },
+    "manikyamba-draksharamam",
+    {
+      "slug": "somarama-bhimavaram",
+      "name": "Somarama (Someswara Swamy Temple)",
+      "alternate_names": [
+        "Someswara Janardhana Swamy Temple",
+        "Gunupudi Someswara",
+        "Bhimavaram"
+      ],
+      "city": "Bhimavaram",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.5413,
+      "lon": 81.5351,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Somarama, Bhimavaram",
+      "notes": "One of the five Pancharama Kshetras of Shiva."
+    },
+    {
+      "slug": "ksheerarama-palakollu",
+      "name": "Ksheerarama (Ksheera Ramalingeswara Swamy Temple)",
+      "alternate_names": [
+        "Ksheera Ramalingeswara Swamy Temple",
+        "Palakollu",
+        "Pancharama Ksheeraramam"
+      ],
+      "city": "Ullamparru",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 16.5333,
+      "lon": 81.7333,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Ksheerarama",
+      "notes": "Wikipedia lists rounded town-minute coordinates."
+    },
+    {
+      "slug": "kumararama-samalkota",
+      "name": "Kumararama (Chalukya Kumararama Bhimeswara Temple)",
+      "alternate_names": [
+        "Kumararama Bhimeswara Temple",
+        "Samalkota",
+        "Samarlakota"
+      ],
+      "city": "Hussainpuram",
+      "region": "Andhra Pradesh",
+      "country_code": "IN",
+      "lat": 17.0423,
+      "lon": 82.1713,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Kumararama, Samalkota",
+      "notes": "Located in Kakinada district, Andhra Pradesh."
+    }
+  ]
+}

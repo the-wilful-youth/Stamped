@@ -1,0 +1,103 @@
+{
+  "slug": "arupadai-veedu",
+  "name": "Arupadai Veedu",
+  "description": "The six abodes of Murugan in Tamil Nadu, in their traditional order.",
+  "source_reference": "Thirumurugatrupadai tradition (Wikipedia: Six Abodes of Murugan)",
+  "kind": "sacred",
+  "sort": 150,
+  "places": [
+    {
+      "slug": "murugan-thiruparankundram",
+      "name": "Subramaniya Swamy Temple, Thiruparankundram",
+      "alternate_names": [
+        "Thiruparankundram Murugan Temple"
+      ],
+      "city": "Thiruparankundram",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 9.8798,
+      "lon": 78.0711,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Subramaniya Swamy Temple, Thiruparankundram (Wikidata Q7785423); OSM way 502944817 agrees",
+      "notes": "First abode: where Murugan married Deivanai."
+    },
+    {
+      "slug": "murugan-tiruchendur",
+      "name": "Subramaniya Swamy Temple, Tiruchendur",
+      "alternate_names": [
+        "Tiruchendur Murugan Temple",
+        "Thiruchendur"
+      ],
+      "city": "Tiruchendur",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 8.4958,
+      "lon": 78.1292,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q7785263; OSM way 96361284 agrees",
+      "notes": "Second abode: the seashore temple of the victory over Surapadman."
+    },
+    {
+      "slug": "murugan-palani",
+      "name": "Dhandayuthapani Swamy Temple, Palani",
+      "alternate_names": [
+        "Palani Murugan Temple",
+        "Thiru Avinankudi"
+      ],
+      "city": "Palani",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.4388,
+      "lon": 77.5203,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dhandayuthapani Swamy Temple (Wikidata Q3533841); OSM way 961119590 agrees",
+      "notes": "Third abode. Some count Thiru Avinankudi, the temple at the foot of Palani hill, as the abode; the pin is the hilltop temple."
+    },
+    {
+      "slug": "murugan-swamimalai",
+      "name": "Swaminatha Swamy Temple, Swamimalai",
+      "alternate_names": [
+        "Swamimalai Murugan Temple"
+      ],
+      "city": "Swamimalai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.9568,
+      "lon": 79.3258,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Swaminatha Swamy Temple (Wikidata Q7653286); OSM node 1473192191 agrees",
+      "notes": "Fourth abode: where Murugan taught the meaning of Om to Shiva."
+    },
+    {
+      "slug": "murugan-tiruttani",
+      "name": "Subramaniya Swamy Temple, Tiruttani",
+      "alternate_names": [
+        "Thiruthani Murugan Temple"
+      ],
+      "city": "Tiruttani",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 13.1718,
+      "lon": 79.6038,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Subramaniya Swamy Temple, Tiruttani (Wikidata Q7785451); OSM way 830928034 agrees",
+      "notes": "Fifth abode: where Murugan married Valli."
+    },
+    {
+      "slug": "murugan-pazhamudircholai",
+      "name": "Murugan Temple, Pazhamudircholai",
+      "alternate_names": [
+        "Pazhamudircholai",
+        "Solaimalai"
+      ],
+      "city": "Pazhamudircholai",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 10.0941,
+      "lon": 78.2234,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Murugan Temple, Pazhamudircholai (Wikidata Q7156977); OSM way 589943015 agrees",
+      "notes": "Sixth abode, on the hill above Kallazhagar temple near Madurai."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "slug": "maratha-military-landscapes",
+  "name": "Maratha Military Landscapes (UNESCO)",
+  "description": "The 12 forts of the UNESCO World Heritage property inscribed in 2025: 11 in Maharashtra and Gingee in Tamil Nadu.",
+  "source_reference": "UNESCO World Heritage Centre, property 1739, decision 47 COM 8B.16 (2025)",
+  "kind": "other",
+  "sort": 180,
+  "places": [
+    {
+      "slug": "salher-fort",
+      "name": "Salher Fort",
+      "alternate_names": [
+        "Salher"
+      ],
+      "city": "Salher",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 20.7225,
+      "lon": 73.9425,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q7404420 and OSM node 9196751405 agree",
+      "notes": "Nashik district. Hill fort."
+    },
+    {
+      "slug": "shivneri-fort",
+      "name": "Shivneri Fort",
+      "alternate_names": [
+        "Shivneri"
+      ],
+      "city": "Junnar",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 19.1967,
+      "lon": 73.8583,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3520074 and OSM way 198116052 agree",
+      "notes": "Pune district. Hill fort, birthplace of Chhatrapati Shivaji Maharaj."
+    },
+    {
+      "slug": "lohagad-fort",
+      "name": "Lohagad",
+      "alternate_names": [
+        "Lohagad Fort"
+      ],
+      "city": "Dudhivare",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.71,
+      "lon": 73.4767,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q6667935 and OSM node 810377785 agree",
+      "notes": "Pune district. Hill fort."
+    },
+    {
+      "slug": "khanderi-fort",
+      "name": "Khanderi Fort",
+      "alternate_names": [
+        "Khanderi",
+        "Kanhoji Angre Island"
+      ],
+      "city": "Raigad district",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.7039,
+      "lon": 72.8133,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3827817 and OSM way 281255137 agree",
+      "notes": "Raigad district. Island fort."
+    },
+    {
+      "slug": "raigad-fort",
+      "name": "Raigad Fort",
+      "alternate_names": [
+        "Raigad"
+      ],
+      "city": "Warangi",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.2361,
+      "lon": 73.4444,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3626515 and OSM way 604528475 agree",
+      "notes": "Raigad district. Hill fort, Shivaji's capital."
+    },
+    {
+      "slug": "rajgad-fort",
+      "name": "Rajgad Fort",
+      "alternate_names": [
+        "Rajgad"
+      ],
+      "city": "Pali",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 18.2461,
+      "lon": 73.6825,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q7286112 and OSM way 1569578752 agree",
+      "notes": "Pune district. Hill fort."
+    },
+    {
+      "slug": "pratapgad-fort",
+      "name": "Pratapgad",
+      "alternate_names": [
+        "Pratapgad Fort"
+      ],
+      "city": "Vada Kumbhroshi",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 17.9358,
+      "lon": 73.5786,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3582929 and OSM way 1569578753 agree",
+      "notes": "Satara district. Hill-forest fort."
+    },
+    {
+      "slug": "suvarnadurg-fort",
+      "name": "Suvarnadurg",
+      "alternate_names": [
+        "Suvarnadurg Fort"
+      ],
+      "city": "Harnai",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 17.8164,
+      "lon": 73.0844,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q2099096 and OSM node 2398275923 agree",
+      "notes": "Ratnagiri district. Island fort."
+    },
+    {
+      "slug": "panhala-fort",
+      "name": "Panhala Fort",
+      "alternate_names": [
+        "Panhala"
+      ],
+      "city": "Panhala",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 16.8111,
+      "lon": 74.1081,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q7131008 and OSM way 120880303 agree",
+      "notes": "Kolhapur district. Hill-plateau fort."
+    },
+    {
+      "slug": "vijaydurg-fort",
+      "name": "Vijaydurg Fort",
+      "alternate_names": [
+        "Vijaydurg"
+      ],
+      "city": "Vijaydurg",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 16.5608,
+      "lon": 73.3333,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3827850 and OSM relation 9158821 agree",
+      "notes": "Sindhudurg district. Coastal fort."
+    },
+    {
+      "slug": "sindhudurg-fort",
+      "name": "Sindhudurg Fort",
+      "alternate_names": [
+        "Sindhudurg"
+      ],
+      "city": "Malvan",
+      "region": "Maharashtra",
+      "country_code": "IN",
+      "lat": 16.0425,
+      "lon": 73.4597,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q13413791 and OSM node 342119741 agree",
+      "notes": "Sindhudurg district. Island fort off Malvan."
+    },
+    {
+      "slug": "gingee-fort",
+      "name": "Gingee Fort",
+      "alternate_names": [
+        "Senji Fort",
+        "Gingee"
+      ],
+      "city": "Gingee",
+      "region": "Tamil Nadu",
+      "country_code": "IN",
+      "lat": 12.2506,
+      "lon": 79.4014,
+      "verification_status": "verified",
+      "source_reference": "UNESCO WHC 1739 component (via Wikipedia); Wikidata Q3536493 and OSM way 555716227 agree within 0.6 km",
+      "notes": "Villupuram district. Hill fort spread over three hills."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "slug": "stepwells-india",
+  "name": "Famous Stepwells of India",
+  "description": "Eight celebrated baoris and vavs across Rajasthan, Gujarat, Delhi, and Uttar Pradesh.",
+  "source_reference": "Wikipedia / Wikidata / UNESCO",
+  "kind": "other",
+  "sort": 320,
+  "places": [
+    "rani-ki-vav-patan",
+    {
+      "slug": "chand-baori",
+      "name": "Chand Baori",
+      "alternate_names": [
+        "Chand Baoli"
+      ],
+      "city": "Rampura",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 27.0072,
+      "lon": 76.6064,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Chand Baori",
+      "notes": "Abhaneri, Dausa district; one of the deepest stepwells in India."
+    },
+    {
+      "slug": "adalaj-stepwell",
+      "name": "Adalaj Stepwell",
+      "alternate_names": [
+        "Rudabai Stepwell",
+        "Adalaj ni Vav"
+      ],
+      "city": "Jamyatpura",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.1669,
+      "lon": 72.5803,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Adalaj Stepwell",
+      "notes": "Five-story Solanki-style stepwell near Gandhinagar."
+    },
+    {
+      "slug": "agrasen-ki-baoli",
+      "name": "Agrasen ki Baoli",
+      "alternate_names": [
+        "Ugrasen ki Baoli"
+      ],
+      "city": "New Delhi",
+      "region": "Delhi",
+      "country_code": "IN",
+      "lat": 28.6261,
+      "lon": 77.225,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Agrasen ki Baoli",
+      "notes": "Protected monument near Connaught Place, New Delhi."
+    },
+    {
+      "slug": "panna-meena-ka-kund",
+      "name": "Panna Meena ka Kund",
+      "alternate_names": [
+        "Panna Mian Ki Baoli"
+      ],
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 26.9912,
+      "lon": 75.8512,
+      "verification_status": "verified",
+      "source_reference": "Wikidata: Panna Meena ka Kund",
+      "notes": "16th-century stepwell in Amer, Jaipur."
+    },
+    {
+      "slug": "raniji-ki-baori",
+      "name": "Raniji ki Baori",
+      "alternate_names": [
+        "Queen's Stepwell, Bundi"
+      ],
+      "city": "Balchand Para",
+      "region": "Rajasthan",
+      "country_code": "IN",
+      "lat": 25.4402,
+      "lon": 75.6394,
+      "verification_status": "verified",
+      "source_reference": "Wikidata / Wikipedia: Raniji ki Baori",
+      "notes": "Built in 1699 by Rani Nathavati in Bundi."
+    },
+    {
+      "slug": "dada-harir-stepwell",
+      "name": "Dada Harir Stepwell",
+      "alternate_names": [
+        "Bai Harir Stepwell"
+      ],
+      "city": "Ahmedabad district",
+      "region": "Gujarat",
+      "country_code": "IN",
+      "lat": 23.0403,
+      "lon": 72.6054,
+      "verification_status": "verified",
+      "source_reference": "Wikipedia: Dada Harir Stepwell",
+      "notes": "Built in 1499 in Asarwa, Ahmedabad."
+    },
+    {
+      "slug": "shahi-baoli-lucknow",
+      "name": "Shahi Baoli",
+      "alternate_names": [
+        "Asafi Baoli"
+      ],
+      "city": "Lucknow",
+      "region": "Uttar Pradesh",
+      "country_code": "IN",
+      "lat": 26.8692,
+      "lon": 80.9128,
+      "verification_status": "verified",
+      "source_reference": "Wikidata Q3630998 / Wikipedia: Bara Imambara",
+      "notes": "Coordinate for Bara Imambara complex, which houses Shahi Baoli."
+    }
+  ]
+}

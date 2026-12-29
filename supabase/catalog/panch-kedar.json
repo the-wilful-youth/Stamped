@@ -1,0 +1,66 @@
+{
+  "slug": "panch-kedar",
+  "name": "Panch Kedar",
+  "description": "Five Shiva temples of Garhwal, in pilgrimage order.",
+  "source_reference": "Panch Kedar, in traditional pilgrimage order (Wikipedia: Panch Kedar)",
+  "kind": "sacred",
+  "sort": 40,
+  "places": [
+    "kedarnath",
+    {
+      "slug": "tungnath",
+      "name": "Tungnath Temple",
+      "alternate_names": [
+        "Tunganath"
+      ],
+      "city": "Chopta Chatti",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.4883,
+      "lon": 79.2167,
+      "elevation_m": 3680,
+      "verification_status": "verified",
+      "source_reference": "OSM node 1347501723 (tagged Wikidata Q3630554)"
+    },
+    {
+      "slug": "rudranath",
+      "name": "Rudranath Temple",
+      "city": "Chamoli district",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.5186,
+      "lon": 79.3182,
+      "elevation_m": 3550,
+      "verification_status": "verified",
+      "source_reference": "OSM node 7834475058",
+      "notes": "Wikidata gives only an approximate 30.5333, 79.3333."
+    },
+    {
+      "slug": "madhyamaheshwar",
+      "name": "Madhyamaheshwar Temple",
+      "alternate_names": [
+        "Madmaheshwar"
+      ],
+      "city": "Madmaheshwar",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.6352,
+      "lon": 79.2215,
+      "elevation_m": 3497,
+      "verification_status": "verified",
+      "source_reference": "OSM node 7862921144; Wikidata Q6727628 (30.6369, 79.2161)"
+    },
+    {
+      "slug": "kalpeshwar",
+      "name": "Kalpeshwar Temple",
+      "city": "Urgam",
+      "region": "Uttarakhand",
+      "country_code": "IN",
+      "lat": 30.5504,
+      "lon": 79.4491,
+      "elevation_m": 2200,
+      "verification_status": "verified",
+      "source_reference": "OSM node 9608375892; Wikidata Q6354398 (30.5488, 79.4498)"
+    }
+  ]
+}
