@@ -1,7 +1,9 @@
 # Stamped: implementation plan
 
+> Historical: the original build plan from 27 December 2026, kept for its reasoning. Parts no longer match the code (the Sacred tab became Hot Lists, sharing and offline shipped, HEIC uses `heic-to`). See the README for the current setup.
+
 ## Context
-`/Users/Anurag/Downloads/where_ive_been_product_blueprint.md` describes a private travel atlas: a dark constellation map of India, destinations with separate visit records, a wishlist, trips, a photo archive, Sacred India pilgrimage collections and statistics. The repo `/Users/Anurag/Anurag/Projects/Stamped` is empty, with no commits yet. This plan settles the blueprint's open decisions, fixes three gaps in its data model and puts the build in order, so the first milestone is a working map and not a pile of half-finished modules.
+The product blueprint ("Where I've Been") describes a private travel atlas: a dark constellation map of India, destinations with separate visit records, a wishlist, trips, a photo archive, Sacred India pilgrimage collections and statistics. The repo is empty, with no commits yet. This plan settles the blueprint's open decisions, fixes three gaps in its data model and puts the build in order, so the first milestone is a working map and not a pile of half-finished modules.
 
 **Decisions confirmed:** the product is called **Stamped**. **Supabase** (auth, Postgres with RLS, private storage) is used from day one. The app is a **React web app and PWA**. Project context is "other": a general build, not graded work.
 

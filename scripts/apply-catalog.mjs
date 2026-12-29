@@ -61,6 +61,18 @@ if (isMain) {
     console.error('Set DATABASE_URL in .env.local: Supabase dashboard → Connect → "Session pooler" connection string, with your database password.')
     process.exit(1)
   }
+  // Check the URL ourselves: the driver's own error echoes the whole string, password included.
+  let parsed
+  try {
+    parsed = new URL(url)
+  } catch {
+    console.error('DATABASE_URL is not a valid URL (value not shown). Copy the Session pooler string from Supabase → Connect, with your password in place of [YOUR-PASSWORD].')
+    process.exit(1)
+  }
+  if (!/^postgres(ql)?:$/.test(parsed.protocol) || !parsed.password || parsed.password.includes('<') || parsed.hostname.includes('<')) {
+    console.error('DATABASE_URL looks incomplete (value not shown): it needs postgresql://, your real password and the pooler host, with no <placeholders>.')
+    process.exit(1)
+  }
   const commit = process.argv.includes('--yes')
   const { default: postgres } = await import('postgres')
   const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) // the local Supabase stack has no TLS
@@ -68,6 +80,7 @@ if (isMain) {
   const body = buildCatalogSyncSql(loadCatalog()).replace(/^(begin|commit);$/gm, '') // runs inside our own transaction
   const ROLLBACK = Symbol('dry run')
   const snapshot = async (tx) => Object.fromEntries(await Promise.all(Object.entries(SNAPSHOT).map(async ([k, q]) => [k, await tx.unsafe(q)])))
+  const redact = (e) => (e instanceof Error ? e.message : String(e)).replaceAll(url, '[DATABASE_URL]').replaceAll(parsed.password, '[password]')
   try {
     await sql.begin(async (tx) => {
       const before = await snapshot(tx)
@@ -77,8 +90,11 @@ if (isMain) {
     })
     console.log('\nApplied. The app reads lists through /api/catalog, which Vercel caches for up to a day; redeploy to show the change straight away.')
   } catch (e) {
-    if (e !== ROLLBACK) throw e
-    console.log('\nDry run: nothing was saved. Run `npm run catalog:apply -- --yes` to apply.')
+    if (e === ROLLBACK) console.log('\nDry run: nothing was saved. Run `npm run catalog:apply -- --yes` to apply.')
+    else {
+      console.error('Catalogue sync failed, nothing was saved:', redact(e))
+      process.exitCode = 1
+    }
   } finally {
     await sql.end()
   }
