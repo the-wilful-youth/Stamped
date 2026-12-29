@@ -150,3 +150,32 @@ describe('grants beyond RLS (0041)', () => {
     for (const table of ['visits', 'destinations', 'trips', 'places']) await expect(as(A, `truncate public.${table}`)).rejects.toThrow(/permission denied/)
   }, 30_000) // builds its own database
 })
+
+describe('indexes', () => {
+  it('every table with a user_id has an index starting with it (RLS filters every query on it)', async () => {
+    const { db } = await makeDb()
+    const missing = (await db.query<{ tbl: string }>(`
+      select c.relname as tbl from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      join pg_attribute a on a.attrelid = c.oid and a.attname = 'user_id'
+      where n.nspname = 'public' and c.relkind = 'r'
+        and not exists (select 1 from pg_index i where i.indrelid = c.oid and i.indkey[0] = a.attnum)`)).rows.map((r) => r.tbl)
+    expect(missing).toEqual([])
+  }, 30_000)
+})
+
+describe('client error reports (write-only)', () => {
+  it('a signed-in user can file a report, but nobody can read reports, forge the owner, or write signed out', async () => {
+    const { db, as } = await makeDb()
+    const file = (user: string | null, extra = '') =>
+      as(user, `insert into client_errors (kind, message, path${extra ? ', user_id' : ''}) values ('render', 'boom', '/stats'${extra})`)
+    await file(A)
+    await expect(as(A, 'select * from client_errors')).rejects.toThrow(/permission denied/)
+    await expect(as(B, 'select * from client_errors')).rejects.toThrow(/permission denied/)
+    await expect(file(A, `, '${B}'`)).rejects.toThrow(/permission denied/) // user_id isn't writable: it comes from auth.uid()
+    await expect(file(null)).rejects.toThrow(/permission denied/)
+    await expect(as(A, `insert into client_errors (kind, message, path) values ('render', $1, '/')`, ['x'.repeat(501)])).rejects.toThrow(/check constraint/)
+    await expect(as(A, `insert into client_errors (kind, message, path) values ('anything', 'm', '/')`)).rejects.toThrow(/check constraint/)
+    const rows = (await db.query<{ user_id: string; message: string }>('select user_id, message from client_errors')).rows
+    expect(rows).toEqual([{ user_id: A, message: 'boom' }]) // the owner (dashboard) sees exactly one, attributed correctly
+  }, 30_000)
+})
