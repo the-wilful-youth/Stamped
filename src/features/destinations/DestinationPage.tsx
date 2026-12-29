@@ -49,6 +49,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
   const row = useDestinations().data?.find((d) => d.id === p.id)
   const wish = useWishEntries().data?.find((w) => w.destinationId === p.id)
   const rename = useRenameDestination(p.id)
+  // mutateAsync, not mutate's onSuccess: the refetch shows this place as removed and unmounts this component first,
+  // and TanStack drops per-call callbacks of an unmounted component. The error still shows through archive.error.
   const archive = useArchiveDestination(p.id)
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(p.name)
@@ -139,7 +141,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           <div role="group" aria-label="Confirm removal" className="rounded-xl bg-surface p-4 shadow-[inset_0_0_0_1px_var(--color-line)]">
             <p className="text-sm leading-snug">Remove <span className="font-medium">{p.name}</span> from your map? Its visits are kept but hidden.</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" autoFocus disabled={archive.isPending} onClick={() => archive.mutate(undefined, { onSuccess: () => navigate('/') })} className={`${btn} bg-wishlist font-medium text-bg hover:opacity-90`}>
+              <button type="button" autoFocus disabled={archive.isPending} onClick={() => archive.mutateAsync().then(() => navigate('/'), () => undefined)} className={`${btn} bg-wishlist font-medium text-bg hover:opacity-90`}>
                 Remove
               </button>
               <button type="button" onClick={() => setConfirmRemove(false)} className={secondaryBtn}>Cancel</button>

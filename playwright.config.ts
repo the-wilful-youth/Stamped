@@ -1,15 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
-import { AUTH_FILE } from './e2e/helpers.ts'
-
-// Lets E2E_EMAIL / E2E_PASSWORD live in .env.local beside the Supabase keys; shell variables still win.
-try {
-  process.loadEnvFile('.env.local')
-} catch {
-  // no .env.local (e.g. CI): use the shell environment only
-}
-
-// Computed here, after .env.local is loaded (imports run before the code above).
-const signedIn = Boolean(process.env.E2E_EMAIL && process.env.E2E_PASSWORD)
+// helpers.ts loads .env.local (E2E_EMAIL / E2E_PASSWORD) as it is imported.
+import { AUTH_FILE, hasCredentials as signedIn } from './e2e/helpers.ts'
 
 export default defineConfig({
   testDir: 'e2e',
