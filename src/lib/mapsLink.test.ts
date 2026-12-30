@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseLocationInput } from './mapsLink'
+import { isShortLink, parseLocationInput, searchQueryOf } from './mapsLink'
 
 const pt = (lat: number, lon: number, name: string | null = null) => ({ kind: 'point', point: { lat, lon, name } })
 const near = (text: string, lat: number, lon: number) => {
@@ -81,5 +81,18 @@ describe('Plus Codes', () => {
 
   it('leaves look-alikes to normal search', () => {
     for (const s of ['A1B2+C3', 'P3P+8Q', 'C++ tutorial', '8FVC00+ Zurich']) expect(parseLocationInput(s), s).toBeNull()
+  })
+})
+
+describe('share.google links', () => {
+  it('treats share.google and its google.com hop as short links', () => {
+    expect(parseLocationInput('https://share.google/V66UZk1fYMdB5Z5n3')).toEqual({ kind: 'short-link', url: 'https://share.google/V66UZk1fYMdB5Z5n3' })
+    expect(parseLocationInput('share.google/V66UZk1fYMdB5Z5n3')).toEqual({ kind: 'short-link', url: 'https://share.google/V66UZk1fYMdB5Z5n3' })
+    expect(isShortLink(new URL('https://www.google.com/share.google?q=V66UZk1fYMdB5Z5n3'))).toBe(true)
+  })
+  it('reads the place name from the Google search it expands to', () => {
+    expect(searchQueryOf('https://www.google.com/search?kgmid=/g/11tmkfz3wr&q=Devalsari+Temple&source=sh/x/loc')).toBe('Devalsari Temple')
+    expect(searchQueryOf('https://www.google.com/maps/@30.7,79.0,15z')).toBeNull()
+    expect(searchQueryOf('https://evil.example/search?q=x')).toBeNull()
   })
 })

@@ -18,6 +18,14 @@ describe('/api/maps-link', () => {
     expect(f).toHaveBeenCalledWith('https://maps.app.goo.gl/AbC123', expect.objectContaining({ redirect: 'manual', signal: expect.any(AbortSignal) }))
   })
 
+  it('follows a share.google link through its google.com hop to the search', async () => {
+    const search = 'https://www.google.com/search?kgmid=/g/11tmkfz3wr&q=Devalsari+Temple'
+    const f = chain(redirect('https://www.google.com/share.google?q=V66UZk1fYMdB5Z5n3'), redirect(search))
+    const res = await handleMapsLink(BASE + encodeURIComponent('https://share.google/V66UZk1fYMdB5Z5n3'), f)
+    expect(await res.json()).toEqual({ url: search })
+    expect(f).toHaveBeenCalledTimes(2)
+  })
+
   it('unwraps the consent interstitial', async () => {
     const full = 'https://www.google.com/maps/@30.73,79.06,15z'
     const res = await handleMapsLink(BASE + encodeURIComponent('https://maps.app.goo.gl/x'), chain(redirect(`https://consent.google.com/m?continue=${encodeURIComponent(full)}`)))
