@@ -21,7 +21,10 @@ export type LocationInput =
 const SHORT_HOSTS = new Set(['maps.app.goo.gl', 'goo.gl'])
 /** google.com, www.google.co.in, maps.google.com and the like. */
 export const isGoogleHost = (h: string) => /^(?:www\.|maps\.)?google\.(?:com|[a-z]{2}|com?\.[a-z]{2})$/.test(h)
-export const isShortLink = (u: URL) => u.protocol === 'https:' && (u.hostname === 'maps.app.goo.gl' || (u.hostname === 'goo.gl' && u.pathname.startsWith('/maps')))
+// share.google/<id> redirects via www.google.com/share.google?q=<id> to a Google search, so both hops count as short.
+export const isShortLink = (u: URL) =>
+  u.protocol === 'https:' &&
+  (u.hostname === 'maps.app.goo.gl' || u.hostname === 'share.google' || (u.hostname === 'goo.gl' && u.pathname.startsWith('/maps')) || (isGoogleHost(u.hostname) && u.pathname === '/share.google'))
 
 const valid = (lat: number, lon: number) => Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0)
 const point = (lat: number, lon: number, name: string | null = null): LocationInput => (valid(lat, lon) ? { kind: 'point', point: { lat, lon, name } } : null)
@@ -94,7 +97,7 @@ export function parseLocationInput(text: string): LocationInput {
   if (!s || s.length > 2000) return null
   const coords = parseCoordinates(s) ?? parsePlusCode(s)
   if (coords) return coords
-  const looksLikeUrl = /^(?:https?:\/\/)?(?:[\w-]+\.)*(?:google\.[a-z.]+|goo\.gl)\//i.test(s)
+  const looksLikeUrl = /^(?:https?:\/\/)?(?:[\w-]+\.)*(?:google\.[a-z.]+|goo\.gl|share\.google)\//i.test(s)
   if (!looksLikeUrl) return null
   let u: URL
   try {
@@ -107,4 +110,14 @@ export function parseLocationInput(text: string): LocationInput {
   if (SHORT_HOSTS.has(u.hostname)) return null // goo.gl but not a maps link
   if (!isGoogleHost(u.hostname) || !(u.pathname.startsWith('/maps') || u.hostname.startsWith('maps.'))) return null
   return parseGoogleUrl(u)
+}
+
+/** The place name in a Google search URL, which is where an expanded share.google link lands (no coordinates in it). */
+export function searchQueryOf(href: string): string | null {
+  try {
+    const u = new URL(href)
+    return (u.pathname === '/search' && isGoogleHost(u.hostname) && u.searchParams.get('q')?.trim().slice(0, 200)) || null
+  } catch {
+    return null
+  }
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent, type RefObject } from
 import { useQuery } from '@tanstack/react-query'
 import { geocode, mergeSuggestions, searchCatalogPlaces, type PlaceSuggestion, type SearchableCatalogPlace } from '../../lib/geocode'
 import { CAMERA } from '../../lib/geo'
-import { parseLocationInput, type LocationInput, type PastedPoint } from '../../lib/mapsLink'
+import { parseLocationInput, searchQueryOf, type LocationInput, type PastedPoint } from '../../lib/mapsLink'
 import { recoverShort } from '../../lib/plusCode'
 import { useCatalogLists } from '../hotlists/queries'
 
@@ -90,6 +90,14 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         const res = await fetch(`/api/maps-link?url=${encodeURIComponent(p.url)}`)
         if (!res.ok) return setLinkStatus("Couldn't open that link. Check it's a Google Maps share link, or paste the coordinates instead.")
         const body = (await res.json()) as { url?: string }
+        const query = body.url && searchQueryOf(body.url)
+        if (query) {
+          // share.google lands on a Google search for the place's name: run that through our search and let the user pick.
+          setLinkStatus(null)
+          setText(query) // coordinates in q show up as a pasted point
+          setOpen(true)
+          return
+        }
         p = (body.url && parseLocationInput(body.url)) || { kind: 'no-location' }
       } catch {
         return setLinkStatus("Couldn't open that link. Check your connection, or paste the coordinates instead.")
