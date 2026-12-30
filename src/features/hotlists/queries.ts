@@ -6,6 +6,7 @@ import type { LinkedDestination } from '../../domain/progress'
 import type { DestinationStatus } from '../../domain/types'
 import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
+import { reportError } from '../../lib/errorReport'
 import { isOfflineError, withOfflineCopy } from '../../lib/offlineCache'
 import { enqueue, useQueuedVisits, type QueuedVisit } from './visitQueue'
 import { CATALOG_SELECT } from '../../../api/catalog'
@@ -206,6 +207,24 @@ export async function recordCatalogPlace(
 export async function sendCatalogPlace(v: Pick<QueuedVisit, 'placeId' | 'status' | 'date'>) {
   const { error } = await supabase.rpc('add_catalog_place', { p_place_id: v.placeId, p_status: v.status, p_visit_date: v.date })
   if (error) throw error
+  await followListsOf(v.placeId)
+}
+
+/**
+ * Follows every Hot List a site is on, so those lists show under My lists once you save one of its sites.
+ * Runs after the save and never throws: a failure here must not make the caller retry (and duplicate) the visit.
+ */
+export async function followListsOf(placeId: string) {
+  try {
+    const { data, error } = await supabase.from('collection_places').select('collection_id').eq('place_id', placeId)
+    if (error) throw error
+    if (!data.length) return
+    const rows = data.map((r) => ({ collection_id: r.collection_id as string }))
+    const { error: followError } = await supabase.from('collection_follows').upsert(rows, { onConflict: 'user_id,collection_id', ignoreDuplicates: true })
+    if (followError) throw followError
+  } catch (err) {
+    void reportError('rejection', err)
+  }
 }
 
 /**
@@ -221,7 +240,7 @@ export function useAddCatalogPlace() {
     mutationFn: (v: CatalogPlaceWrite) => recordCatalogPlace(v, userId, sendCatalogPlace, enqueue),
     // Here, not in a caller's mutate() callback: a queued visit moves its row at once, unmounting that caller first.
     onSuccess: (r) => {
-      if (r === 'saved') return qc.invalidateQueries({ queryKey: ['destinations'] })
+      if (r === 'saved') return Promise.all([qc.invalidateQueries({ queryKey: ['destinations'] }), qc.invalidateQueries({ queryKey: ['collection-follows'] })])
       toast({ text: "You're offline. Saved on this device; it'll sync when you're back online." })
     },
   })

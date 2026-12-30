@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase'
 import { fetchAll } from '../../lib/fetchAll'
 import { isOfflineError, placesWithOfflineFallback } from '../../lib/offlineCache'
 import { SessionContext } from '../../app/session'
+import { followListsOf } from '../hotlists/queries'
 
 export function useDestinations() {
   // Read directly (not useSession) so a caller outside AuthGate just skips the offline cache.
@@ -53,9 +54,10 @@ export function useAddPlace() {
         p_visit_date: date,
       })
       if (error) throw error
+      if (place.catalogPlaceId) await followListsOf(place.catalogPlaceId)
       return data as string
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['destinations'] }),
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ['destinations'] }), qc.invalidateQueries({ queryKey: ['collection-follows'] })]),
   })
 }
 
