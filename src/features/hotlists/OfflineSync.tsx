@@ -19,6 +19,7 @@ export default function OfflineSync() {
       flushQueue(userId, sendCatalogPlace).then((sent) => {
         if (!sent) return
         void qc.invalidateQueries({ queryKey: ['destinations'] })
+        void qc.invalidateQueries({ queryKey: ['collection-follows'] })
         toast({ text: sent === 1 ? 'Synced 1 visit saved offline.' : `Synced ${sent} visits saved offline.` })
       })
     const onVisible = () => document.visibilityState === 'visible' && void sync()

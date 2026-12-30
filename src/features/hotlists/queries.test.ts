@@ -4,7 +4,9 @@ import type { QueuedVisit } from './visitQueue'
 
 // The module imports the Supabase client, which needs env vars CI doesn't have; nothing tested here uses it.
 vi.mock('../../lib/supabase', () => ({ supabase: {} }))
-const { recordCatalogPlace, selectCatalogLists, selectCatalogPlaces, selectHotList, selectHotLists, withQueued } = await import('./queries')
+vi.mock('../../lib/errorReport', () => ({ reportError: vi.fn() }))
+const { supabase } = (await import('../../lib/supabase')) as unknown as { supabase: Record<string, unknown> }
+const { followListsOf, recordCatalogPlace, selectCatalogLists, selectCatalogPlaces, selectHotList, selectHotLists, withQueued } = await import('./queries')
 type CatalogRow = import('./queries').CatalogRow
 
 const place = (id: string, name: string) => ({ id, slug: id, name, alternate_names: [], city: null, region: 'Uttarakhand', country_code: 'IN', lat: 30, lon: 79, verification_status: 'verified', source_reference: 'src', notes: null })
@@ -86,5 +88,27 @@ describe('recordCatalogPlace', () => {
   it('surfaces a failure to store the queued visit instead of claiming it is safe', async () => {
     const storageBlocked = new Error("This device can't save visits offline (storage is blocked).")
     await expect(recordCatalogPlace(v, 'u1', () => Promise.reject(offline), () => Promise.reject(storageBlocked))).rejects.toBe(storageBlocked)
+  })
+})
+
+describe('followListsOf', () => {
+  const fake = (lists: { collection_id: string }[], followError: unknown = null) => {
+    const upsert = vi.fn(async () => ({ error: followError }))
+    supabase.from = vi.fn((table: string) =>
+      table === 'collection_places' ? { select: () => ({ eq: async () => ({ data: lists, error: null }) }) } : { upsert },
+    )
+    return upsert
+  }
+  it('follows every list the site is on, keeping existing follows', async () => {
+    const upsert = fake([{ collection_id: 'c1' }, { collection_id: 'c2' }])
+    await followListsOf('kedarnath')
+    expect(upsert).toHaveBeenCalledWith([{ collection_id: 'c1' }, { collection_id: 'c2' }], { onConflict: 'user_id,collection_id', ignoreDuplicates: true })
+  })
+  it('does nothing for a site on no list, and never throws', async () => {
+    const upsert = fake([])
+    await followListsOf('nowhere')
+    expect(upsert).not.toHaveBeenCalled()
+    fake([{ collection_id: 'c1' }], new Error('denied'))
+    await expect(followListsOf('kedarnath')).resolves.toBeUndefined()
   })
 })
