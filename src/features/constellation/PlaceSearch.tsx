@@ -8,6 +8,20 @@ import { useCatalogLists } from '../hotlists/queries'
 
 const MIN_CHARS = 3
 const NO_LOCATION = "That Google Maps link has no location in it. In Google Maps, press and hold the spot, copy the coordinates shown, and paste them here."
+const MODES = [
+  { id: 'name', label: 'Name' },
+  { id: 'link', label: 'Link' },
+  { id: 'coords', label: 'Coordinates' },
+] as const
+type Mode = (typeof MODES)[number]['id']
+const PLACEHOLDER: Record<Exclude<Mode, 'name'>, string> = {
+  link: 'Paste a Google Maps link…',
+  coords: 'Coordinates or Plus Code, e.g. 30.5447, 78.1922…',
+}
+const WRONG_INPUT: Record<Exclude<Mode, 'name'>, string> = {
+  link: 'Paste a Google Maps link, like maps.app.goo.gl/… or google.com/maps/…',
+  coords: 'Enter coordinates like 30.5447, 78.1922 (or 30°32\'41"N 78°11\'32"E), or a Plus Code like 8J2XP3P8+3Q.',
+}
 const NEED_TOWN = 'Add the town after the code, as Google Maps shows it (for example "P3P8+3Q Kedarnath"), or paste the full code.'
 
 /** Combobox: type a place name, pick a suggestion with mouse or arrow keys + Enter. */
@@ -22,6 +36,7 @@ interface Props {
 
 export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDropPin, onPickPoint, inputRef, label = 'Search a place to add' }: Props) {
   const [text, setText] = useState('')
+  const [mode, setMode] = useState<Mode>('name')
   const [linkStatus, setLinkStatus] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -50,10 +65,17 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
   }, [catalog.data])
 
   // Coordinates or a Google Maps link: offered as one location, and never sent to the place search.
-  const pasted = useMemo(() => (onPickPoint ? parseLocationInput(text) : null), [text, onPickPoint])
+  // Name mode still recognises a pasted link or coordinates; the other modes accept only their own kind.
+  const pasted = useMemo(() => {
+    const p = onPickPoint ? parseLocationInput(text) : null
+    if (!p || mode === 'name') return p
+    const isLink = text.includes('/')
+    return (mode === 'link') === isLink ? p : null
+  }, [text, onPickPoint, mode])
+  const wrongInput = mode !== 'name' && !pasted && text.trim() !== '' ? WRONG_INPUT[mode] : null
 
   // Instant local matches across all curated Hot Lists (including alternate names).
-  const localHits = useMemo(() => (pasted ? [] : searchCatalogPlaces(text, searchableCatalog, 5)), [text, searchableCatalog, pasted])
+  const localHits = useMemo(() => (pasted || mode !== 'name' ? [] : searchCatalogPlaces(text, searchableCatalog, 5)), [text, searchableCatalog, pasted, mode])
 
   // 300 ms debounce keeps us inside Photon/Nominatim fair-use limits.
   useEffect(() => {
@@ -61,7 +83,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     return () => clearTimeout(t)
   }, [text])
 
-  const enabled = query.length >= MIN_CHARS && !pasted
+  const enabled = mode === 'name' && query.length >= MIN_CHARS && !pasted
   const { data = [], isFetching, isError } = useQuery({
     queryKey: ['geocode', query, near],
     queryFn: ({ signal }) => geocode(query, signal, near),
@@ -88,7 +110,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
       setLinkStatus('Opening the link…')
       try {
         const res = await fetch(`/api/maps-link?url=${encodeURIComponent(p.url)}`)
-        if (!res.ok) return setLinkStatus("Couldn't open that link. Check it's a Google Maps share link, or paste the coordinates instead.")
+        if (!res.ok) return setLinkStatus("Couldn't open that short link. Open it in your browser and paste the full address from the address bar, or paste the coordinates instead.")
         const body = (await res.json()) as { url?: string }
         const query = body.url && searchQueryOf(body.url)
         if (query) {
@@ -139,7 +161,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
     }
   }
 
-  const status = linkStatus ?? (pasted?.kind === 'no-location' ? NO_LOCATION : pasted?.kind === 'plus-short' && !pasted.locality ? NEED_TOWN : !open || !enabled ? '' : isError ? "Search isn't working right now." : isFetching && !results.length ? 'Searching…' : !results.length ? 'No places found. Try another spelling, a nearby landmark, or paste coordinates, a Plus Code or a Google Maps link.' : '')
+  const status = linkStatus ?? wrongInput ?? (pasted?.kind === 'no-location' ? NO_LOCATION : pasted?.kind === 'plus-short' && !pasted.locality ? NEED_TOWN : !open || !enabled ? '' : isError ? "Search isn't working right now." : isFetching && !results.length ? 'Searching…' : !results.length ? 'No places found. Try another spelling, a nearby landmark, or paste coordinates, a Plus Code or a Google Maps link.' : '')
 
   // OpenStreetMap doesn't know every place (e.g. Devalsari, Uttarakhand), so offer a pin whenever results show.
   const dropPin = onDropPin && (
@@ -158,6 +180,27 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
 
   return (
     <div className="relative w-80 max-w-full">
+      {onPickPoint && (
+        <div role="group" aria-label="Find a place by" className="chrome mb-1.5 flex rounded-lg p-0.5 text-xs">
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={mode === m.id}
+              onClick={() => {
+                setMode(m.id)
+                setText('')
+                setLinkStatus(null)
+                inputRef?.current?.focus()
+              }}
+              className={`flex-1 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-visited ${mode === m.id ? 'bg-white/[0.08] text-text' : 'text-muted hover:text-text'}`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="relative">
       <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-3 z-10 size-4 fill-none stroke-muted stroke-[1.5]">
         <circle cx="7" cy="7" r="4.75" />
         <path d="m10.5 10.5 3 3" strokeLinecap="round" />
@@ -166,12 +209,12 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         ref={inputRef}
         type="search"
         role="combobox"
-        aria-label={label}
+        aria-label={mode === 'name' ? label : mode === 'link' ? 'Google Maps link' : 'Coordinates or Plus Code'}
         aria-autocomplete="list"
         aria-expanded={showList}
         aria-controls="place-results"
         aria-activedescendant={showList && active >= 0 ? `place-${active}` : undefined}
-        placeholder={`${label}…`}
+        placeholder={mode === 'name' ? `${label}…` : PLACEHOLDER[mode]}
         value={text}
         onChange={(e) => {
           setText(e.target.value)
@@ -184,6 +227,7 @@ export default function PlaceSearch({ onPick, near = CAMERA.india.center, onDrop
         onKeyDown={onKeyDown}
         className="chrome w-full rounded-lg py-2.5 pl-9 pr-3 text-sm text-text placeholder:text-muted outline-none focus-visible:ring-2 focus-visible:ring-visited [&::-webkit-search-cancel-button]:invert"
       />
+      </div>
       {open && pasted && pasted.kind !== 'no-location' && !(pasted.kind === 'plus-short' && !pasted.locality) && (
         <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg bg-elevated p-1 shadow-[inset_0_0_0_1px_var(--color-line),0_16px_40px_-12px_#000]">
           <button

@@ -96,3 +96,8 @@ describe('share.google links', () => {
     expect(searchQueryOf('https://evil.example/search?q=x')).toBeNull()
   })
 })
+
+it('reads the place pin, not the view centre, from a real expanded maps.app.goo.gl link', () => {
+  const href = 'https://www.google.com/maps/place/Devalsari+Temple/@30.5453207,78.187656,462m/data=!3m1!1e3!4m7!3m6!1s0x3908c5c51371c333:0x64a1f29bcfe66078!8m2!3d30.544701!4d78.1921967!15sCglkZXZhbHNhcmlaCyIJZGV2YWxzYXJpkgEMaGluZHVfdGVtcGxlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4S1UyTnRkRFpOVmpsaFZrUkJlbUZ0Y0RaaE1uaDBZVVZrYjJWclJSQULgAQD6AQQIABBM!16s%2Fg%2F11tmkfz3wr!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D'
+  expect(parseLocationInput(href)).toEqual(pt(30.544701, 78.1921967, 'Devalsari Temple'))
+})
