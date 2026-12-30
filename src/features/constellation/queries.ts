@@ -39,7 +39,10 @@ export function useAddPlace() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async ({ place, status, date }: { place: PlaceSuggestion; status: 'visited' | 'wishlist'; date: string | null }) => {
-      const { data, error } = await supabase.rpc('add_place', {
+      // A Hot List site: saved linked to it (reusing the user's place for it, if any), so it counts toward its lists.
+      const { data, error } = place.catalogPlaceId
+        ? await supabase.rpc('add_catalog_place', { p_place_id: place.catalogPlaceId, p_status: status, p_visit_date: date })
+        : await supabase.rpc('add_place', {
         p_name: place.name,
         p_region: place.region,
         p_country_code: place.countryCode,
