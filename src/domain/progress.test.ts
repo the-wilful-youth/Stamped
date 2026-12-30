@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest'
-import { applyChoices, distanceKm, listProgress, nearbyUnlinked, type LinkedDestination, type ListPlace } from './progress'
+import { applyChoices, distanceKm, listProgress, nearbyUnlinked, nearestWithin, type LinkedDestination, type ListPlace } from './progress'
 
 const kedarnath: ListPlace = { id: 'kedarnath', name: 'Kedarnath', lat: 30.7352, lon: 79.0669 }
 const badrinath: ListPlace = { id: 'badrinath', name: 'Badrinath', lat: 30.7447, lon: 79.4912 }
@@ -75,5 +75,15 @@ describe('applyChoices', () => {
   it("ignores a choice that isn't one of that site's alternatives", () => {
     const [d] = applyChoices([deoghar], [parli, aundha], new Map([['deoghar', 'aundha']]))
     expect(d.place).toBe(deoghar)
+  })
+})
+
+describe('nearestWithin', () => {
+  const sites = [{ id: 'a', lat: 30.7352, lon: 79.0669 }, { id: 'b', lat: 30.74, lon: 79.07 }]
+  it('picks the closest site inside the radius', () => {
+    expect(nearestWithin({ lat: 30.7353, lon: 79.0668 }, sites, 1)?.id).toBe('a')
+  })
+  it('returns null when nothing is inside the radius', () => {
+    expect(nearestWithin({ lat: 30.8, lon: 79.0669 }, sites, 1)).toBeNull()
   })
 })

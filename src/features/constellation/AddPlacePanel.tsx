@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PlaceSuggestion } from '../../lib/geocode'
 import { useAddPlace } from './queries'
+import { useCatalogPlaces } from '../hotlists/queries'
+import { nearestWithin } from '../../domain/progress'
+
+const HOT_LIST_KM = 1 // close enough to be that site; small so a nearby but different temple isn't counted
 
 export default function AddPlacePanel({ place, onClose, onSaved }: { place: PlaceSuggestion; onClose: () => void; onSaved: (id: string) => void }) {
   const ref = useRef<HTMLElement>(null)
@@ -8,6 +12,9 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
   const [date, setDate] = useState('')
   const isPin = place.osmRef === null
   const [name, setName] = useState(place.name) // a pin's name is only Photon's nearest feature, so it's editable
+  const catalog = useCatalogPlaces().data ?? []
+  const site = (place.catalogPlaceId ? catalog.find((c) => c.id === place.catalogPlaceId) : null) ?? nearestWithin(place, catalog, HOT_LIST_KM)
+  const [countIt, setCountIt] = useState(true)
   const [today] = useState(() => new Date().toLocaleDateString('en-CA')) // YYYY-MM-DD in local time
 
   useEffect(() => ref.current?.focus(), [place.osmRef, place.lat, place.lon])
@@ -19,7 +26,7 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
   }, [onClose])
 
   const save = (status: 'visited' | 'wishlist') =>
-    add.mutate({ place: { ...place, name: name.trim() }, status, date: status === 'visited' && date ? date : null }, { onSuccess: onSaved })
+    add.mutate({ place: { ...place, name: name.trim(), catalogPlaceId: countIt && site ? site.id : undefined }, status, date: status === 'visited' && date ? date : null }, { onSuccess: onSaved })
 
   const btn = 'rounded-lg px-3.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-visited disabled:opacity-60'
   return (
@@ -76,6 +83,16 @@ export default function AddPlacePanel({ place, onClose, onSaved }: { place: Plac
           className="mt-1.5 block w-full rounded-lg bg-elevated px-3 py-2 text-text shadow-[inset_0_0_0_1px_var(--color-line)] outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-visited"
         />
       </label>
+
+      {site && (
+        <label className="mt-5 flex items-start gap-2.5 text-sm">
+          <input type="checkbox" checked={countIt} onChange={(e) => setCountIt(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-visited)]" />
+          <span>
+            Count as <span className="text-text">{site.name}</span>
+            <span className="block text-xs text-muted">On Hot Lists: {site.lists.join(', ')}</span>
+          </span>
+        </label>
+      )}
 
       <div className="mt-5 flex flex-wrap gap-2">
         <button type="button" disabled={add.isPending || !name.trim()} onClick={() => save('visited')} className={`${btn} bg-visited font-medium text-bg hover:opacity-90 motion-safe:transition-colors`}>

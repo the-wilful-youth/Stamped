@@ -11,6 +11,7 @@ export interface PlaceSuggestion {
   lon: number
   osmRef: string | null // N123 / W45 / R6; null for a pin dropped on the map or catalogue match
   catalogSlug?: string // set when matched from Stamped's curated Hot Lists catalogue
+  catalogPlaceId?: string // the Hot List site it is; saving then counts it toward that site's lists
   sacred?: boolean
 }
 
@@ -118,6 +119,7 @@ export function searchCatalogPlaces(query: string, places: SearchableCatalogPlac
         lon: p.lon,
         osmRef: null,
         catalogSlug: p.listSlug,
+        catalogPlaceId: p.id,
         sacred: p.sacred,
       },
     })

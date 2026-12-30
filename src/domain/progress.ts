@@ -48,6 +48,17 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
   return 2 * 6371 * Math.asin(Math.sqrt(h))
 }
 
+/** The nearest place within maxKm of a point, if any. */
+export function nearestWithin<P extends { lat: number; lon: number }>(point: { lat: number; lon: number }, places: P[], maxKm: number): P | null {
+  let best: P | null = null
+  let bestKm = maxKm
+  for (const p of places) {
+    const km = distanceKm(point, p)
+    if (km <= bestKm) [best, bestKm] = [p, km]
+  }
+  return best
+}
+
 /** The nearest of the user's unlinked destinations within maxKm of a place, if any: a link suggestion, never applied automatically. */
 export function nearbyUnlinked(place: ListPlace, destinations: LinkedDestination[], maxKm = 2): LinkedDestination | null {
   let best: LinkedDestination | null = null
